@@ -72,8 +72,11 @@ button,input,textarea{font:inherit;color:inherit}a{color:var(--acc-fg)}
     q = q || {}; var temEq = equipeTem();
     var pq = q.paraQuem === 'marcaEquipe' ? 'marcaEquipe' : q.paraQuem === 'escolhe' ? (temEq ? 'marcaEquipe' : 'marca') : q.paraQuem === 'marca' ? 'marca' : '';
     return { paraQuem: pq, pessoas: null, dadosPessoa: (q.dadosPessoa || []).slice(),
-      dadosMarca: (q.dadosMarca || []).filter(function (c) { return (S.marca[c] || '').trim(); }), programa: '', obs: '', refs: [], resp: {}, aberto: true };
+      dadosMarca: (q.dadosMarca || []).slice(), programa: '', obs: '', refs: [], resp: {}, aberto: true };
   }
+  /* v0.6.1 (Gabs): aparecem só os dados que o cliente preencheu nos passos 1 e 2 */
+  function camposMarcaCheios() { return (D.camposMarca || []).filter(function (c) { return (S.marca[c] || '').trim(); }); }
+  function camposPessoaCheios() { return (D.camposPessoa || []).filter(function (c) { return S.equipe.some(function (p) { return (p.campos[c] || '').trim(); }); }); }
   function itemQ(key) { var r = null; cats().forEach(function (c) { (c.itens || []).concat(c.opcoes || []).forEach(function (it) { if (it.id === key) r = it; }); }); return r; }
   function iniciar(r) {
     D = r; var salvo = ler();
@@ -113,15 +116,15 @@ button,input,textarea{font:inherit;color:inherit}a{color:var(--acc-fg)}
       '<div style="margin-top:12px"><button type="button" class="btn s" data-a="pes-add">+ Pessoa da equipe</button></div></div>';
   }
   function chip(rot, on, a, v, extra, dis) { return '<button type="button" class="ch' + (on ? ' on' : '') + '" data-a="' + a + '" data-v="' + esc(v) + '"' + (extra || '') + ' aria-pressed="' + !!on + '"' + (dis ? ' disabled' : '') + '>' + (on ? '✓ ' : '') + rot + '</button>'; }
-  function resumoItem(it, s) { var r = []; if (s.paraQuem === 'marcaEquipe') r.push('marca e equipe'); else if (s.paraQuem === 'marca') r.push('só a marca'); var n = s.dadosPessoa.length + s.dadosMarca.length; if (n) r.push(n + (n > 1 ? ' dados' : ' dado')); if (s.programa) r.push('em ' + s.programa); if (s.obs) r.push('com observação'); if (s.refs.length) r.push(s.refs.length + (s.refs.length > 1 ? ' referências' : ' referência')); return r.join(' · ') || 'toque para responder'; }
+  function resumoItem(it, s) { var r = []; if (s.paraQuem === 'marcaEquipe') r.push('marca e equipe'); else if (s.paraQuem === 'marca') r.push('só a marca'); var n = (s.paraQuem === 'marcaEquipe' ? s.dadosPessoa.filter(function (c) { return camposPessoaCheios().indexOf(c) !== -1; }).length : 0) + s.dadosMarca.filter(function (c) { return camposMarcaCheios().indexOf(c) !== -1; }).length; if (n) r.push(n + (n > 1 ? ' dados' : ' dado')); if (s.programa) r.push('em ' + s.programa); if (s.obs) r.push('com observação'); if (s.refs.length) r.push(s.refs.length + (s.refs.length > 1 ? ' referências' : ' referência')); return r.join(' · ') || 'toque para responder'; }
   function perguntas(key, q, s) {
     q = q || {}; var h = '', eqs = S.equipe.filter(function (p) { return (p.campos.Nome || '').trim(); });
     if (q.paraQuem === 'escolhe') h += '<div class="lb">' + esc(T('paraQuem')) + '</div><div class="seg">' + [['marca', T('soMarca')], ['marcaEquipe', T('marcaEquipe')]].map(function (o) { return '<button type="button" data-a="pq" data-k="' + esc(key) + '" data-v="' + o[0] + '" class="' + (s.paraQuem === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
     if (s.paraQuem === 'marcaEquipe') {
       h += '<div class="lb">Pessoas</div><div class="chs">' + (eqs.length ? eqs.map(function (p) { return chip(esc(p.campos.Nome), s.pessoas == null || s.pessoas.indexOf(p.id) !== -1, 'pp', p.id, ' data-k="' + esc(key) + '"'); }).join('') : '<span class="ds">Ninguém na equipe ainda. <a href="#" data-a="passo" data-v="1">Cadastrar</a></span>') + '</div>';
-      if ((q.dadosPessoa || []).length) h += '<div class="lb">' + esc(T('daPessoa')) + '</div><div class="chs">' + q.dadosPessoa.map(function (c) { return chip(esc(c), s.dadosPessoa.indexOf(c) !== -1, 'dp', c, ' data-k="' + esc(key) + '"'); }).join('') + '</div>';
+      var cpP = camposPessoaCheios(); if (cpP.length) h += '<div class="lb">' + esc(T('daPessoa')) + '</div><div class="chs">' + cpP.map(function (c) { return chip(esc(c), s.dadosPessoa.indexOf(c) !== -1, 'dp', c, ' data-k="' + esc(key) + '"'); }).join('') + '</div>';
     }
-    if ((q.dadosMarca || []).length) h += '<div class="lb">' + esc(s.paraQuem === 'marcaEquipe' ? T('daMarca') : 'O que vai') + '</div><div class="chs">' + q.dadosMarca.map(function (c) { var v = (S.marca[c] || '').trim(); return chip(esc(c) + (v ? ' <span class="v">' + esc(v.length > 26 ? v.slice(0, 24) + '…' : v) + '</span>' : ''), s.dadosMarca.indexOf(c) !== -1, 'dm', c, ' data-k="' + esc(key) + '"'); }).join('') + '</div>';
+    var cmM = camposMarcaCheios(); if ((q.paraQuem || (q.dadosMarca || []).length) && cmM.length) h += '<div class="lb">' + esc(s.paraQuem === 'marcaEquipe' ? T('daMarca') : 'O que vai') + '</div><div class="chs">' + cmM.map(function (c) { var v = (S.marca[c] || '').trim(); return chip(esc(c) + (v ? ' <span class="v">' + esc(v.length > 26 ? v.slice(0, 24) + '…' : v) + '</span>' : ''), s.dadosMarca.indexOf(c) !== -1, 'dm', c, ' data-k="' + esc(key) + '"'); }).join('') + '</div>';
     if ((q.programa || []).length) h += '<div class="lb">' + esc(q.programaTxt || T('programa')) + '</div><div class="seg">' + q.programa.map(function (o) { return '<button type="button" data-a="prog" data-k="' + esc(key) + '" data-v="' + esc(o) + '" class="' + (s.programa === o ? 'on' : '') + '">' + esc(o) + '</button>'; }).join('') + '</div>';
     (q.proprias || []).forEach(function (pg, i) { h += '<div class="lb">' + esc(pg) + '</div><textarea rows="1" class="in" data-r="' + esc(key) + '" data-i="' + i + '">' + esc(s.resp[i] || '') + '</textarea>'; });
     if (q.obs !== false) h += '<div class="lb">' + esc(T('obs')) + '</div><textarea rows="1" class="in" data-o="' + esc(key) + '" placeholder="Algo que precisamos saber">' + esc(s.obs) + '</textarea>';
@@ -152,9 +155,9 @@ button,input,textarea{font:inherit;color:inherit}a{color:var(--acc-fg)}
   function montarResposta() {
     var itens = [];
     cats().forEach(function (c) {
-      var add = function (key, nome, q, extra) { var s = S.itens[key] || novoItem(q); q = q || {}; itens.push(Object.assign({ chave: key, nome: nome, categoria: c.nome, paraQuem: s.paraQuem, pessoas: s.paraQuem === 'marcaEquipe' ? (s.pessoas == null ? S.equipe.filter(function (p) { return (p.campos.Nome || '').trim(); }).map(function (p) { return p.id; }) : s.pessoas) : [],   /* null = todas, inclusive quem entrou depois */ dadosPessoa: s.paraQuem === 'marcaEquipe' ? s.dadosPessoa : [], dadosMarca: s.dadosMarca, programa: s.programa, obs: s.obs,
+      var add = function (key, nome, q, extra) { var s = S.itens[key] || novoItem(q); q = q || {}; itens.push(Object.assign({ chave: key, nome: nome, categoria: c.nome, paraQuem: s.paraQuem, pessoas: s.paraQuem === 'marcaEquipe' ? (s.pessoas == null ? S.equipe.filter(function (p) { return (p.campos.Nome || '').trim(); }).map(function (p) { return p.id; }) : s.pessoas) : [],   /* null = todas, inclusive quem entrou depois */ dadosPessoa: s.paraQuem === 'marcaEquipe' ? s.dadosPessoa.filter(function (c) { return camposPessoaCheios().indexOf(c) !== -1; }) : [], dadosMarca: (q.paraQuem || (q.dadosMarca || []).length) ? s.dadosMarca.filter(function (c) { return camposMarcaCheios().indexOf(c) !== -1; }) : [], programa: s.programa, obs: s.obs,
         respostas: (q.proprias || []).map(function (p, i) { return { pergunta: p, resposta: s.resp[i] || '' }; }), refs: s.refs.filter(function (r) { return r.link; }).map(function (r) { return { nome: r.nome, link: r.link }; }) }, extra || {})); };
-      (c.itens || []).forEach(function (it) { add(it.id, it.nome, it.perguntas, { pecaId: it.pecaId || '' }); });
+      (c.itens || []).forEach(function (it) { add(it.id, it.nome, it.perguntas, { pecaId: it.pecaId || '', partes: it.partes || [] }); });
       (S.escolhas[c.id] || []).forEach(function (oid) { var o = (c.opcoes || []).filter(function (x) { return x.id === oid; })[0]; if (o) add(o.id, o.nome, o.perguntas); });
       (S.outros[c.id] || []).forEach(function (o) { add(o.chave, o.nome, { obs: true, ref: true }, { outro: true }); });
     });
