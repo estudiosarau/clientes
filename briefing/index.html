@@ -288,7 +288,7 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
     var R = montarResposta(), mk = camposM().filter(function (k) { return String(R.marca[k] || '').trim(); }), iM = passos().indexOf('marca'), iE = passos().indexOf('equipe'), iA = passos().indexOf('apl'), c = D.cliente || {}, hoje = new Date();
     var kv = function (L) { return '<div class="rr">' + L.map(function (x) { return '<span>' + esc(x[0]) + '</span><span>' + x[1] + '</span>'; }).join('') + '</div>'; }, ed = function (a, v, p) { return '<a href="#" data-a="' + a + '" data-v="' + v + '"' + (p != null ? ' data-p="' + p + '"' : '') + '>✎ Editar</a>'; };
     var F = faltas(), h = '<h2 class="t">' + esc(T('passoEnviar')) + '</h2><div class="ds">É este o resumo que vai por e-mail para o Estúdio e para você.</div>';
-    if (F.length) h += '<div class="warn cm"><b>Falta responder:</b> ' + F.map(function (x) { return '<a href="#" data-a="ir-cat" data-v="' + esc(x[0].id) + '" data-p="' + iA + '">' + esc(x[1]) + '</a>'; }).join(', ') + '. Sem isso, não dá para fazer essas aplicações.</div>';
+    if (F.length) h += '<div class="warn cm"><b>Sem estas respostas, não conseguimos fazer:</b> ' + F.map(function (x) { return '<a href="#" data-a="ir-cat" data-v="' + esc(x[0].id) + '" data-p="' + iA + '">' + esc(x[1]) + '</a>'; }).join(', ') + '. Dá para voltar e responder, ou enviar assim mesmo.</div>';
     h += '<div class="rec"><div class="rh"><span class="avs"><span style="' + corCli() + ';width:34px;height:34px">' + esc(sigla()) + '</span></span><div><b>' + esc(c.nome || '') + '</b><small>Formulário de produção, ' + esc(hoje.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })) + '</small></div></div>';
     h += '<div class="rs"><div class="rt">MARCA' + ed('passo', iM) + '</div>' + (mk.length ? kv(mk.map(function (k) { return [k, esc(R.marca[k])]; })) : '<div class="ds">Nenhum dado preenchido.</div>') + '</div>';
     if (pedeEquipe()) h += '<div class="rs"><div class="rt">EQUIPE' + ed('passo', iE) + '</div>' + (R.equipe.length ? kv(R.equipe.map(function (p) { return [p.campos.Nome, esc([p.campos.Cargo, p.campos['E-mail'], p.campos.Telefone].filter(Boolean).join(', ') || 'só o nome')]; })) : '<div class="ds">Sem equipe.</div>') + '</div>';
@@ -304,9 +304,9 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
   function modalEnviar() { var F = faltas();
     return '<div class="mo" role="dialog" aria-modal="true" aria-labelledby="mo-t"><div class="mc"><h3 id="mo-t">Enviar as respostas</h3><div class="ds">O comprovante, com o resumo, vai para este e-mail. Dá para trocar.</div>' +
       '<input class="in big" id="email" type="email" value="' + esc(S.email) + '" placeholder="nome@marca.com.br" data-email="1" aria-label="E-mail para o comprovante" autocomplete="email">' +
-      (F.length ? '<div class="warn"><b>Falta responder:</b> ' + F.map(function (x) { return '<a href="#" data-a="ir-cat" data-v="' + esc(x[0].id) + '" data-p="' + passos().indexOf('apl') + '">' + esc(x[1]) + '</a>'; }).join(', ') + '. Sem isso, não dá para fazer essas aplicações.</div>' : '') +
+      (F.length ? '<div class="warn"><b>Sem estas respostas, não conseguimos fazer:</b> ' + F.map(function (x) { return '<a href="#" data-a="ir-cat" data-v="' + esc(x[0].id) + '" data-p="' + passos().indexOf('apl') + '">' + esc(x[1]) + '</a>'; }).join(', ') + '. Dá para voltar e responder, ou enviar assim mesmo.</div>' : '') +
       (ERRO ? '<div class="err" role="alert">' + esc(ERRO) + '</div>' : '') +
-      '<div class="mb"><button type="button" class="btn" data-a="conf-x">Voltar</button>' + (F.length ? '' : '<button type="button" class="btn p" data-a="enviar-ok"' + (ENVIANDO ? ' disabled' : '') + '>' + (ENVIANDO ? 'Enviando…' : 'Enviar') + '</button>') + '</div></div></div>'; }
+      '<div class="mb"><button type="button" class="btn" data-a="conf-x">Voltar</button><button type="button" class="btn p" data-a="enviar-ok"' + (ENVIANDO ? ' disabled' : '') + '>' + (ENVIANDO ? 'Enviando…' : F.length ? 'Enviar assim mesmo' : 'Enviar') + '</button></div></div></div>'; }
   /* 0.6.6 (Gabs): depois de enviar, quando começa a produção e a previsão de entrega (dias úteis do projeto, sem fim de semana, feriado nem recesso) */
   function isoD(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function util(d) { var w = d.getDay(), nu = (D.prazo && D.prazo.naoUteis) || []; return w !== 0 && w !== 6 && nu.indexOf(isoD(d)) === -1; }
@@ -411,7 +411,6 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
     if (avisoEmail(S.email) || !S.email) { ERRO = 'Falta um e-mail para receber o comprovante.'; desenhar(); var e = $('email'); if (e) e.focus(); return; }
     if (S.itens && Object.keys(S.itens).some(function (x) { return (S.itens[x].refs || []).some(function (r) { return r.enviando; }); })) { ERRO = 'Os arquivos ainda estão subindo. É só esperar um pouco.'; desenhar(); return; }
     if (!R.itens.length) { ERRO = 'Falta escolher pelo menos uma aplicação.'; desenhar(); return; }
-    if (faltas().length) { desenhar(); return; }
     ERRO = ''; ENVIANDO = true; if (!S.idem) S.idem = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); guardar(); desenhar();
     chamar('brfEnviar', { k: K, resposta: R, idem: S.idem }).then(function (r) {
       ENVIANDO = false; if (!r.ok) { ERRO = r.mensagem || 'Não deu certo agora. É só tentar de novo.'; desenhar(); return; }
