@@ -12,48 +12,55 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#121110;--card:#1B1A18;--card2:#22211F;--line:#2E2C29;--line2:#3D3A36;--fg:#EDEAE4;--muted:#ABA69D;--faint:#878178;--acc:#B8502C;--acc-fg:#F2AC8E;--acc-soft:#3B2118;--ok:#8FD0A8;--err:#F09595}
+:root{--bg:#121110;--card:#1A1917;--card2:#22211F;--line:#2C2A27;--line2:#3B3834;--fg:#EDEAE4;--muted:#A7A298;--faint:#837D74;--acc:#BFE4F3;--acc-ink:#13232A;--acc-soft:#1D2A30;--acc-line:#4F7080;--ok:#8FD0A8;--err:#F09595;--warn:#E8C37A}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-button,input,textarea,select{font:inherit;color:inherit}a{color:var(--acc-fg)}button{cursor:pointer}
-.w{max-width:760px;margin:0 auto;padding:28px 20px 130px}
-.hd{display:flex;align-items:center;gap:14px}.sl{width:44px;height:44px;border-radius:11px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}.sl svg{width:24px;height:24px;fill:#fff}
-.av{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none}
-.hd h1{margin:0;font-size:22px;font-weight:600;line-height:1.2}.hd p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
-.int{color:var(--muted);font-size:14.5px;margin:18px 0 0}.int b{color:var(--fg);font-weight:500}
-.stp{display:flex;gap:6px;margin:22px 0 4px}.stp button{flex:1;border:0;background:none;padding:0;text-align:left}.stp i{display:block;height:4px;border-radius:2px;background:var(--line)}.stp .on i{background:var(--fg)}.stp .at i{background:var(--acc)}.stp span{display:block;font-size:12.5px;color:var(--faint);margin-top:7px}.stp .at span{color:var(--fg)}
-h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);font-size:14px}
-.grp{margin-top:24px}.grp h3{margin:0 0 10px;font-size:13px;color:var(--faint);font-weight:600}
-.fld{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.fld .fx{flex:1;min-width:0}.fld label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
-.ic{width:30px;height:30px;border-radius:8px;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:23px}.ic svg{width:16px;height:16px;fill:none;stroke:#C9C6BF;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.rd{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex:none;margin-top:23px}
-.in,textarea.in{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:15px;outline:none;resize:none;field-sizing:content;min-height:44px}.in:focus{border-color:var(--fg)}.in.er{border-color:#C0573A}
-.msg{font-size:13px;margin-top:5px}.msg.er{color:var(--err)}.msg.ok{color:var(--ok)}
-.tel{display:flex;gap:6px}.tel select{background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:0 8px;height:44px;flex:none;width:112px}
-.end{display:grid;grid-template-columns:1fr 110px;gap:8px}.end .w2{grid-column:1/-1}.end3{display:grid;grid-template-columns:1fr 1fr 74px;gap:8px;margin-top:8px}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.pcd{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px}.pcd .tp{display:flex;align-items:center;gap:12px;margin-bottom:6px}.pav{width:40px;height:40px;border-radius:50%;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}.pcd .tp b{display:block;font-size:15.5px}.pcd .tp small{color:var(--muted)}.pcd .tp .x{margin-left:auto}.pcd .fld .ic,.pcd .fld .rd{width:26px;height:26px;margin-top:21px}.pcd .in{min-height:40px;padding:8px 11px;font-size:14.5px}.pcd .tel select{height:40px;width:96px}
-.pnew{border:1.5px dashed var(--line2);border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px;min-height:160px;background:none}.pnew:hover{border-color:var(--muted);color:var(--fg)}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.cc{display:flex;flex-direction:column;gap:10px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px;min-height:150px}.cc:hover{border-color:var(--line2);background:var(--card2)}.cc .ci{width:40px;height:40px;border-radius:11px;background:var(--acc-soft);display:flex;align-items:center;justify-content:center}.cc .ci svg{width:21px;height:21px;fill:none;stroke:var(--acc-fg);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.cc b{font-size:16.5px;display:block}.cc .ds{font-size:13.5px}.cc .st{margin-top:auto;font-size:13px;color:var(--muted)}.cc .st.ok{color:var(--ok)}
-.vt{display:inline-flex;align-items:center;gap:6px;margin-top:22px;border:0;background:none;color:var(--muted);font-size:14px;padding:0}.vt:hover{color:var(--fg)}
-.cab{display:flex;align-items:center;gap:12px;margin-top:10px}.cab .ci{width:40px;height:40px;border-radius:11px;background:var(--acc-soft);display:flex;align-items:center;justify-content:center;flex:none}.cab .ci svg{width:21px;height:21px;fill:none;stroke:var(--acc-fg);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.cab h2{margin:0;font-size:21px}
-.it{border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--card)}.it>.h{display:flex;align-items:center;gap:10px;padding:14px 16px;width:100%;border:0;background:none;text-align:left}.it>.h .g{flex:1;min-width:0}.it>.h b{font-size:15.5px;font-weight:600}.it>.h small{display:block;color:var(--muted);font-size:13px;margin-top:1px}.it .bd{padding:0 16px 16px}
-.tag{font-size:12px;padding:2px 9px;border-radius:7px;background:var(--line);color:var(--muted);white-space:nowrap}.tag.es{background:var(--acc-soft);color:var(--acc-fg)}
-.lb{font-size:13px;color:var(--muted);margin:14px 0 7px}
-.chs{display:flex;flex-wrap:wrap;gap:6px}.ch{min-height:36px;display:inline-flex;align-items:center;gap:6px;padding:4px 13px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-size:14px}.ch.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.ch .v{font-size:12.5px;opacity:.7}.ch[disabled]{opacity:.4;cursor:default}
-.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;background:none;padding:9px 15px;font-size:14px}.seg .on{background:var(--fg);color:var(--bg)}
-.mais{margin-top:14px;padding:14px 16px;border:1px dashed var(--line2);border-radius:14px}.mais p{margin:0 0 10px}
-.anx{display:flex;flex-direction:column;gap:6px}.anx .f{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}.anx .f a{color:var(--fg)}.lk{display:flex;gap:6px;align-items:stretch}.lk .in{flex:1}
-.ok2{width:44px;min-height:44px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-size:17px;flex:none}.at2{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);font-size:14px;cursor:pointer;flex:none}
-.btn{min-height:44px;padding:0 20px;border-radius:11px;border:1px solid var(--line2);background:transparent;font-weight:600;font-size:15px}.btn.p{background:var(--fg);color:var(--bg);border-color:var(--fg)}.btn.s{min-height:36px;padding:0 13px;font-size:14px;font-weight:500}
-.x{border:0;background:none;color:var(--faint);font-size:19px;padding:0 4px}
-.pe{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:24px 20px 18px}.pe .w2{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}.pe .g{flex:1;color:var(--faint);font-size:13px}
-.err{color:var(--err);font-size:14px;margin-top:8px}.ok{color:var(--ok)}
-.rv{margin-top:22px}.rv h3{margin:0 0 10px;font-size:13px;color:var(--faint);font-weight:600;display:flex;align-items:center;gap:10px}.rv h3 a{font-weight:500;font-size:13px;margin-left:auto}
-.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;font-size:14.5px}.kv span:nth-child(odd){color:var(--muted)}
-.rc{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin-bottom:10px}.rc b{font-size:15.5px}.rc .kv{margin-top:8px;font-size:14px;grid-template-columns:130px 1fr}.rc .vz{color:var(--muted);font-size:14px;margin-top:4px}
+button,input,textarea,select{font:inherit;color:inherit}a{color:var(--acc)}button{cursor:pointer}
+.tb{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}.tbi{max-width:1040px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;gap:12px}
+.avs{display:flex;align-items:center}.avs span{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;border:2px solid var(--bg);flex:none}.avs span+span{margin-left:-9px}.avs .s1{background:var(--acc)}.avs .s1 svg{width:17px;height:17px;fill:var(--acc-ink)}
+.tbi .nm{font-weight:600;font-size:15px;margin-right:18px;white-space:nowrap}.tabx{height:58px;display:flex;align-items:center;font-size:14.5px;border-bottom:2px solid var(--acc);color:var(--fg);font-weight:500}
+.w{max-width:700px;margin:0 auto;padding:26px 20px 130px}.w.lg{max-width:1040px}
+.ti h1{margin:0;font-size:22px;font-weight:600}.ti p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.stp{display:flex;gap:6px;margin:18px 0 2px}.stp button{flex:1;border:0;background:none;padding:0;text-align:left}.stp i{display:block;height:3px;border-radius:2px;background:var(--line)}.stp .on i{background:var(--fg)}.stp .at i{background:var(--acc)}.stp span{display:block;font-size:12.5px;color:var(--faint);margin-top:7px}.stp .at span{color:var(--fg)}
+h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);font-size:14px}
+.grp{margin-top:22px}.grp h3{margin:0 0 8px;font-size:12.5px;color:var(--faint);font-weight:600}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.gg .w2{grid-column:1/-1}
+.fld label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.iw{position:relative}.iw .ic{position:absolute;left:11px;top:12px;width:16px;height:16px;pointer-events:none}.iw .ic svg{width:16px;height:16px;fill:none;stroke:var(--faint);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}.iw .rd{position:absolute;left:9px;top:11px;height:18px;padding:0 4px;border-radius:4px;font-size:9.5px;font-weight:700;color:#fff;display:flex;align-items:center;pointer-events:none}
+.in,textarea.in{width:100%;height:40px;background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:0 12px;font-size:14.5px;outline:none}.iw .in{padding-left:38px}.in:focus{border-color:var(--acc)}.in.er{border-color:#C0573A}textarea.in{height:auto;min-height:40px;padding:9px 12px;resize:none;field-sizing:content}
+.msg{font-size:12.5px;margin-top:4px}.msg:empty{display:none}.msg.er{color:var(--err)}.msg.ok{color:var(--ok)}
+.tel{display:grid;grid-template-columns:92px 1fr;gap:6px}.tel select{height:40px;background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:0 6px;font-size:14px}
+.end{display:grid;grid-template-columns:140px 1fr;gap:10px 12px}.end3{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;margin-top:10px}.end4{display:grid;grid-template-columns:1fr 1fr 70px;gap:10px 12px;margin-top:10px}.end .msg{grid-column:1/-1;margin-top:-4px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.pcd{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}.pcd .tp{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pav{width:34px;height:34px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:12.5px;flex:none}.pcd .tp div{flex:1;min-width:0;line-height:1.2}.pcd .tp b{display:block;font-size:15px}.pcd .tp small{color:var(--muted);font-size:12.5px}.pcd .fld{margin-bottom:10px}
+.pnew{border:1.5px dashed var(--line2);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14.5px;min-height:150px;background:none}.pnew:hover{border-color:var(--muted);color:var(--fg)}
+.lay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;margin-top:22px}
+.sb{border-right:1px solid var(--line);padding-right:16px;align-self:start;position:sticky;top:80px}.sb h4{margin:4px 0 8px;font-size:12.5px;color:var(--faint);font-weight:600}
+.sc{display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 10px;border:0;border-radius:9px;background:none;font-size:14px;color:var(--muted);text-align:left}.sc:hover{background:var(--card2)}.sc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.sc .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc small{font-size:12px;color:var(--faint);white-space:nowrap}.sc .ok{color:var(--ok)}.sc .fx{color:var(--warn)}.sc.at{background:var(--acc-soft);color:var(--fg);font-weight:600}.sc.at svg{color:var(--acc)}
+.prg{margin-top:14px;font-size:12.5px;color:var(--faint)}.bar2{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}.bar2 i{display:block;height:4px;background:var(--acc)}
+.mt h2{margin:0;font-size:19px}.mt>.ds{margin-bottom:14px}
+.it{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--card)}.it>.h{display:flex;align-items:center;gap:10px;padding:12px 14px;width:100%;border:0;background:none;text-align:left}.it>.h .g{flex:1;min-width:0}.it>.h b{font-size:15px;font-weight:600}.it>.h small{display:block;color:var(--muted);font-size:13px;margin-top:1px}.it>.h small.fx{color:var(--warn)}.it .bd{padding:2px 14px 14px;border-top:1px solid var(--line)}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--acc-soft);color:var(--acc);white-space:nowrap}
+.lb{font-size:12.5px;color:var(--muted);margin:14px 0 6px}
+.ckg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ck{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:1px solid var(--line2);border-radius:8px;background:none;font-size:13.5px;color:var(--muted);text-align:left;min-width:0}.ck span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck i{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--faint);font-style:normal;font-size:10.5px;display:flex;align-items:center;justify-content:center;flex:none}.ck.on{border-color:var(--acc-line);color:var(--fg)}.ck.on i{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.ck[disabled]{cursor:default;opacity:.8}
+.fix{font-size:12.5px;color:var(--faint);margin-top:6px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;background:none;padding:7px 13px;font-size:13.5px;color:var(--muted)}.seg .on{background:var(--acc);color:var(--acc-ink);font-weight:500}
+.mais{margin-top:10px;padding:12px 14px;border:1px dashed var(--line2);border-radius:12px}.mais p{margin:0 0 8px;font-size:14px}
+.anx{display:flex;flex-direction:column;gap:6px}.anx .f{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}.anx .f a{color:var(--fg)}.lk{display:flex;gap:6px}.lk .in{flex:1}
+.ok2{width:40px;height:40px;border-radius:9px;border:0;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:700;flex:none}.at2{display:inline-flex;align-items:center;height:40px;padding:0 13px;border-radius:9px;border:1px solid var(--line2);font-size:14px;cursor:pointer;flex:none}
+.btn{height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:transparent;font-weight:600;font-size:14.5px}.btn.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.btn.s{height:34px;padding:0 12px;font-size:13.5px;font-weight:500}
+.x{border:0;background:none;color:var(--faint);font-size:19px;padding:0 4px;line-height:1}
+.pe{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:22px 20px 16px}.pe .w2{max-width:700px;margin:0 auto;display:flex;align-items:center;gap:10px}.pe.lg .w2{max-width:1000px}.pe .g{flex:1;color:var(--faint);font-size:13px}
+.err{color:var(--err);font-size:14px;margin-top:10px}.warn{border:1px solid rgba(232,195,122,.4);background:rgba(232,195,122,.07);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:14px}.warn b{color:var(--warn)}
+.rec{max-width:560px;margin:18px auto 0;background:var(--card);border:1px solid var(--line);border-radius:16px}.rh{padding:16px 20px;border-bottom:1px dashed var(--line2);display:flex;align-items:center;gap:12px}.rh b{font-size:15px;display:block;line-height:1.2}.rh small{color:var(--muted);font-size:12.5px}
+.rs{padding:14px 20px;border-bottom:1px dashed var(--line2)}.rs:last-child{border-bottom:0}.rt{display:flex;align-items:center;font-size:11.5px;letter-spacing:.04em;color:var(--faint);font-weight:600;margin-bottom:8px}.rt a{margin-left:auto;font-size:12.5px;letter-spacing:0;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.rr{display:grid;grid-template-columns:140px 1fr;gap:3px 12px;font-size:13.5px}.rr span:nth-child(odd){color:var(--faint)}
+.ra{margin-top:8px}.ra:first-of-type{margin-top:0}.ra b{font-size:14px}.ra div{font-size:13px;color:var(--muted)}.ra div.fx{color:var(--warn)}
+.cm{max-width:560px;margin:16px auto 0}
 .fim{text-align:center;padding:48px 20px}.fim .c{width:56px;height:56px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}.fim h2{margin:0 0 6px;font-size:22px}
 .vazio{color:var(--muted);text-align:center;padding:60px 20px}
-@media (max-width:620px){.pc,.cats{grid-template-columns:1fr}.kv,.rc .kv{grid-template-columns:1fr}.kv span:nth-child(odd){margin-top:6px}.w{padding-top:18px}.end3{grid-template-columns:1fr 1fr}.end3 .uf{grid-column:auto}}
+@media (max-width:760px){.lay{grid-template-columns:1fr;gap:12px}.sb{position:static;border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;display:flex;gap:6px;overflow-x:auto}.sb h4,.prg{display:none}.sc{width:auto;flex:none;border:1px solid var(--line2);border-radius:999px}.ckg{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.gg,.pc{grid-template-columns:1fr}.tbi .nm{display:none}.w{padding-top:18px}.rr{grid-template-columns:1fr}}
 </style>
+
 </head>
 <body>
 <div id="app"><div class="vazio">Abrindo o formulário…</div></div>
@@ -69,7 +76,7 @@ h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);fon
   var CH = 'sarau_brf_' + K, D = null, S = null, ENV = null, ERRO = '', ENVIANDO = false;
   var $ = function (id) { return document.getElementById(id); };
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var TP = { intro: 'Conte o que vocês precisam. Dá para parar e voltar depois: fica salvo neste aparelho.', passoMarca: 'Os dados da marca', passoMarcaDesc: 'Preencham o que tiverem. Nada é obrigatório. Depois vocês escolhem o que entra em cada aplicação.', passoEquipe: 'A equipe', passoEquipeDesc: 'Só se vocês querem aplicações personalizadas para cada pessoa, como assinatura de e-mail ou cartão de visita. Se não, é só continuar.', passoPecas: 'Aplicações', passoPecasDesc: 'Escolham uma categoria e contem o que vai em cada aplicação.', passoEnviar: 'Conferir e enviar', maisItens: 'Vocês ainda podem escolher', paraQuem: 'Para quem', soMarca: 'Só a marca', marcaEquipe: 'Marca e equipe', daPessoa: 'Da pessoa', daMarca: 'Da marca', programa: 'Quero receber em', obs: 'Alguma observação? (opcional)', ref: 'Referência (opcional)', enviado: 'Recebemos as respostas. Mandamos o comprovante por e-mail.' };
+  var TP = { intro: 'Dá para parar e voltar depois: fica salvo neste aparelho.', passoMarca: 'Os dados da marca', passoMarcaDesc: 'Preencher o que tiver. Nada é obrigatório. Depois, em cada aplicação, é só marcar o que entra.', passoEquipe: 'A equipe', passoEquipeDesc: 'Só para aplicações personalizadas de cada pessoa, como assinatura de e-mail ou cartão de visita. Se não precisar, é só continuar.', passoPecas: 'Aplicações', passoPecasDesc: 'Passar por cada categoria e contar o que vai em cada aplicação.', passoEnviar: 'Conferir antes de enviar', maisItens: 'Ainda dá para escolher', paraQuem: 'Para quem', soMarca: 'Só a marca', marcaEquipe: 'Marca e equipe', daPessoa: 'De cada pessoa', daMarca: 'Da marca', programa: 'Receber em', obs: 'Alguma observação? (opcional)', ref: 'Referência (opcional)', enviado: 'Respostas recebidas. O comprovante foi por e-mail.' };
   function T(k) { var t = (D && D.form && D.form.textos) || {}; return t[k] || TP[k] || ''; }
   function chamar(acao, dados) {
     var corpo = JSON.stringify(Object.assign({ acao: acao }, dados || {}));
@@ -88,23 +95,25 @@ h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);fon
   function camposP() { var L = D.form.perguntarPessoa, b = D.camposPessoa || ['Nome', 'Cargo', 'Telefone', 'E-mail']; if (!Array.isArray(L)) return b; var o = b.filter(function (c) { return c === 'Nome' || L.indexOf(c) !== -1; }); L.forEach(function (c) { if (o.indexOf(c) === -1) o.push(c); }); if (o.indexOf('Nome') === -1) o.unshift('Nome'); return o; }
   function passos() { return ['marca'].concat(pedeEquipe() ? ['equipe'] : []).concat(['apl', 'enviar']); }
   function pg(t) { var m = /^(.*\?)\s*([^?]+\/[^?]+)$/.exec(String(t || '')); return m ? { t: m[1].trim(), ops: m[2].split('/').map(function (x) { return x.trim(); }).filter(String) } : { t: String(t || ''), ops: [] }; }
-  function pqEf(q, s) { q = q || {}; var p = q.paraQuem === 'marcaEquipe' ? 'escolhe' : q.paraQuem; if (p === 'escolhe') return equipeTem() ? (s && s.paraQuem === 'marca' ? 'marca' : 'marcaEquipe') : 'marca'; if (p === 'marca' || (!p && (q.dadosMarca || []).length)) return 'marca'; return ''; }
+  /* para quem, de verdade: "marca ou equipe" só pergunta se tem equipe; "se quiser" pergunta se vai algum dado */
+  function pqEf(q, s) { q = q || {}; var p = q.paraQuem === 'marcaEquipe' ? 'escolhe' : q.paraQuem; if (p === 'escolhe') return equipeTem() ? (s && s.paraQuem === 'marca' ? 'marca' : 'marcaEquipe') : 'marca'; if (p === 'opcional') return s && s.querDados ? 'marca' : ''; if (p === 'marca' || (!p && (q.dadosMarca || []).length)) return 'marca'; return ''; }
   function camposMarcaCheios() { return camposM().filter(function (c) { return (S.marca[c] || '').trim(); }); }
-  function camposPessoaCheios() { return camposP().filter(function (c) { return S.equipe.some(function (p) { return (p.campos[c] || '').trim(); }); }); }
-  /* os dados que entram começam vazios: o cliente marca (Gabs, 14/12: não induzir) */
+  function camposPessoaCheios() { return camposP().filter(function (c) { return c !== 'Nome' && c !== 'Cargo' && S.equipe.some(function (p) { return (p.campos[c] || '').trim(); }); }); }
+  /* os dados que entram começam vazios: o cliente marca (Gabs: não induzir). Nome e cargo entram sempre. */
   function dmEf(s) { var ch = camposMarcaCheios(); return (s.dadosMarca || []).filter(function (c) { return ch.indexOf(c) !== -1; }); }
   function dpEf(s) { var ch = camposPessoaCheios(); return (s.dadosPessoa || []).filter(function (c) { return ch.indexOf(c) !== -1; }); }
-  function itemQ(key) { var r = null; cats().forEach(function (c) { (c.itens || []).concat(c.opcoes || []).forEach(function (it) { if (it.id === key) r = it; }); }); return r; }
-  function novoItem() { return { paraQuem: '', pessoas: null, dadosPessoa: [], dadosMarca: [], programa: '', obs: '', refs: [], resp: {}, aberto: false }; }
+  function faltaDado(q, s) { var p = pqEf(q, s); return p === 'marca' && !dmEf(s).length && camposMarcaCheios().length ? 'Falta marcar os dados da marca' : p === 'marcaEquipe' && s.pessoas && !s.pessoas.length ? 'Falta marcar quem' : ''; }
+  function novoItem() { return { paraQuem: '', querDados: false, pessoas: null, dadosPessoa: [], dadosMarca: [], programa: '', obs: '', refs: [], resp: {}, aberto: false }; }
+  var MARCA_ROT = { 'E-mail': 'E-mail da marca', 'Telefone': 'Telefone da marca', 'Instagram': 'Instagram da marca', 'LinkedIn': 'LinkedIn da marca' };
+  var PESSOA_ROT = { 'E-mail': 'E-mail pessoal', 'Telefone': 'Telefone pessoal', 'Instagram': 'Instagram pessoal', 'LinkedIn': 'LinkedIn pessoal' };
   /* ---------- ícones (as redes vão com as iniciais, sem copiar os logos) */
   var PATH = { 'E-mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', 'Telefone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>', 'Site': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>', 'Endereço': '<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', 'CNPJ': '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', 'Nome': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>', 'Cargo': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/>' };
-  var REDE = { 'Instagram': ['IG', '#8E5A9E'], 'LinkedIn': ['Li', '#3C6E9E'], 'Facebook': ['FB', '#4A63A8'], 'YouTube': ['YT', '#B04A43'], 'TikTok': ['TT', '#3A3A3A'] };
+  var REDE = { 'Instagram': ['IG', '#8E5A9E'], 'LinkedIn': ['in', '#3C6E9E'], 'Facebook': ['FB', '#4A63A8'], 'YouTube': ['YT', '#B04A43'], 'TikTok': ['TT', '#3A3A3A'] };
   function ico(n) { var R = REDE[n]; if (R) return '<span class="rd" style="background:' + R[1] + '" aria-hidden="true">' + R[0] + '</span>'; return '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + (PATH[n] || '<circle cx="12" cy="12" r="3"/>') + '</svg></span>'; }
   function icoCat(nome) { var k = String(nome || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    var p = /papel/.test(k) ? '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' : /rede|social/.test(k) ? '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>' : /apresenta/.test(k) ? '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>' : /embala/.test(k) ? '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' : /merch|brinde/.test(k) ? '<path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 01-8 0z"/>' : /sinal|placa|fachada/.test(k) ? '<rect x="3" y="4" width="18" height="10" rx="1"/><path d="M12 14v7"/>' : '<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>';
+    var p = /papel/.test(k) ? '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' : /rede|social/.test(k) ? '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>' : /apresenta/.test(k) ? '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>' : /editor|revista|livro|catalog/.test(k) ? '<path d="M4 4h7v16H4zM13 4h7v16h-7z"/>' : /embala/.test(k) ? '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' : /merch|brinde/.test(k) ? '<path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 01-8 0z"/>' : /sinal|placa|fachada/.test(k) ? '<rect x="3" y="4" width="18" height="10" rx="1"/><path d="M12 14v7"/>' : '<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'; }
   function grupo(c) { return /^(E-mail|Telefone|Site|WhatsApp)$/.test(c) ? 'Contato' : c === 'Endereço' ? 'Endereço' : /CNPJ|Razão|Inscri/.test(c) ? 'Empresa' : REDE[c] ? 'Redes sociais' : 'Outros'; }
-  /* ---------- formatos: e-mail, CNPJ, telefone com país */
   var PAISES = [['55', '🇧🇷 +55'], ['351', '🇵🇹 +351'], ['1', '🇺🇸 +1'], ['54', '🇦🇷 +54'], ['598', '🇺🇾 +598'], ['595', '🇵🇾 +595'], ['56', '🇨🇱 +56'], ['57', '🇨🇴 +57'], ['52', '🇲🇽 +52'], ['34', '🇪🇸 +34'], ['33', '🇫🇷 +33'], ['39', '🇮🇹 +39'], ['49', '🇩🇪 +49'], ['44', '🇬🇧 +44'], ['41', '🇨🇭 +41'], ['31', '🇳🇱 +31'], ['81', '🇯🇵 +81']];
   function dig(v) { return String(v || '').replace(/\D/g, ''); }
   function avisoEmail(v) { v = String(v || '').trim(); if (!v) return ''; if (v.indexOf('@') === -1) return 'Falta o @ no e-mail. Confiram?'; if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) return 'Parece que falta o final (.com, .com.br…). Confiram?'; if (/\s/.test(v)) return 'O e-mail não pode ter espaço.'; return ''; }
@@ -117,15 +126,15 @@ h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);fon
   /* ---------- estado */
   function iniciar(r) {
     D = r; var salvo = ler();
-    S = { passo: 0, cat: '', marca: {}, end: null, equipe: [], itens: {}, escolhas: {}, outros: {}, email: '', idem: '', inicio: Date.now() };
+    S = { passo: 0, cat: '', marca: {}, end: null, equipe: [], itens: {}, escolhas: {}, outros: {}, email: '', idem: '' };
     camposM().concat(D.camposMarca || []).forEach(function (c) { S.marca[c] = (D.marca || {})[c] || ''; });
     S.equipe = (D.equipe || []).map(function (p) { return { id: p.id, campos: Object.assign({}, p.campos) }; });
     var U = D.ultima && D.ultima.resposta;
-    if (salvo && salvo.marca) { S = Object.assign(S, salvo); S.cat = salvo.cat || ''; }
+    if (salvo && salvo.marca) { S = Object.assign(S, salvo); S.cat = salvo.cat || ''; S.forcar = false; }
     else if (U) {
       Object.keys(U.marca || {}).forEach(function (k) { if (U.marca[k]) S.marca[k] = U.marca[k]; });
       (U.equipe || []).forEach(function (p) { if (!S.equipe.some(function (x) { return x.id === p.id || (x.campos.Nome || '').trim().toLowerCase() === (p.campos.Nome || '').trim().toLowerCase(); })) S.equipe.push({ id: p.id, campos: p.campos }); });
-      (U.itens || []).forEach(function (it) { var key = it.chave || it.nome; S.itens[key] = { paraQuem: it.paraQuem || '', pessoas: it.pessoas || null, dadosPessoa: it.dadosPessoa || [], dadosMarca: it.dadosMarca || [], programa: it.programa || '', obs: it.obs || '', refs: it.refs || [], resp: {}, aberto: false };
+      (U.itens || []).forEach(function (it) { var key = it.chave || it.nome; S.itens[key] = { paraQuem: it.paraQuem || '', querDados: !!(it.dadosMarca || []).length, pessoas: it.pessoas || null, dadosPessoa: (it.dadosPessoa || []).filter(function (c) { return c !== 'Nome' && c !== 'Cargo'; }), dadosMarca: it.dadosMarca || [], programa: it.programa || '', obs: it.obs || '', refs: it.refs || [], resp: {}, aberto: false };
         (it.respostas || []).forEach(function (q, i) { S.itens[key].resp[i] = q.resposta; });
         if (/^outro-/.test(key)) { var cid = key.split('-')[1]; (S.outros[cid] = S.outros[cid] || []).push({ chave: key, nome: it.nome }); }
         else cats().forEach(function (c) { if ((c.opcoes || []).some(function (o) { return o.id === key; })) (S.escolhas[c.id] = S.escolhas[c.id] || []).push(key); }); });
@@ -136,30 +145,30 @@ h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);fon
     desenhar();
   }
   function minutos() { var n = 0, q = 0; cats().forEach(function (c) { (c.itens || []).forEach(function (it) { n++; q += ((it.perguntas || {}).proprias || []).length; }); n += c.limite || 0; }); return Math.max(3, Math.min(20, Math.round(2 + camposM().length * 0.25 + n * 0.7 + q * 0.3))); }
-  /* ---------- topo */
+  function sigla() { var c = D.cliente || {}; return c.sigla || String(c.nome || '').split(/\s+/).map(function (x) { return x.charAt(0); }).slice(0, 3).join('').toUpperCase(); }
+  function corCli() { var c = D.cliente || {}, cor = (c.cores && c.cores[0]) || '#3A3835', claro = parseInt(cor.slice(1, 3), 16) * 0.3 + parseInt(cor.slice(3, 5), 16) * 0.59 + parseInt(cor.slice(5, 7), 16) * 0.11 > 150; return 'background:' + esc(cor) + ';color:' + (claro ? '#121110' : '#fff'); }
+  /* ---------- topo: a barra do portal (selo do Sarau + a marca) e o título */
+  function barra() { var c = D.cliente || {};
+    return '<div class="tb"><div class="tbi"><span class="avs"><span class="s1">' + SELO + '</span><span style="' + corCli() + '">' + esc(sigla()) + '</span></span><span class="nm">' + esc(c.nome || 'Estúdio Sarau') + '</span><span class="tabx">Produção</span></div></div>'; }
   function topo() {
-    var c = D.cliente || {}, cor = (c.cores && c.cores[0]) || '#2E2C29', claro = parseInt(cor.slice(1, 3), 16) * 0.3 + parseInt(cor.slice(3, 5), 16) * 0.59 + parseInt(cor.slice(5, 7), 16) * 0.11 > 150;
-    var av = c.sigla ? '<span class="av" style="background:' + esc(cor) + ';color:' + (claro ? '#121110' : '#fff') + '">' + esc(c.sigla) + '</span>' : '<span class="sl">' + SELO + '</span>';
     var RT = { marca: 'Marca', equipe: 'Equipe', apl: 'Aplicações', enviar: 'Conferir e enviar' };
-    return '<div class="hd">' + av + '<div><h1>' + esc(D.form.titulo || c.nome || 'Estúdio Sarau') + '</h1><p>Formulário de produção do Estúdio Sarau</p></div></div>' +
-      (S.passo === 0 ? '<p class="int">' + esc(T('intro')) + ' <b>Leva uns ' + minutos() + ' minutos.</b></p>' : '') +
+    return '<div class="ti"><h1>' + esc(D.form.titulo || 'Formulário de produção') + '</h1>' + (S.passo === 0 ? '<p>' + esc(T('intro')) + ' Leva uns ' + minutos() + ' minutos.</p>' : '') + (D.form.teste ? '<p style="color:var(--warn)">Link de teste (' + esc(D.form.teste) + '): as respostas não viram peças.</p>' : '') + '</div>' +
       '<div class="stp" role="list">' + passos().map(function (p, i) { return '<button type="button" role="listitem" data-a="passo" data-v="' + i + '" class="' + (i < S.passo ? 'on' : i === S.passo ? 'at' : '') + '"' + (i === S.passo ? ' aria-current="step"' : '') + '><i></i><span>' + RT[p] + '</span></button>'; }).join('') + '</div>';
   }
-  /* ---------- campos */
+  /* ---------- campos: o ícone fica dentro da caixa */
   var DICA = { 'E-mail': 'nome@marca.com.br', 'Site': 'marca.com.br', 'Instagram': '@marca', 'CNPJ': '00.000.000/0001-00', 'LinkedIn': 'linkedin.com/company/marca', 'Facebook': 'facebook.com/marca', 'YouTube': 'youtube.com/@marca', 'Nome': 'Nome e sobrenome', 'Cargo': 'Ex.: Sócia' };
-  function campo(id, c, v, attrs) {
+  function campo(id, c, v, attrs, cls) {
     var av = c === 'E-mail' ? avisoEmail(v) : c === 'CNPJ' ? avisoCnpj(v) : '', inp;
     if (c === 'Telefone') { var pa = (S.paises = S.paises || {})[id] || telPais(v), num = telNum(v, pa); av = avisoTel(num, pa);
-      inp = '<div class="tel"><select data-pais="' + id + '" aria-label="País">' + PAISES.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === pa ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('') + '</select><input class="in' + (av ? ' er' : '') + '" id="' + id + '" inputmode="tel" value="' + esc(num) + '" placeholder="' + (pa === '55' ? '(61) 99999-0000' : 'Número com o código de área') + '" data-tel="' + id + '" ' + attrs + '></div>'; }
-    else inp = '<input class="in' + (av ? ' er' : '') + '" id="' + id + '" ' + (c === 'E-mail' ? 'type="email" inputmode="email" autocomplete="email" ' : c === 'CNPJ' ? 'inputmode="numeric" ' : '') + 'value="' + esc(v || '') + '" placeholder="' + esc(DICA[c] || '') + '" ' + attrs + '>';
-    return '<div class="fld">' + ico(c) + '<div class="fx"><label for="' + id + '">' + esc(c) + '</label>' + inp + '<div class="msg er" id="msg-' + id + '" role="status">' + esc(av) + '</div></div></div>';
+      inp = '<div class="tel"><select data-pais="' + id + '" aria-label="País">' + PAISES.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === pa ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('') + '</select><div class="iw">' + ico(c) + '<input class="in' + (av ? ' er' : '') + '" id="' + id + '" inputmode="tel" value="' + esc(num) + '" placeholder="' + (pa === '55' ? '(61) 99999-0000' : 'Número com código de área') + '" data-tel="' + id + '" ' + attrs + '></div></div>'; }
+    else inp = '<div class="iw">' + ico(c) + '<input class="in' + (av ? ' er' : '') + '" id="' + id + '" ' + (c === 'E-mail' ? 'type="email" inputmode="email" autocomplete="email" ' : c === 'CNPJ' ? 'inputmode="numeric" ' : '') + 'value="' + esc(v || '') + '" placeholder="' + esc(DICA[c] || '') + '" ' + attrs + '></div>';
+    return '<div class="fld' + (cls ? ' ' + cls : '') + '"><label for="' + id + '">' + esc(c) + '</label>' + inp + '<div class="msg er" id="msg-' + id + '" role="status">' + esc(av) + '</div></div>';
   }
   function telaEndereco() {
     var partes = D.form.enderecoPartes !== false, v = S.marca['Endereço'] || '';
-    if (!partes || (v && !S.end && !S.endPartes)) return campo('m-end', 'Endereço', v, 'data-m="Endereço"') + (partes ? '<p class="ds" style="margin:-4px 0 0 42px"><a href="#" data-a="end-partes">Escrever por partes, com o CEP</a></p>' : '');
-    var E2 = S.end = S.end || { cep: '', rua: '', num: '', comp: '', bairro: '', cidade: '', uf: '' }, f = function (k, ph, cls, extra) { return '<input class="in ' + (cls || '') + '" id="end-' + k + '" data-end="' + k + '" value="' + esc(E2[k]) + '" placeholder="' + ph + '" aria-label="' + ph + '"' + (extra || '') + '>'; };
-    return '<div class="fld">' + ico('Endereço') + '<div class="fx"><label for="end-cep">CEP</label><div class="end">' + f('cep', '00000-000', '', ' inputmode="numeric"') + '<span class="msg ok" id="cep-msg" style="align-self:center">' + esc(S.cepMsg || '') + '</span>' + '<div class="w2">' + f('rua', 'Rua, quadra ou avenida') + '</div></div>' +
-      '<div class="end3">' + f('num', 'Número') + f('comp', 'Complemento') + '<span></span></div><div class="end3">' + f('bairro', 'Bairro') + f('cidade', 'Cidade') + f('uf', 'UF', 'uf', ' maxlength="2"') + '</div></div></div>';
+    if (!partes || (v && !S.end && !S.endPartes)) return '<div class="gg">' + campo('m-end', 'Endereço', v, 'data-m="Endereço"', 'w2') + '</div>' + (partes ? '<p class="ds" style="margin:6px 0 0"><a href="#" data-a="end-partes">Escrever por partes, com o CEP</a></p>' : '');
+    var E2 = S.end = S.end || { cep: '', rua: '', num: '', comp: '', bairro: '', cidade: '', uf: '' }, f = function (k, rot, ph, extra) { return '<div class="fld"><label for="end-' + k + '">' + rot + '</label>' + (k === 'cep' ? '<div class="iw">' + ico('Endereço') : '<div>') + '<input class="in" id="end-' + k + '" data-end="' + k + '" value="' + esc(E2[k]) + '" placeholder="' + ph + '"' + (extra || '') + '></div></div>'; };
+    return '<div class="end">' + f('cep', 'CEP', '00000-000', ' inputmode="numeric" maxlength="9"') + f('rua', 'Rua', 'Rua, quadra ou avenida') + '<div class="msg ok" id="cep-msg">' + esc(S.cepMsg || '') + '</div></div><div class="end3">' + f('num', 'Número', '') + f('comp', 'Complemento', 'Apto, sala…') + '</div><div class="end4">' + f('bairro', 'Bairro', '') + f('cidade', 'Cidade', '') + f('uf', 'UF', '', ' maxlength="2"') + '</div>';
   }
   function montaEnd() { var e = S.end; if (!e) return; var cep = dig(e.cep), l1 = [e.rua, e.num].filter(function (x) { return String(x).trim(); }).join(', ');
     S.marca['Endereço'] = [l1 + (e.comp ? ' - ' + e.comp : ''), e.bairro, [e.cidade, (e.uf || '').toUpperCase()].filter(Boolean).join(' - '), cep.length === 8 ? 'CEP ' + cep.replace(/^(\d{5})(\d{3})$/, '$1-$2') : ''].filter(function (x) { return String(x).trim(); }).join(', '); }
@@ -169,63 +178,67 @@ h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);fon
   function telaMarca() {
     var G = {}, ord = ['Contato', 'Endereço', 'Empresa', 'Redes sociais', 'Outros']; camposM().forEach(function (c) { (G[grupo(c)] = G[grupo(c)] || []).push(c); });
     return '<h2 class="t">' + esc(T('passoMarca')) + '</h2><div class="ds">' + esc(T('passoMarcaDesc')) + '</div>' + ord.filter(function (g) { return G[g]; }).map(function (g) {
-      return '<div class="grp"><h3>' + g + '</h3>' + G[g].map(function (c, i) { return c === 'Endereço' ? telaEndereco() : campo('m-' + g.charAt(0) + i, c, S.marca[c], 'data-m="' + esc(c) + '"'); }).join('') + '</div>'; }).join(''); }
-  var CORP = ['#B8502C', '#5F7F96', '#7E8A5A', '#8E5A9E', '#A57A3A', '#4F8A86'];
+      return '<div class="grp"><h3>' + g + '</h3>' + (g === 'Endereço' ? telaEndereco() : '<div class="gg">' + G[g].map(function (c, i) { return campo('m-' + g.charAt(0) + i, c, S.marca[c], 'data-m="' + esc(c) + '"', G[g].length % 2 && i === G[g].length - 1 ? 'w2' : ''); }).join('') + '</div>') + '</div>'; }).join(''); }
   function telaEquipe() {
     var cp = camposP();
     return '<h2 class="t">' + esc(T('passoEquipe')) + '</h2><div class="ds">' + esc(T('passoEquipeDesc')) + '</div><div class="pc">' + S.equipe.map(function (p, pi) {
       var nm = (p.campos.Nome || '').trim(), ini = nm ? nm.split(/\s+/).map(function (x) { return x.charAt(0); }).slice(0, 2).join('').toUpperCase() : '+';
-      return '<div class="pcd"><div class="tp"><span class="pav" style="background:' + CORP[pi % CORP.length] + '">' + esc(ini) + '</span><div><b>' + esc(nm || 'Pessoa nova') + '</b><small>' + esc(p.campos.Cargo || '') + '</small></div>' + (/^PCL-/.test(p.id) ? '' : '<button type="button" class="x" data-a="pes-x" data-v="' + pi + '" aria-label="Tirar esta pessoa">×</button>') + '</div>' +
+      return '<div class="pcd"><div class="tp"><span class="pav">' + esc(ini) + '</span><div><b>' + esc(nm || 'Pessoa nova') + '</b><small>' + esc(p.campos.Cargo || '') + '</small></div>' + (/^PCL-/.test(p.id) ? '' : '<button type="button" class="x" data-a="pes-x" data-v="' + pi + '" aria-label="Tirar esta pessoa">×</button>') + '</div>' +
         cp.map(function (c, ci) { return campo('p' + pi + '-' + ci, c, p.campos[c], 'data-p="' + pi + '" data-c="' + esc(c) + '"'); }).join('') + '</div>'; }).join('') +
       '<button type="button" class="pnew" data-a="pes-add">+ Pessoa da equipe</button></div>'; }
-  /* ---------- aplicações: um caminho por categoria */
-  function chip(rot, on, a, v, extra, dis) { return '<button type="button" class="ch' + (on ? ' on' : '') + '" data-a="' + a + '" data-v="' + esc(v) + '"' + (extra || '') + ' aria-pressed="' + !!on + '"' + (dis ? ' disabled' : '') + '>' + (on ? '✓ ' : '') + rot + '</button>'; }
-  function respondido(q, s) { return !!(dmEf(s).length || dpEf(s).length || s.programa || s.obs || s.refs.length || Object.keys(s.resp).some(function (k) { return s.resp[k]; })); }
-  function resumoItem(q, s) { var r = [], p = pqEf(q, s); var n = (p === 'marcaEquipe' ? dpEf(s).length : 0) + (p ? dmEf(s).length : 0); if (p === 'marcaEquipe') r.push('marca e equipe'); if (n) r.push(n + (n > 1 ? ' dados' : ' dado')); (q.proprias || []).forEach(function (t, i) { if (s.resp[i] && pg(t).ops.length) r.push(String(s.resp[i]).toLowerCase()); }); if (s.programa) r.push('em ' + s.programa); if (s.obs) r.push('com observação'); if (s.refs.length) r.push(s.refs.length + (s.refs.length > 1 ? ' referências' : ' referência')); return r.length ? r.join(', ') : 'Toquem para responder'; }
+  /* ---------- aplicações: categorias na lateral */
+  function ck(rot, on, a, v, extra, dis) { return '<button type="button" class="ck' + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + !!on + '" data-a="' + a + '" data-v="' + esc(v) + '"' + (extra || '') + (dis ? ' disabled' : '') + '><i>' + (on ? '✓' : '') + '</i><span>' + rot + '</span></button>'; }
+  function respondido(q, s) { return !!(dmEf(s).length || dpEf(s).length || (pqEf(q, s) === 'marcaEquipe') || s.programa || s.obs || s.refs.length || Object.keys(s.resp).some(function (k) { return s.resp[k]; })); }
+  function resumoItem(q, s) { var f = faltaDado(q, s); if (f) return f; var r = [], p = pqEf(q, s); if (p === 'marcaEquipe') r.push('marca e equipe'); var n = (p ? dmEf(s).length : 0) + (p === 'marcaEquipe' ? dpEf(s).length : 0); if (n) r.push(n + (n > 1 ? ' dados' : ' dado')); (q.proprias || []).forEach(function (t, i) { if (s.resp[i] && pg(t).ops.length) r.push(String(s.resp[i]).toLowerCase()); }); if (s.programa) r.push('em ' + s.programa); if (s.obs) r.push('com observação'); if (s.refs.length) r.push(s.refs.length + (s.refs.length > 1 ? ' referências' : ' referência')); return r.length ? r.join(', ') : 'Tocar para responder'; }
   function perguntas(key, q, s) {
-    q = q || {}; var h = '', eqs = S.equipe.filter(function (p) { return (p.campos.Nome || '').trim(); }), p0 = q.paraQuem === 'marcaEquipe' ? 'escolhe' : q.paraQuem, pq = pqEf(q, s);
-    if (p0 === 'escolhe' && equipeTem()) h += '<div class="lb">' + esc(T('paraQuem')) + '</div><div class="seg">' + [['marca', T('soMarca')], ['marcaEquipe', T('marcaEquipe')]].map(function (o) { return '<button type="button" data-a="pq" data-k="' + esc(key) + '" data-v="' + o[0] + '" class="' + (pq === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
+    q = q || {}; var h = '', eqs = S.equipe.filter(function (p) { return (p.campos.Nome || '').trim(); }), p0 = q.paraQuem === 'marcaEquipe' ? 'escolhe' : q.paraQuem, pq = pqEf(q, s), k = ' data-k="' + esc(key) + '"';
+    if (p0 === 'escolhe' && equipeTem()) h += '<div class="lb">' + esc(T('paraQuem')) + '</div><div class="seg">' + [['marca', T('soMarca')], ['marcaEquipe', T('marcaEquipe')]].map(function (o) { return '<button type="button" data-a="pq"' + k + ' data-v="' + o[0] + '" class="' + (pq === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
+    if (p0 === 'opcional') h += '<div class="lb">Vai algum dado da marca?</div><div class="seg">' + [['', 'Não'], ['1', 'Sim, escolher']].map(function (o) { var on = !!s.querDados === !!o[0]; return '<button type="button" data-a="quer"' + k + ' data-v="' + o[0] + '" class="' + (on ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>';
     if (pq === 'marcaEquipe') {
-      h += '<div class="lb">Pessoas</div><div class="chs">' + eqs.map(function (p) { return chip(esc(p.campos.Nome), s.pessoas == null || s.pessoas.indexOf(p.id) !== -1, 'pp', p.id, ' data-k="' + esc(key) + '"'); }).join('') + '</div>';
-      var cpP = camposPessoaCheios(), dP = dpEf(s); if (cpP.length) h += '<div class="lb">' + esc(T('daPessoa')) + ': marquem o que entra</div><div class="chs">' + cpP.map(function (c) { return chip(esc(c), dP.indexOf(c) !== -1, 'dp', c, ' data-k="' + esc(key) + '"'); }).join('') + '</div>';
+      h += '<div class="lb">Quem</div><div class="ckg">' + eqs.map(function (p) { return ck(esc(p.campos.Nome), s.pessoas == null || s.pessoas.indexOf(p.id) !== -1, 'pp', p.id, k); }).join('') + '</div>';
+      var cpP = camposPessoaCheios(), dP = dpEf(s);
+      h += '<div class="lb">' + esc(T('daPessoa')) + '</div><div class="ckg">' + ck('Nome e cargo', true, 'nada', '', k, true) + cpP.map(function (c) { return ck(esc(PESSOA_ROT[c] || c), dP.indexOf(c) !== -1, 'dp', c, k); }).join('') + '</div><div class="fix">Nome e cargo entram sempre (só o nome, se não tiver cargo).</div>';
     }
     if (pq) { var cmM = camposMarcaCheios(), dM = dmEf(s);
-      h += '<div class="lb">' + (pq === 'marcaEquipe' ? esc(T('daMarca')) + ': marquem o que entra' : 'Marquem o que entra') + '</div>' + (cmM.length ? '<div class="chs">' + cmM.map(function (c) { var v = (S.marca[c] || '').trim(); return chip(esc(c) + (v ? ' <span class="v">' + esc(v.length > 26 ? v.slice(0, 24) + '…' : v) + '</span>' : ''), dM.indexOf(c) !== -1, 'dm', c, ' data-k="' + esc(key) + '"'); }).join('') + '</div>' : '<div class="ds">Vocês ainda não preencheram os dados da marca. <a href="#" data-a="passo" data-v="0">Preencher</a></div>'); }
-    if ((q.programa || []).length) h += '<div class="lb">' + esc(q.programaTxt || T('programa')) + '</div><div class="seg">' + q.programa.map(function (o) { return '<button type="button" data-a="prog" data-k="' + esc(key) + '" data-v="' + esc(o) + '" class="' + (s.programa === o ? 'on' : '') + '">' + esc(o) + '</button>'; }).join('') + '</div>';
-    (q.proprias || []).forEach(function (t, i) { var P = pg(t); h += '<div class="lb">' + esc(P.t) + '</div>' + (P.ops.length ? '<div class="seg">' + P.ops.map(function (o) { return '<button type="button" data-a="resp" data-k="' + esc(key) + '" data-i="' + i + '" data-v="' + esc(o) + '" class="' + (s.resp[i] === o ? 'on' : '') + '">' + esc(o) + '</button>'; }).join('') + '</div>' : '<textarea rows="1" class="in" data-r="' + esc(key) + '" data-i="' + i + '">' + esc(s.resp[i] || '') + '</textarea>'); });
-    if (q.obs !== false) h += '<div class="lb">' + esc(T('obs')) + '</div><textarea rows="1" class="in" data-o="' + esc(key) + '" placeholder="Algo que precisamos saber">' + esc(s.obs) + '</textarea>';
-    if (q.ref !== false) h += '<div class="lb">' + esc(T('ref')) + '</div><div class="anx">' + s.refs.map(function (r, i) { return '<div class="f">' + (r.enviando ? '<span>Enviando ' + esc(r.nome) + '…</span>' : '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.nome) + '</a>') + '<button type="button" class="x" data-a="ref-x" data-k="' + esc(key) + '" data-v="' + i + '" aria-label="Tirar">×</button></div>'; }).join('') +
-      '<div class="lk"><input class="in" id="lk-' + esc(key) + '" placeholder="Colem um link (Drive, Pinterest, WeTransfer…)" data-lk="' + esc(key) + '"><button type="button" class="ok2" data-a="ref-lk" data-k="' + esc(key) + '" aria-label="Adicionar o link" title="Adicionar o link">✓</button>' + (D.anexos ? '<label class="at2">Anexar<input type="file" hidden data-f="' + esc(key) + '" multiple></label>' : '') + '</div></div>';
+      h += '<div class="lb">' + esc(T('daMarca')) + '</div>' + (cmM.length ? '<div class="ckg">' + cmM.map(function (c) { return ck(esc(MARCA_ROT[c] || c), dM.indexOf(c) !== -1, 'dm', c, k); }).join('') + '</div>' : '<div class="ds">Os dados da marca ainda não foram preenchidos. <a href="#" data-a="passo" data-v="0">Preencher</a></div>'); }
+    if ((q.programa || []).length) h += '<div class="lb">' + esc(q.programaTxt || T('programa')) + '</div><div class="seg">' + q.programa.map(function (o) { return '<button type="button" data-a="prog"' + k + ' data-v="' + esc(o) + '" class="' + (s.programa === o ? 'on' : '') + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+    (q.proprias || []).forEach(function (t, i) { var P = pg(t); h += '<div class="lb">' + esc(P.t) + '</div>' + (P.ops.length ? '<div class="seg">' + P.ops.map(function (o) { return '<button type="button" data-a="resp"' + k + ' data-i="' + i + '" data-v="' + esc(o) + '" class="' + (s.resp[i] === o ? 'on' : '') + '">' + esc(o) + '</button>'; }).join('') + '</div>' : '<textarea rows="1" class="in" data-r="' + esc(key) + '" data-i="' + i + '">' + esc(s.resp[i] || '') + '</textarea>'); });
+    if (q.obs !== false) h += '<div class="lb">' + esc(T('obs')) + '</div><textarea rows="1" class="in" data-o="' + esc(key) + '" placeholder="Algo importante para esta aplicação">' + esc(s.obs) + '</textarea>';
+    if (q.ref !== false) h += '<div class="lb">' + esc(T('ref')) + '</div><div class="anx">' + s.refs.map(function (r, i) { return '<div class="f">' + (r.enviando ? '<span>Enviando ' + esc(r.nome) + '…</span>' : '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.nome) + '</a>') + '<button type="button" class="x" data-a="ref-x"' + k + ' data-v="' + i + '" aria-label="Tirar">×</button></div>'; }).join('') +
+      '<div class="lk"><input class="in" id="lk-' + esc(key) + '" placeholder="Colar um link (Drive, Pinterest, WeTransfer…)" data-lk="' + esc(key) + '"><button type="button" class="ok2" data-a="ref-lk"' + k + ' aria-label="Adicionar o link" title="Adicionar o link">✓</button>' + (D.anexos ? '<label class="at2">Anexar<input type="file" hidden data-f="' + esc(key) + '" multiple></label>' : '') + '</div></div>';
     return h;
   }
-  function blocoItem(key, nome, q, tipo, outroC) {
-    var s = S.itens[key] = S.itens[key] || novoItem();
-    return '<div class="it"><button type="button" class="h" data-a="abre" data-k="' + esc(key) + '" aria-expanded="' + !!s.aberto + '"><span class="g"><b>' + esc(nome) + '</b><small>' + esc(resumoItem(q, s)) + '</small></span>' + (tipo ? '<span class="tag es">' + tipo + '</span>' : '') + '<span aria-hidden="true">' + (s.aberto ? '⌃' : '⌄') + '</span></button>' + (s.aberto ? '<div class="bd">' + perguntas(key, q, s) + (outroC ? '<p><button type="button" class="btn s" data-a="outro-x" data-c="' + esc(outroC) + '" data-k="' + esc(key) + '">Tirar ' + esc(nome) + '</button></p>' : '') + '</div>' : '') + '</div>';
+  function blocoItem(key, nome, q, tag, outroC) {
+    var s = S.itens[key] = S.itens[key] || novoItem(), f = faltaDado(q, s);
+    return '<div class="it"><button type="button" class="h" data-a="abre" data-k="' + esc(key) + '" aria-expanded="' + !!s.aberto + '"><span class="g"><b>' + esc(nome) + '</b><small' + (f ? ' class="fx"' : '') + '>' + esc(resumoItem(q, s)) + '</small></span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '<span aria-hidden="true">' + (s.aberto ? '⌃' : '⌄') + '</span></button>' + (s.aberto ? '<div class="bd">' + perguntas(key, q, s) + (outroC ? '<p><button type="button" class="btn s" data-a="outro-x" data-c="' + esc(outroC) + '" data-k="' + esc(key) + '">Tirar ' + esc(nome) + '</button></p>' : '') + '</div>' : '') + '</div>';
   }
   function itensCat(c) { var L = []; (c.itens || []).forEach(function (it) { L.push([it.id, it.nome, it.perguntas]); }); (S.escolhas[c.id] || []).forEach(function (oid) { var o = (c.opcoes || []).filter(function (x) { return x.id === oid; })[0]; if (o) L.push([o.id, o.nome, o.perguntas]); }); (S.outros[c.id] || []).forEach(function (o) { L.push([o.chave, o.nome, { obs: true, ref: true }]); }); return L; }
-  function estadoCat(c) { var L = itensCat(c), r = L.filter(function (x) { var s = S.itens[x[0]]; return s && respondido(x[2], s); }).length, lim = c.limite || 0, usados = (S.escolhas[c.id] || []).length + (S.outros[c.id] || []).length;
-    var p = []; if (L.length) p.push(L.length === 1 ? '1 aplicação' : L.length + ' aplicações'); if (lim > usados) p.push((L.length ? 'podem escolher mais ' : 'podem escolher até ') + (lim - usados)); return { txt: p.join(', '), r: r, n: L.length, ok: L.length && r === L.length && lim <= usados }; }
+  function estadoCat(c) { var L = itensCat(c), r = L.filter(function (x) { var s = S.itens[x[0]]; return s && respondido(x[2], s); }).length, f = L.some(function (x) { var s = S.itens[x[0]]; return s && faltaDado(x[2], s); }), lim = c.limite || 0, usados = (S.escolhas[c.id] || []).length + (S.outros[c.id] || []).length;
+    var t = []; if ((c.itens || []).length) t.push(String(c.itens.length)); if (lim > usados) t.push('escolher ' + (lim - usados)); return { txt: t.join(' + '), ok: !f && L.length && r === L.length && lim <= usados, f: f }; }
   function telaApl() {
-    var C = cats(), c = C.filter(function (x) { return x.id === S.cat; })[0];
-    if (!c) return '<h2 class="t">' + esc(T('passoPecas')) + '</h2><div class="ds">' + esc(T('passoPecasDesc')) + '</div><div class="cats">' + C.map(function (k) { var e = estadoCat(k);
-      return '<button type="button" class="cc" data-a="cat" data-v="' + esc(k.id) + '"><span class="ci">' + icoCat(k.nome) + '</span><span><b>' + esc(k.nome) + '</b>' + (k.desc ? '<span class="ds">' + esc(k.desc) + '</span>' : '') + '</span><span class="st' + (e.ok ? ' ok' : '') + '">' + (e.ok ? '✓ Respondido' : esc(e.txt) + (e.r ? '. ' + e.r + ' respondida' + (e.r > 1 ? 's' : '') : '')) + '</span></button>'; }).join('') + '</div>';
-    var ix = C.indexOf(c), esc_ = S.escolhas[c.id] || [], out = S.outros[c.id] || [], usados = esc_.length + out.length, lim = c.limite || 0, resta = Math.max(0, lim - usados), nomeC = esc(c.nome.toLowerCase()), ja = (c.itens || []).length, semLista = !(c.opcoes || []).length;
-    var h = '<button type="button" class="vt" data-a="cat" data-v="">‹ Todas as aplicações</button><div class="cab"><span class="ci">' + icoCat(c.nome) + '</span><div><h2>' + esc(c.nome) + '</h2><div class="ds">' + (C.length > 1 ? 'Categoria ' + (ix + 1) + ' de ' + C.length : '') + '</div></div></div>' + (c.desc ? '<p class="ds">' + esc(c.desc) + '</p>' : '');
+    var C = cats(); if (!C.length) return '<h2 class="t">' + esc(T('passoPecas')) + '</h2><div class="ds">Nada para responder aqui.</div>';
+    var c = C.filter(function (x) { return x.id === S.cat; })[0] || C[0]; S.cat = c.id;
+    var feitas = C.filter(function (x) { return estadoCat(x).ok; }).length;
+    var side = '<nav class="sb" aria-label="Categorias"><h4>Categorias</h4>' + C.map(function (x) { var e = estadoCat(x); return '<button type="button" class="sc' + (x === c ? ' at' : '') + '" data-a="cat" data-v="' + esc(x.id) + '"' + (x === c ? ' aria-current="true"' : '') + '>' + icoCat(x.nome) + '<span class="n">' + esc(x.nome) + '</span>' + (e.ok ? '<span class="ok" aria-label="respondida">✓</span>' : e.f ? '<small class="fx">falta</small>' : '<small>' + esc(e.txt) + '</small>') + '</button>'; }).join('') +
+      '<div class="prg">' + feitas + ' de ' + C.length + ' categorias respondidas<div class="bar2"><i style="width:' + Math.round(100 * feitas / C.length) + '%"></i></div></div></nav>';
+    var esc_ = S.escolhas[c.id] || [], out = S.outros[c.id] || [], usados = esc_.length + out.length, lim = c.limite || 0, resta = Math.max(0, lim - usados), nomeC = esc(c.nome.toLowerCase()), ja = (c.itens || []).length, semLista = !(c.opcoes || []).length;
+    var h = '<div class="mt"><h2>' + esc(c.nome) + '</h2><div class="ds">' + esc(c.desc || T('passoPecasDesc')) + '</div>';
     h += (c.itens || []).map(function (it) { return blocoItem(it.id, it.nome, it.perguntas, ''); }).join('');
     if (lim > 0) {
-      h += '<div class="mais"><p>' + (resta ? esc(ja || usados ? T('maisItens') : 'Vocês podem escolher') + ' <b>' + (ja || usados ? 'mais ' : 'até ') + resta + (resta > 1 ? ' aplicações' : ' aplicação') + '</b> de ' + nomeC + (semLista ? '. Escrevam qual' + (resta > 1 ? ' é cada uma' : '') + ':' : '.') : '<span class="ok">✓</span> Vocês escolheram ' + usados + (usados > 1 ? ' aplicações' : ' aplicação') + ' de ' + nomeC + '.') + '</p>' +
+      h += '<div class="mais"><p>' + (resta ? esc(ja || usados ? T('maisItens') : 'Dá para escolher') + ' <b>' + (ja || usados ? 'mais ' : 'até ') + resta + (resta > 1 ? ' aplicações' : ' aplicação') + '</b> de ' + nomeC + (semLista ? '. Escrever qual:' : '.') : '<span class="ok">✓</span> ' + usados + (usados > 1 ? ' aplicações escolhidas' : ' aplicação escolhida') + ' de ' + nomeC + '.') + '</p>' +
         (semLista ? (resta ? '<div class="lk"><input class="in" id="out-' + esc(c.id) + '" placeholder="Nome da aplicação" data-enter="outro-ok" data-c="' + esc(c.id) + '"><button type="button" class="ok2" data-a="outro-ok" data-c="' + esc(c.id) + '" aria-label="Adicionar">✓</button></div>' : '') :
-          '<div class="chs">' + (c.opcoes || []).map(function (o) { var on = esc_.indexOf(o.id) !== -1; return chip(esc(o.nome), on, 'op', o.id, ' data-c="' + esc(c.id) + '"', !on && !resta); }).join('') + (c.outro ? '<button type="button" class="ch" data-a="outro" data-c="' + esc(c.id) + '"' + (resta ? '' : ' disabled') + '>+ Outra</button>' : '') + '</div>' +
+          '<div class="ckg">' + (c.opcoes || []).map(function (o) { var on = esc_.indexOf(o.id) !== -1; return ck(esc(o.nome), on, 'op', o.id, ' data-c="' + esc(c.id) + '"', !on && !resta); }).join('') + (c.outro && resta ? '<button type="button" class="ck" data-a="outro" data-c="' + esc(c.id) + '"><i>+</i><span>Outra</span></button>' : '') + '</div>' +
           (S.outroAberto === c.id ? '<div class="lk" style="margin-top:8px"><input class="in" id="out-' + esc(c.id) + '" placeholder="Qual aplicação?" data-enter="outro-ok" data-c="' + esc(c.id) + '"><button type="button" class="ok2" data-a="outro-ok" data-c="' + esc(c.id) + '" aria-label="Adicionar">✓</button></div>' : '')) + '</div>';
       h += esc_.map(function (oid) { var o = (c.opcoes || []).filter(function (x) { return x.id === oid; })[0]; return o ? blocoItem(o.id, o.nome, o.perguntas, 'escolhida') : ''; }).join('');
       h += out.map(function (o) { return blocoItem(o.chave, o.nome, { obs: true, ref: true }, 'escolhida', c.id); }).join('');
     }
-    return h;
+    return '<div class="lay">' + side + h + '</div></div>';
   }
   function montarResposta() {
     var itens = [];
     cats().forEach(function (c) {
-      var add = function (key, nome, q, extra) { var s = S.itens[key] || novoItem(); q = q || {}; var p = pqEf(q, s); itens.push(Object.assign({ chave: key, nome: nome, categoria: c.nome, paraQuem: p, pessoas: p === 'marcaEquipe' ? (s.pessoas == null ? S.equipe.filter(function (x) { return (x.campos.Nome || '').trim(); }).map(function (x) { return x.id; }) : s.pessoas) : [], dadosPessoa: p === 'marcaEquipe' ? dpEf(s) : [], dadosMarca: p ? dmEf(s) : [], programa: s.programa, obs: s.obs,
+      var add = function (key, nome, q, extra) { var s = S.itens[key] || novoItem(); q = q || {}; var p = pqEf(q, s), dp = p === 'marcaEquipe' ? ['Nome', 'Cargo'].concat(dpEf(s)) : [];
+        itens.push(Object.assign({ chave: key, nome: nome, categoria: c.nome, paraQuem: p, pessoas: p === 'marcaEquipe' ? (s.pessoas == null ? S.equipe.filter(function (x) { return (x.campos.Nome || '').trim(); }).map(function (x) { return x.id; }) : s.pessoas) : [], dadosPessoa: dp, dadosMarca: p ? dmEf(s) : [], programa: s.programa, obs: s.obs,
         respostas: (q.proprias || []).map(function (t, i) { return { pergunta: pg(t).t, resposta: s.resp[i] || '' }; }), refs: s.refs.filter(function (r) { return r.link; }).map(function (r) { return { nome: r.nome, link: r.link }; }) }, extra || {})); };
       (c.itens || []).forEach(function (it) { add(it.id, it.nome, it.perguntas, { pecaId: it.pecaId || '', partes: it.partes || [] }); });
       (S.escolhas[c.id] || []).forEach(function (oid) { var o = (c.opcoes || []).filter(function (x) { return x.id === oid; })[0]; if (o) add(o.id, o.nome, o.perguntas); });
@@ -233,44 +246,49 @@ h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);fon
     });
     return { email: S.email, marca: S.marca, equipe: pedeEquipe() ? S.equipe.filter(function (p) { return (p.campos.Nome || '').trim(); }) : [], itens: itens };
   }
-  /* ---------- conferir */
+  function faltas() { var L = []; cats().forEach(function (c) { itensCat(c).forEach(function (x) { var s = S.itens[x[0]]; if (s && faltaDado(x[2], s)) L.push([c, x[1]]); }); }); return L; }
+  /* ---------- conferir: um recibo */
   function telaEnviar() {
-    var R = montarResposta(), mk = camposM().filter(function (k) { return String(R.marca[k] || '').trim(); }), iM = passos().indexOf('marca'), iE = passos().indexOf('equipe'), iA = passos().indexOf('apl');
-    var kv = function (L) { return '<div class="kv">' + L.map(function (x) { return '<span>' + esc(x[0]) + '</span><span>' + x[1] + '</span>'; }).join('') + '</div>'; };
-    var h = '<h2 class="t">' + esc(T('passoEnviar')) + '</h2><div class="ds">Confiram tudo antes de mandar. Dá para voltar e mudar qualquer coisa.</div>';
-    h += '<div class="rv"><h3>Marca <a href="#" data-a="passo" data-v="' + iM + '">Mudar</a></h3>' + (mk.length ? kv(mk.map(function (k) { return [k, esc(R.marca[k])]; })) : '<div class="ds">Nenhum dado preenchido.</div>') + '</div>';
-    if (pedeEquipe()) h += '<div class="rv"><h3>Equipe <a href="#" data-a="passo" data-v="' + iE + '">Mudar</a></h3>' + (R.equipe.length ? kv(R.equipe.map(function (p) { return [p.campos.Nome, esc([p.campos.Cargo, p.campos['E-mail'], p.campos.Telefone].filter(Boolean).join(', ') || 'só o nome')]; })) : '<div class="ds">Sem equipe.</div>') + '</div>';
-    cats().forEach(function (c) { var L = R.itens.filter(function (it) { return it.categoria === c.nome; }); if (!L.length) return;
-      h += '<div class="rv"><h3>' + esc(c.nome) + ' <a href="#" data-a="ir-cat" data-v="' + esc(c.id) + '" data-p="' + iA + '">Mudar</a></h3>' + L.map(function (it) { var d = [];
-        if (it.paraQuem === 'marcaEquipe') d.push(['Para', 'a marca e ' + esc(it.pessoas.map(function (id) { var p = S.equipe.filter(function (x) { return x.id === id; })[0]; return p ? p.campos.Nome : ''; }).filter(Boolean).join(', '))]);
-        if (it.dadosPessoa.length) d.push(['Da pessoa', esc(it.dadosPessoa.join(', '))]); if (it.dadosMarca.length) d.push([it.paraQuem === 'marcaEquipe' ? 'Da marca' : 'Dados', esc(it.dadosMarca.join(', '))]);
-        it.respostas.forEach(function (q) { if (q.resposta) d.push([q.pergunta.replace(/\?$/, ''), esc(q.resposta)]); }); if (it.programa) d.push(['Receber em', esc(it.programa)]); if (it.obs) d.push(['Observação', esc(it.obs)]); if (it.refs.length) d.push(['Referências', it.refs.map(function (r) { return '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.nome) + '</a>'; }).join('<br>')]);
-        return '<div class="rc"><b>' + esc(it.nome) + '</b>' + (d.length ? kv(d) : '<div class="vz">Sem detalhes. Se quiserem, voltem e contem mais.</div>') + '</div>'; }).join('') + '</div>'; });
-    h += '<div class="rv"><h3>Comprovante</h3><div class="ds">Mandamos um resumo para este e-mail e para o Estúdio Sarau.</div><input class="in" style="margin-top:10px" id="email" type="email" value="' + esc(S.email) + '" placeholder="nome@marca.com.br" data-email="1">' + (ERRO ? '<div class="err" role="alert">' + esc(ERRO) + '</div>' : '') + '</div>';
+    var R = montarResposta(), mk = camposM().filter(function (k) { return String(R.marca[k] || '').trim(); }), iM = passos().indexOf('marca'), iE = passos().indexOf('equipe'), iA = passos().indexOf('apl'), c = D.cliente || {}, hoje = new Date();
+    var kv = function (L) { return '<div class="rr">' + L.map(function (x) { return '<span>' + esc(x[0]) + '</span><span>' + x[1] + '</span>'; }).join('') + '</div>'; }, ed = function (a, v, p) { return '<a href="#" data-a="' + a + '" data-v="' + v + '"' + (p != null ? ' data-p="' + p + '"' : '') + '>✎ Editar</a>'; };
+    var F = faltas(), h = '<h2 class="t" style="text-align:center">' + esc(T('passoEnviar')) + '</h2><div class="ds" style="text-align:center">É este o resumo que vai por e-mail para o Estúdio e para o e-mail abaixo.</div>';
+    if (F.length) h += '<div class="warn cm"><b>Falta marcar os dados de:</b> ' + F.map(function (x) { return '<a href="#" data-a="ir-cat" data-v="' + esc(x[0].id) + '" data-p="' + iA + '">' + esc(x[1]) + '</a>'; }).join(', ') + '. Sem isso, o Estúdio vai precisar perguntar depois.</div>';
+    h += '<div class="rec"><div class="rh"><span class="avs"><span style="' + corCli() + ';width:34px;height:34px">' + esc(sigla()) + '</span></span><div><b>' + esc(c.nome || '') + '</b><small>Formulário de produção, ' + esc(hoje.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })) + '</small></div></div>';
+    h += '<div class="rs"><div class="rt">MARCA' + ed('passo', iM) + '</div>' + (mk.length ? kv(mk.map(function (k) { return [k, esc(R.marca[k])]; })) : '<div class="ds">Nenhum dado preenchido.</div>') + '</div>';
+    if (pedeEquipe()) h += '<div class="rs"><div class="rt">EQUIPE' + ed('passo', iE) + '</div>' + (R.equipe.length ? kv(R.equipe.map(function (p) { return [p.campos.Nome, esc([p.campos.Cargo, p.campos['E-mail'], p.campos.Telefone].filter(Boolean).join(', ') || 'só o nome')]; })) : '<div class="ds">Sem equipe.</div>') + '</div>';
+    h += '<div class="rs"><div class="rt">APLICAÇÕES (' + R.itens.length + ')' + ed('ir-cat', '', iA) + '</div>' + R.itens.map(function (it) { var d = [], s = S.itens[it.chave] || novoItem(), cat = cats().filter(function (x) { return x.nome === it.categoria; })[0], q0 = cat ? ((itensCat(cat).filter(function (x) { return x[0] === it.chave; })[0] || [])[2] || {}) : {}, f = faltaDado(q0, s);
+        if (it.paraQuem === 'marcaEquipe') d.push('para ' + it.pessoas.map(function (id) { var p = S.equipe.filter(function (x) { return x.id === id; })[0]; return p ? p.campos.Nome : ''; }).filter(Boolean).join(' e ') + ' (nome e cargo' + (dpEf(s).length ? ', ' + dpEf(s).map(function (x) { return (PESSOA_ROT[x] || x).toLowerCase(); }).join(', ') : '') + ')');
+        if (it.dadosMarca.length) d.push('da marca: ' + it.dadosMarca.map(function (x) { return x.toLowerCase(); }).join(', '));
+        it.respostas.forEach(function (q) { if (q.resposta) d.push(q.resposta.toLowerCase()); }); if (it.programa) d.push('em ' + it.programa); if (it.obs) d.push('“' + it.obs + '”'); if (it.refs.length) d.push(it.refs.length + (it.refs.length > 1 ? ' referências' : ' referência'));
+        return '<div class="ra"><b>' + esc(it.nome) + '</b><div' + (f ? ' class="fx"' : '') + '>' + esc(f || (d.length ? d.join('; ').replace(/^./, function (x) { return x.toUpperCase(); }) : 'Sem detalhes')) + '</div></div>'; }).join('') + '</div></div>';
+    h += '<div class="cm"><div class="lb">E-mail para o comprovante</div><input class="in" id="email" type="email" value="' + esc(S.email) + '" placeholder="nome@marca.com.br" data-email="1">' + (ERRO ? '<div class="err" role="alert">' + esc(ERRO) + '</div>' : '') + '</div>';
     return h;
   }
-  function telaFim() { var q = new Date(ENV.quando); return '<div class="fim"><div class="c">' + SELO.replace('<svg ', '<svg width="28" height="28" fill="#fff" ') + '</div><h2>' + esc(T('enviado').split('.')[0]) + '</h2><p class="ds">Comprovante <b style="color:var(--fg)">' + esc(ENV.codigo) + '</b>, em ' + esc(q.toLocaleDateString('pt-BR')) + ' às ' + esc(q.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + '.<br>Mandamos o resumo para <b style="color:var(--fg)">' + esc(S.email) + '</b> e para o Estúdio Sarau.</p><p class="ds">Esqueceram algo? Abram este mesmo link e acrescentem.</p><p><button type="button" class="btn s" data-a="denovo">Voltar ao formulário</button></p></div>'; }
+  function telaFim() { var q = new Date(ENV.quando); return '<div class="fim"><div class="c">' + SELO.replace('<svg ', '<svg width="28" height="28" fill="#13232A" ') + '</div><h2>' + esc(T('enviado').split('.')[0]) + '</h2><p class="ds">Comprovante <b style="color:var(--fg)">' + esc(ENV.codigo) + '</b>, em ' + esc(q.toLocaleDateString('pt-BR')) + ' às ' + esc(q.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + '.<br>O resumo foi para <b style="color:var(--fg)">' + esc(S.email) + '</b> e para o Estúdio Sarau.</p><p class="ds">Faltou algo? É só abrir o mesmo link e acrescentar.</p><p><button type="button" class="btn s" data-a="denovo">Voltar ao formulário</button></p></div>'; }
   function desenhar() {
     var app = $('app'); if (!D) return;
-    if (ENV) { app.innerHTML = '<div class="w">' + telaFim() + '</div>'; return; }
+    if (ENV) { app.innerHTML = barra() + '<div class="w">' + telaFim() + '</div>'; return; }
     var L = passos(); if (S.passo >= L.length) S.passo = L.length - 1;
     var corpo = { marca: telaMarca, equipe: telaEquipe, apl: telaApl, enviar: telaEnviar }[L[S.passo]]();
-    var ult = S.passo === L.length - 1, C = cats(), ci = -1; C.forEach(function (x, i) { if (x.id === S.cat) ci = i; });
-    var rot = ult ? (ENVIANDO ? 'Enviando…' : 'Enviar') : (L[S.passo] === 'apl' ? (ci === -1 ? (C.length ? 'Começar por ' + C[0].nome : 'Continuar') : ci < C.length - 1 ? 'Próxima: ' + C[ci + 1].nome : 'Conferir e enviar') : 'Continuar');
-    var pe = '<div class="pe"><div class="w2">' + (S.passo || S.cat ? '<button type="button" class="btn" data-a="volta">Voltar</button>' : '') + '<span class="g" id="salvo">' + (D.ultima ? 'Já enviado em ' + new Date(D.ultima.quando).toLocaleDateString('pt-BR') + '. Dá para acrescentar.' : 'Salvo neste aparelho') + '</span><button type="button" class="btn p" data-a="' + (ult ? 'enviar' : 'segue') + '"' + (ENVIANDO ? ' disabled' : '') + '>' + esc(rot) + '</button></div></div>';
-    var y = window.scrollY; app.innerHTML = '<div class="w">' + topo() + corpo + '</div>' + pe; window.scrollTo(0, y);
+    var ult = S.passo === L.length - 1, C = cats(), ci = -1, lg = L[S.passo] === 'apl'; C.forEach(function (x, i) { if (x.id === S.cat) ci = i; });
+    var rot = ult ? (ENVIANDO ? 'Enviando…' : S.forcar ? 'Enviar assim mesmo' : 'Enviar') : (lg ? (ci > -1 && ci < C.length - 1 ? 'Próxima: ' + C[ci + 1].nome : 'Conferir e enviar') : 'Continuar');
+    var pe = '<div class="pe' + (lg ? ' lg' : '') + '"><div class="w2">' + (S.passo || (lg && ci > 0) ? '<button type="button" class="btn" data-a="volta">Voltar</button>' : '') + '<span class="g" id="salvo">' + (D.ultima ? 'Já enviado em ' + new Date(D.ultima.quando).toLocaleDateString('pt-BR') + '. Dá para acrescentar.' : 'Salvo neste aparelho') + '</span><button type="button" class="btn p" data-a="' + (ult ? 'enviar' : 'segue') + '"' + (ENVIANDO ? ' disabled' : '') + '>' + esc(rot) + '</button></div></div>';
+    var y = window.scrollY; app.innerHTML = barra() + '<div class="w' + (lg ? ' lg' : '') + '">' + topo() + corpo + '</div>' + pe; window.scrollTo(0, y);
   }
   /* ---------- ações */
   function k(el, a) { return el.getAttribute('data-' + a) || ''; }
   function topoJa() { window.scrollTo(0, 0); }
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-a]'); if (!el || el.disabled) return; var a = k(el, 'a'), key = k(el, 'k'), v = k(el, 'v'), s = key ? S.itens[key] : null; ev.preventDefault();
+    if (a !== 'enviar') S.forcar = false;
     var tg = function (L, x) { var i = L.indexOf(x); if (i === -1) L.push(x); else L.splice(i, 1); }, L = passos(), C = cats(), ci = -1; C.forEach(function (x, i) { if (x.id === S.cat) ci = i; });
     if (a === 'passo') { S.passo = Number(v) || 0; S.cat = ''; ERRO = ''; topoJa(); }
-    else if (a === 'ir-cat') { S.passo = Number(k(el, 'p')) || 0; S.cat = v; topoJa(); }
+    else if (a === 'ir-cat') { S.passo = Number(k(el, 'p')) || 0; S.cat = v || ''; topoJa(); }
     else if (a === 'cat') { S.cat = v; topoJa(); }
-    else if (a === 'segue') { if (L[S.passo] === 'apl' && C.length && ci < C.length - 1) S.cat = C[ci + 1].id; else { S.passo = Math.min(L.length - 1, S.passo + 1); S.cat = ''; } topoJa(); }
-    else if (a === 'volta') { if (L[S.passo] === 'apl' && S.cat) S.cat = ci > 0 ? C[ci - 1].id : ''; else { S.passo = Math.max(0, S.passo - 1); if (L[S.passo] === 'apl' && C.length) S.cat = C[C.length - 1].id; } ERRO = ''; topoJa(); }
+    else if (a === 'quer') { s.querDados = !!v; }
+    else if (a === 'nada') { return; }
+    else if (a === 'segue') { if (L[S.passo] === 'apl' && C.length && ci > -1 && ci < C.length - 1) S.cat = C[ci + 1].id; else { S.passo = Math.min(L.length - 1, S.passo + 1); S.cat = ''; } topoJa(); }
+    else if (a === 'volta') { if (L[S.passo] === 'apl' && ci > 0) S.cat = C[ci - 1].id; else { S.passo = Math.max(0, S.passo - 1); if (L[S.passo] === 'apl' && C.length) S.cat = C[C.length - 1].id; } ERRO = ''; topoJa(); }
     else if (a === 'pes-add') { S.equipe.push({ id: 'n' + Date.now().toString(36), campos: {} }); }
     else if (a === 'pes-x') { S.equipe.splice(Number(v), 1); }
     else if (a === 'end-partes') { S.endPartes = true; S.end = { cep: '', rua: '', num: '', comp: '', bairro: '', cidade: '', uf: '' }; }
@@ -285,7 +303,7 @@ h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);fon
     else if (a === 'outro') { S.outroAberto = k(el, 'c'); desenhar(); var i0 = $('out-' + S.outroAberto); if (i0) i0.focus(); return; }
     else if (a === 'outro-ok') { var c2 = k(el, 'c') || S.outroAberto, inp = $('out-' + c2), nm = inp ? inp.value.trim() : ''; if (!nm) { if (inp) inp.focus(); return; } var ch = 'outro-' + c2 + '-' + Date.now().toString(36); (S.outros[c2] = S.outros[c2] || []).push({ chave: ch, nome: nm }); S.itens[ch] = novoItem(); S.itens[ch].aberto = true; S.outroAberto = ''; }
     else if (a === 'ref-x') { s.refs.splice(Number(v), 1); }
-    else if (a === 'ref-lk') { var li = $('lk-' + key), lv = li ? li.value.trim() : ''; if (!/^https?:\/\//i.test(lv)) { if (li) { li.focus(); li.placeholder = 'Colem um link que comece com https://'; } return; } s.refs.push({ nome: lv.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60), link: lv }); }
+    else if (a === 'ref-lk') { var li = $('lk-' + key), lv = li ? li.value.trim() : ''; if (!/^https?:\/\//i.test(lv)) { if (li) { li.focus(); li.placeholder = 'O link precisa começar com https://'; } return; } s.refs.push({ nome: lv.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60), link: lv }); }
     else if (a === 'enviar') { enviar(); return; }
     else if (a === 'denovo') { ENV = null; S.passo = passos().indexOf('apl'); S.cat = ''; }
     guardar(); desenhar();
@@ -320,7 +338,7 @@ h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);fon
     if (el.hasAttribute('data-pais')) { var id = k(el, 'pais'); (S.paises = S.paises || {})[id] = el.value; var i = $(id); if (i) grava(i, fmtTel(i.value, el.value)); guardar(); desenhar(); var i2 = $(id); if (i2) i2.focus(); return; }
     if (!el.hasAttribute('data-f')) return; var key = k(el, 'f'), s = S.itens[key];
     Array.prototype.slice.call(el.files || []).forEach(function (f) {
-      if (f.size > 20 * 1024 * 1024) { alertar('O arquivo ' + f.name + ' passa de 20 MB. Colem um link do Drive ou do WeTransfer.'); return; }
+      if (f.size > 20 * 1024 * 1024) { alertar('O arquivo ' + f.name + ' passa de 20 MB. Dá para colar um link do Drive ou do WeTransfer.'); return; }
       var ref = { nome: f.name, link: '', enviando: true }; s.refs.push(ref); desenhar();
       var rd = new FileReader(); rd.onload = function () { var b64 = String(rd.result).split(',')[1] || '';
         chamar('brfArquivo', { k: K, nome: f.name, tipo: f.type, b64: b64 }).then(function (r) { ref.enviando = false; if (r.ok) { ref.link = r.arquivo.link; ref.nome = r.arquivo.nome; } else { s.refs.splice(s.refs.indexOf(ref), 1); alertar(r.mensagem || 'Não consegui enviar o arquivo.'); } guardar(); desenhar(); }); };
@@ -331,18 +349,19 @@ h2.t{margin:30px 0 2px;font-size:21px;font-weight:600}.ds{color:var(--muted);fon
   function alertar(m) { ERRO = m; var b = document.createElement('div'); b.setAttribute('role', 'alert'); b.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#3B2118;color:#F2AC8E;padding:10px 16px;border-radius:10px;z-index:9;max-width:90%'; b.textContent = m; document.body.appendChild(b); setTimeout(function () { b.remove(); }, 5000); }
   function enviar() {
     var R = montarResposta();
-    if (avisoEmail(S.email) || !S.email) { ERRO = 'Escrevam um e-mail para receber o comprovante.'; desenhar(); var e = $('email'); if (e) e.focus(); return; }
-    if (S.itens && Object.keys(S.itens).some(function (x) { return (S.itens[x].refs || []).some(function (r) { return r.enviando; }); })) { ERRO = 'Esperem os arquivos terminarem de subir.'; desenhar(); return; }
-    if (!R.itens.length) { ERRO = 'Escolham pelo menos uma aplicação.'; desenhar(); return; }
+    if (avisoEmail(S.email) || !S.email) { ERRO = 'Falta um e-mail para receber o comprovante.'; desenhar(); var e = $('email'); if (e) e.focus(); return; }
+    if (S.itens && Object.keys(S.itens).some(function (x) { return (S.itens[x].refs || []).some(function (r) { return r.enviando; }); })) { ERRO = 'Os arquivos ainda estão subindo. É só esperar um pouco.'; desenhar(); return; }
+    if (!R.itens.length) { ERRO = 'Falta escolher pelo menos uma aplicação.'; desenhar(); return; }
+    if (faltas().length && !S.forcar) { S.forcar = true; ERRO = 'Faltou marcar os dados de algumas aplicações (no aviso acima). Dá para voltar e marcar, ou enviar assim mesmo.'; desenhar(); return; }
     ERRO = ''; ENVIANDO = true; if (!S.idem) S.idem = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); guardar(); desenhar();
     chamar('brfEnviar', { k: K, resposta: R, idem: S.idem }).then(function (r) {
-      ENVIANDO = false; if (!r.ok) { ERRO = r.mensagem || 'Não deu certo agora. Tentem de novo.'; desenhar(); return; }
+      ENVIANDO = false; if (!r.ok) { ERRO = r.mensagem || 'Não deu certo agora. É só tentar de novo.'; desenhar(); return; }
       ENV = r; S.idem = ''; guardar(); D.ultima = { codigo: r.codigo, quando: r.quando, email: S.email }; window.scrollTo(0, 0); desenhar();
     });
   }
-  if (!K) { $('app').innerHTML = '<div class="w"><div class="vazio">Este link não está completo. Abram o link que o Estúdio mandou.</div></div>'; return; }
+  if (!K) { $('app').innerHTML = '<div class="w"><div class="vazio">Este link não está completo. É preciso abrir o link que o Estúdio mandou.' + '</div></div>'; return; }
   chamar('briefing', { k: K }).then(function (r) {
-    if (!r.ok) { $('app').innerHTML = '<div class="w"><div class="hd"><span class="sl">' + SELO + '</span><div><h1>Estúdio Sarau</h1></div></div><div class="vazio">' + esc(r.mensagem || 'Não deu para abrir agora.') + '</div></div>'; return; }
+    if (!r.ok) { $('app').innerHTML = '<div class="tb"><div class="tbi"><span class="avs"><span class="s1">' + SELO + '</span></span><span class="nm">Estúdio Sarau</span></div></div><div class="w"><div class="vazio">' + esc(r.mensagem || 'Não deu para abrir agora.') + '</div></div>'; return; }
     iniciar(r);
   });
 })();
