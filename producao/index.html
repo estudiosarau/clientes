@@ -65,6 +65,11 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
 .gt{font-size:12px;color:var(--faint);font-weight:600;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
 @media (max-width:760px){.dg{grid-template-columns:1fr}.pv{position:static}.sb .gt{display:none}}
 @media (max-width:620px){.w{padding:16px 16px 120px}.pe{padding:18px 14px 12px}.pe .g{display:none}.pe .btn.p{flex:1}.ckg{grid-template-columns:1fr}.it>.h{padding:12px}.it .bd{padding:2px 12px 12px}.mo{align-items:flex-end;padding:0}.mc{border-radius:16px 16px 0 0;width:100%}.mc .mb .btn{flex:1}.stp span{font-size:11.5px}.mt h2{font-size:18px}.stp .lgt{display:none}.stp .smt{display:block}.ckg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.lt{display:grid;grid-template-columns:repeat(4,1fr);margin:30px auto 8px;max-width:860px;text-align:left;position:relative}.lt:before{content:'';position:absolute;left:10px;right:12%;top:10px;height:2px;background:var(--line2)}
+.lp{position:relative;padding-right:16px}.lp i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);background:var(--bg);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;position:relative}.lp b{display:block;margin-top:12px;font-size:15px}.lp span{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+.lp.ok i{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.lp.en i{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}.lp.en b{color:var(--acc)}.lt-n{max-width:860px;margin:8px auto 22px;text-align:left;font-size:13px}
+@media (max-width:620px){.lt{grid-template-columns:1fr;gap:18px;max-width:none}.lt:before{left:10px;right:auto;top:12px;bottom:24px;width:2px;height:auto}.lp{padding-left:36px}.lp i{position:absolute;left:0;top:0}.lp b{margin-top:0}}
+.mr{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{height:34px;padding:0 14px;border-radius:999px;border:1px dashed var(--line2);background:none;color:var(--muted);font-size:13.5px}.chip:hover{color:var(--fg);border-color:var(--acc-line)}
 </style>
 
 </head>
@@ -97,7 +102,9 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
   function cats() { return (D.form.categorias || []).filter(function (c) { return (c.itens || []).length || (c.limite || 0) > 0; }); }
   function pedeEquipe() { return D.form.pedirEquipe !== false; }
   function equipeTem() { return pedeEquipe() && S.equipe.some(function (p) { return (p.campos.Nome || '').trim(); }); }
-  function camposM() { var L = D.form.perguntarMarca; if (!Array.isArray(L)) return D.camposMarca || []; var o = (D.camposMarca || []).filter(function (c) { return L.indexOf(c) !== -1; }); L.forEach(function (c) { if (o.indexOf(c) === -1) o.push(c); }); return o; }
+  function camposM() { var L = D.form.perguntarMarca; if (!Array.isArray(L)) return D.camposMarca || []; var o = (D.camposMarca || []).filter(function (c) { return L.indexOf(c) !== -1; }); L.forEach(function (c) { if (o.indexOf(c) === -1) o.push(c); });
+    /* 0.6.6 (Gabs): das redes, só aparecem as que o Estúdio pediu, as que já têm dado e as que o cliente acrescentou */
+    var mais = (S && S.redesMais) || []; Object.keys(REDE).forEach(function (r) { if (o.indexOf(r) === -1 && (mais.indexOf(r) !== -1 || (S && String(S.marca[r] || '').trim()))) o.push(r); }); return o; }
   function camposP() { var L = D.form.perguntarPessoa, b = D.camposPessoa || ['Nome', 'Cargo', 'Telefone', 'E-mail']; if (!Array.isArray(L)) return b; var o = b.filter(function (c) { return c === 'Nome' || L.indexOf(c) !== -1; }); L.forEach(function (c) { if (o.indexOf(c) === -1) o.push(c); }); if (o.indexOf('Nome') === -1) o.unshift('Nome'); return o; }
   function passos() { return ['marca'].concat(pedeEquipe() ? ['equipe'] : []).concat(['apl', 'enviar']); }
   function pg(t) { var m = /^(.*\?)\s*([^?]+\/[^?]+)$/.exec(String(t || '')); return m ? { t: m[1].trim(), ops: m[2].split('/').map(function (x) { return x.trim(); }).filter(String) } : { t: String(t || ''), ops: [] }; }
@@ -183,8 +190,10 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
       desenhar(); var n = $('end-num'); if (n && !S.end.num) n.focus(); }).catch(function () { S.cepMsg = ''; }); }
   function telaMarca() {
     var G = {}, ord = ['Contato', 'Endereço', 'Empresa', 'Redes sociais', 'Outros']; camposM().forEach(function (c) { (G[grupo(c)] = G[grupo(c)] || []).push(c); });
+    var faltaR = Object.keys(REDE).filter(function (r) { return (G['Redes sociais'] || []).indexOf(r) === -1; }); if (faltaR.length && !G['Redes sociais']) G['Redes sociais'] = [];
     return '<h2 class="t">' + esc(T('passoMarca')) + '</h2><div class="ds">' + esc(T('passoMarcaDesc')) + '</div>' + ord.filter(function (g) { return G[g]; }).map(function (g) {
-      return '<div class="grp"><h3>' + g + '</h3>' + (g === 'Endereço' ? telaEndereco() : '<div class="gg">' + G[g].map(function (c, i) { return campo('m-' + g.charAt(0) + i, c, S.marca[c], 'data-m="' + esc(c) + '"', G[g].length % 2 && i === G[g].length - 1 ? 'w2' : ''); }).join('') + '</div>') + '</div>'; }).join(''); }
+      return '<div class="grp"><h3>' + g + '</h3>' + (g === 'Endereço' ? telaEndereco() : (G[g].length ? '<div class="gg">' + G[g].map(function (c, i) { return campo('m-' + g.charAt(0) + i, c, S.marca[c], 'data-m="' + esc(c) + '"', G[g].length % 2 && i === G[g].length - 1 ? 'w2' : ''); }).join('') + '</div>' : '') +
+        (g === 'Redes sociais' && faltaR.length ? '<div class="mr">' + faltaR.map(function (r) { return '<button type="button" class="chip" data-a="rede" data-v="' + esc(r) + '">+ ' + esc(r) + '</button>'; }).join('') + '</div>' : '')) + '</div>'; }).join(''); }
   function telaEquipe() {
     var cp = camposP();
     return '<h2 class="t">' + esc(T('passoEquipe')) + '</h2><div class="ds">' + esc(T('passoEquipeDesc')) + '</div><div class="pc">' + S.equipe.map(function (p, pi) {
@@ -229,9 +238,9 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
       h += '<b>' + esc(cp.Nome || 'Nome') + '</b><div class="c2">' + esc(cp.Cargo || 'Cargo') + '</div>' + (dP.length || dM.length ? '<div class="sp"></div>' : '') + dP.map(function (c) { return ln(cp[c], PESSOA_ROT[c] || c); }).join(''); }
     else h += '<b>' + esc((D.cliente || {}).nome || 'Marca') + '</b>' + (dM.length ? '<div class="sp"></div>' : '');
     return h + camposMarcaCheios().filter(function (c) { return dM.indexOf(c) !== -1; }).map(function (c) { return ln(S.marca[c], MARCA_ROT[c] || c); }).join('') + '</aside>'; }
-  function blocoItem(key, nome, q, tag, outroC) {
+  function blocoItem(key, nome, q, tag, outroC, opC) {
     var s = S.itens[key] = S.itens[key] || novoItem(), f = faltaDado(q, s);
-    return '<div class="it"><button type="button" class="h" data-a="abre" data-k="' + esc(key) + '" aria-expanded="' + !!s.aberto + '"><span class="g"><b>' + esc(nome) + '</b><small' + (f ? ' class="fx"' : '') + '>' + esc(resumoItem(q, s)) + '</small></span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '<span aria-hidden="true">' + (s.aberto ? '⌃' : '⌄') + '</span></button>' + (s.aberto ? '<div class="bd">' + perguntas(key, q, s, nome) + (outroC ? '<p><button type="button" class="btn s" data-a="outro-x" data-c="' + esc(outroC) + '" data-k="' + esc(key) + '">Tirar ' + esc(nome) + '</button></p>' : '') + '</div>' : '') + '</div>';
+    return '<div class="it"><button type="button" class="h" data-a="abre" data-k="' + esc(key) + '" aria-expanded="' + !!s.aberto + '"><span class="g"><b>' + esc(nome) + '</b><small' + (f ? ' class="fx"' : '') + '>' + esc(resumoItem(q, s)) + '</small></span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '<span aria-hidden="true">' + (s.aberto ? '⌃' : '⌄') + '</span></button>' + (s.aberto ? '<div class="bd">' + perguntas(key, q, s, nome) + (outroC ? '<p><button type="button" class="btn s" data-a="outro-x" data-c="' + esc(outroC) + '" data-k="' + esc(key) + '">Tirar ' + esc(nome) + '</button></p>' : opC ? '<p><button type="button" class="btn s" data-a="op" data-c="' + esc(opC) + '" data-v="' + esc(key) + '">Tirar ' + esc(nome) + '</button></p>' : '') + '</div>' : '') + '</div>';
   }
   function itensCat(c) { var L = []; (c.itens || []).forEach(function (it) { L.push([it.id, it.nome, it.perguntas]); }); (S.escolhas[c.id] || []).forEach(function (oid) { var o = (c.opcoes || []).filter(function (x) { return x.id === oid; })[0]; if (o) L.push([o.id, o.nome, o.perguntas]); }); (S.outros[c.id] || []).forEach(function (o) { L.push([o.chave, o.nome, { obs: true, ref: true }]); }); return L; }
   function estadoCat(c) { var L = itensCat(c), r = L.filter(function (x) { var s = S.itens[x[0]]; return s && respondido(x[2], s); }).length, f = L.some(function (x) { var s = S.itens[x[0]]; return s && faltaDado(x[2], s); }), lim = c.limite || 0, usados = (S.escolhas[c.id] || []).length + (S.outros[c.id] || []).length;
@@ -248,12 +257,12 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
     var h = '<div class="mt"><h2>' + esc(c.nome) + '</h2><div class="ds">' + esc(c.desc || T('passoPecasDesc')) + '</div>';
     h += (c.itens || []).map(function (it) { return blocoItem(it.id, it.nome, it.perguntas, ''); }).join('');
     if (lim > 0) {
-      h += '<div class="mais"><p>' + (resta ? esc(ja || usados ? T('maisItens') : 'Dá para escolher') + ' <b>' + (ja || usados ? 'mais ' : 'até ') + resta + (resta > 1 ? ' aplicações' : ' aplicação') + '</b> de ' + nomeC + (semLista ? '. Escrever qual:' : '.') : '<span class="ok">✓</span> ' + usados + (usados > 1 ? ' aplicações escolhidas' : ' aplicação escolhida') + ' de ' + nomeC + '.') + '</p>' +
-        (semLista ? (resta ? '<div class="lk"><input class="in" id="out-' + esc(c.id) + '" placeholder="Nome da aplicação" data-enter="outro-ok" data-c="' + esc(c.id) + '"><button type="button" class="ok2" data-a="outro-ok" data-c="' + esc(c.id) + '" aria-label="Adicionar">✓</button></div>' : '') :
-          '<div class="ckg">' + (c.opcoes || []).map(function (o) { var on = esc_.indexOf(o.id) !== -1; return ck(esc(o.nome), on, 'op', o.id, ' data-c="' + esc(c.id) + '"', !on && !resta); }).join('') + (c.outro && resta ? '<button type="button" class="ck" data-a="outro" data-c="' + esc(c.id) + '"><i>+</i><span>Outra</span></button>' : '') + '</div>' +
-          (S.outroAberto === c.id ? '<div class="lk" style="margin-top:8px"><input class="in" id="out-' + esc(c.id) + '" placeholder="Qual aplicação?" data-enter="outro-ok" data-c="' + esc(c.id) + '"><button type="button" class="ok2" data-a="outro-ok" data-c="' + esc(c.id) + '" aria-label="Adicionar">✓</button></div>' : '')) + '</div>';
-      h += esc_.map(function (oid) { var o = (c.opcoes || []).filter(function (x) { return x.id === oid; })[0]; return o ? blocoItem(o.id, o.nome, o.perguntas, 'escolhida') : ''; }).join('');
+      h += esc_.map(function (oid) { var o = (c.opcoes || []).filter(function (x) { return x.id === oid; })[0]; return o ? blocoItem(o.id, o.nome, o.perguntas, 'escolhida', '', c.id) : ''; }).join('');
       h += out.map(function (o) { return blocoItem(o.chave, o.nome, { obs: true, ref: true }, 'escolhida', c.id); }).join('');
+      h += '<div class="mais"><p>' + (resta ? esc(ja || usados ? T('maisItens') : 'Dá para escolher') + ' <b>' + (ja || usados ? 'mais ' : 'até ') + resta + (resta > 1 ? ' aplicações' : ' aplicação') + '</b> de ' + nomeC + (semLista ? '. Escrever qual:' : '.') : '<span class="ok">✓</span> ' + usados + (usados > 1 ? ' aplicações escolhidas' : ' aplicação escolhida') + ' de ' + nomeC + '. Para trocar, é só tirar uma acima.') + '</p>' +
+        (semLista ? (resta ? '<div class="lk"><input class="in" id="out-' + esc(c.id) + '" placeholder="Nome da aplicação" data-enter="outro-ok" data-c="' + esc(c.id) + '"><button type="button" class="ok2" data-a="outro-ok" data-c="' + esc(c.id) + '" aria-label="Adicionar">✓</button></div>' : '') :
+          '<div class="ckg">' + (resta ? (c.opcoes || []).filter(function (o) { return esc_.indexOf(o.id) === -1; }).map(function (o) { return ck(esc(o.nome), false, 'op', o.id, ' data-c="' + esc(c.id) + '"'); }).join('') : '') + (c.outro && resta ? '<button type="button" class="ck" data-a="outro" data-c="' + esc(c.id) + '"><i>+</i><span>Outra</span></button>' : '') + '</div>' +
+          (S.outroAberto === c.id ? '<div class="lk" style="margin-top:8px"><input class="in" id="out-' + esc(c.id) + '" placeholder="Qual aplicação?" data-enter="outro-ok" data-c="' + esc(c.id) + '"><button type="button" class="ok2" data-a="outro-ok" data-c="' + esc(c.id) + '" aria-label="Adicionar">✓</button></div>' : '')) + '</div>';
     }
     return '<div class="lay">' + side + h + '</div></div>';
   }
@@ -276,7 +285,7 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
     var R = montarResposta(), mk = camposM().filter(function (k) { return String(R.marca[k] || '').trim(); }), iM = passos().indexOf('marca'), iE = passos().indexOf('equipe'), iA = passos().indexOf('apl'), c = D.cliente || {}, hoje = new Date();
     var kv = function (L) { return '<div class="rr">' + L.map(function (x) { return '<span>' + esc(x[0]) + '</span><span>' + x[1] + '</span>'; }).join('') + '</div>'; }, ed = function (a, v, p) { return '<a href="#" data-a="' + a + '" data-v="' + v + '"' + (p != null ? ' data-p="' + p + '"' : '') + '>✎ Editar</a>'; };
     var F = faltas(), h = '<h2 class="t">' + esc(T('passoEnviar')) + '</h2><div class="ds">É este o resumo que vai por e-mail para o Estúdio e para você.</div>';
-    if (F.length) h += '<div class="warn cm"><b>Falta marcar os dados de:</b> ' + F.map(function (x) { return '<a href="#" data-a="ir-cat" data-v="' + esc(x[0].id) + '" data-p="' + iA + '">' + esc(x[1]) + '</a>'; }).join(', ') + '. Sem isso, o Estúdio vai precisar perguntar depois.</div>';
+    if (F.length) h += '<div class="warn cm"><b>Falta marcar os dados de:</b> ' + F.map(function (x) { return '<a href="#" data-a="ir-cat" data-v="' + esc(x[0].id) + '" data-p="' + iA + '">' + esc(x[1]) + '</a>'; }).join(', ') + '. Sem esses dados, não dá para fazer essas aplicações.</div>';
     h += '<div class="rec"><div class="rh"><span class="avs"><span style="' + corCli() + ';width:34px;height:34px">' + esc(sigla()) + '</span></span><div><b>' + esc(c.nome || '') + '</b><small>Formulário de produção, ' + esc(hoje.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })) + '</small></div></div>';
     h += '<div class="rs"><div class="rt">MARCA' + ed('passo', iM) + '</div>' + (mk.length ? kv(mk.map(function (k) { return [k, esc(R.marca[k])]; })) : '<div class="ds">Nenhum dado preenchido.</div>') + '</div>';
     if (pedeEquipe()) h += '<div class="rs"><div class="rt">EQUIPE' + ed('passo', iE) + '</div>' + (R.equipe.length ? kv(R.equipe.map(function (p) { return [p.campos.Nome, esc([p.campos.Cargo, p.campos['E-mail'], p.campos.Telefone].filter(Boolean).join(', ') || 'só o nome')]; })) : '<div class="ds">Sem equipe.</div>') + '</div>';
@@ -292,10 +301,19 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
   function modalEnviar() { var F = faltas();
     return '<div class="mo" role="dialog" aria-modal="true" aria-labelledby="mo-t"><div class="mc"><h3 id="mo-t">Enviar as respostas</h3><div class="ds">O comprovante, com o resumo, vai para este e-mail. Dá para trocar.</div>' +
       '<input class="in big" id="email" type="email" value="' + esc(S.email) + '" placeholder="nome@marca.com.br" data-email="1" aria-label="E-mail para o comprovante" autocomplete="email">' +
-      (F.length ? '<div class="warn"><b>Falta marcar os dados de ' + (F.length > 1 ? F.length + ' aplicações' : '1 aplicação') + '.</b> Dá para enviar assim mesmo: o Estúdio pergunta depois.</div>' : '') +
+      (F.length ? '<div class="warn"><b>Falta marcar os dados de:</b> ' + F.map(function (x) { return '<a href="#" data-a="ir-cat" data-v="' + esc(x[0].id) + '" data-p="' + passos().indexOf('apl') + '">' + esc(x[1]) + '</a>'; }).join(', ') + '. Sem esses dados, não dá para fazer essas aplicações.</div>' : '') +
       (ERRO ? '<div class="err" role="alert">' + esc(ERRO) + '</div>' : '') +
-      '<div class="mb"><button type="button" class="btn" data-a="conf-x">Voltar</button><button type="button" class="btn p" data-a="enviar-ok"' + (ENVIANDO ? ' disabled' : '') + '>' + (ENVIANDO ? 'Enviando…' : 'Enviar') + '</button></div></div></div>'; }
-  function telaFim() { var q = new Date(ENV.quando); return '<div class="fim"><div class="c">' + SELO.replace('<svg ', '<svg width="28" height="28" fill="#13232A" ') + '</div><h2>' + esc(T('enviado').split('.')[0]) + '</h2><p class="ds">Comprovante <b style="color:var(--fg)">' + esc(ENV.codigo) + '</b>, em ' + esc(q.toLocaleDateString('pt-BR')) + ' às ' + esc(q.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + '.<br>O resumo foi para <b style="color:var(--fg)">' + esc(S.email) + '</b> e para o Estúdio Sarau.</p><p class="ds">Faltou algo? É só abrir o mesmo link e acrescentar.</p><p><button type="button" class="btn s" data-a="denovo">Voltar ao formulário</button></p></div>'; }
+      '<div class="mb"><button type="button" class="btn" data-a="conf-x">Voltar</button>' + (F.length ? '' : '<button type="button" class="btn p" data-a="enviar-ok"' + (ENVIANDO ? ' disabled' : '') + '>' + (ENVIANDO ? 'Enviando…' : 'Enviar') + '</button>') + '</div></div></div>'; }
+  /* 0.6.6 (Gabs): depois de enviar, quando começa a produção e a previsão de entrega (dias úteis do projeto, sem fim de semana, feriado nem recesso) */
+  function isoD(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function util(d) { var w = d.getDay(), nu = (D.prazo && D.prazo.naoUteis) || []; return w !== 0 && w !== 6 && nu.indexOf(isoD(d)) === -1; }
+  function maisUteis(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12), c = 0, g = 0; while (g++ < 800) { x.setDate(x.getDate() + 1); if (util(x) && ++c >= n) return x; } return x; }
+  function dataLonga(d) { return d.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'long' }).replace('.', ''); }
+  function linhaTempo(q) { var n = Number(D.prazo && D.prazo.uteis) || 0; if (!n) return '<p class="ds">O Estúdio avisa a previsão de entrega quando a produção começar.</p>';
+    var ini = maisUteis(q, 1), fim = n > 1 ? maisUteis(ini, n - 1) : ini, ctt = n > 6 ? maisUteis(ini, n - 6) : ini;
+    var P = [['ok', 'Hoje', 'Respostas enviadas'], ['', dataLonga(ini), 'A produção começa'], ['', 'Semana de ' + ctt.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }), 'Entramos em contato para marcar a reunião de entrega'], ['en', dataLonga(fim), 'Previsão de entrega']];
+    return '<div class="lt" role="list" aria-label="Próximos passos">' + P.map(function (x) { return '<div class="lp ' + x[0] + '" role="listitem"><i aria-hidden="true">' + (x[0] === 'ok' ? '✓' : '') + '</i><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></div>'; }).join('') + '</div><p class="ds lt-n">' + n + ' dias úteis de produção, sem contar fins de semana, feriados e o recesso do Estúdio.</p>'; }
+  function telaFim() { var q = new Date(ENV.quando); return '<div class="fim"><div class="c">' + SELO.replace('<svg ', '<svg width="28" height="28" fill="#13232A" ') + '</div><h2>' + esc(T('enviado').split('.')[0]) + '</h2><p class="ds">Comprovante <b style="color:var(--fg)">' + esc(ENV.codigo) + '</b>, em ' + esc(q.toLocaleDateString('pt-BR')) + ' às ' + esc(q.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + '.<br>O resumo foi para <b style="color:var(--fg)">' + esc(S.email) + '</b> e para o Estúdio Sarau.</p>' + linhaTempo(q) + '<p class="ds">Faltou algo? É só abrir o mesmo link e acrescentar.</p><p><button type="button" class="btn s" data-a="denovo">Voltar ao formulário</button></p></div>'; }
   function desenhar() {
     var app = $('app'); if (!D) return;
     if (ENV) { app.innerHTML = barra() + '<div class="w">' + telaFim() + '</div>'; return; }
@@ -316,7 +334,7 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
     if (a !== 'enviar') S.forcar = false;
     var tg = function (L, x) { var i = L.indexOf(x); if (i === -1) L.push(x); else L.splice(i, 1); }, L = passos(), C = navCats(), ci = -1; C.forEach(function (x, i) { if (x.id === S.cat) ci = i; });
     if (a === 'passo') { S.passo = Number(v) || 0; S.cat = ''; ERRO = ''; topoJa(); }
-    else if (a === 'ir-cat') { S.passo = Number(k(el, 'p')) || 0; S.cat = v || ''; topoJa(); }
+    else if (a === 'ir-cat') { S.conf = false; S.passo = Number(k(el, 'p')) || 0; S.cat = v || ''; topoJa(); }
     else if (a === 'cat') { S.cat = v; topoJa(); }
     else if (a === 'quer') { s.querDados = !!v; }
     else if (a === 'nada') { return; }
@@ -332,7 +350,8 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
     else if (a === 'resp') { var ri = k(el, 'i'); s.resp[ri] = s.resp[ri] === v ? '' : v; }
     else if (a === 'outro-x') { var cx = k(el, 'c'); S.outros[cx] = (S.outros[cx] || []).filter(function (o) { return o.chave !== key; }); delete S.itens[key]; }
     else if (a === 'prog') { s.programa = s.programa === v ? '' : v; }
-    else if (a === 'op') { var cid = k(el, 'c'), L2 = S.escolhas[cid] = S.escolhas[cid] || []; tg(L2, v); if (L2.indexOf(v) !== -1) { S.itens[v] = S.itens[v] || novoItem(); S.itens[v].aberto = true; } }
+    else if (a === 'rede') { (S.redesMais = S.redesMais || []).push(v); guardar(); desenhar(); var ri0 = document.querySelector('[data-m="' + v + '"]'); if (ri0) ri0.focus(); return; }
+    else if (a === 'op') { var cid = k(el, 'c'), L2 = S.escolhas[cid] = S.escolhas[cid] || []; tg(L2, v); if (L2.indexOf(v) !== -1) { cats().forEach(function (c3) { if (c3.id === cid) itensCat(c3).forEach(function (x) { if (S.itens[x[0]]) S.itens[x[0]].aberto = false; }); }); S.itens[v] = S.itens[v] || novoItem(); S.itens[v].aberto = true; } }
     else if (a === 'outro') { S.outroAberto = k(el, 'c'); desenhar(); var i0 = $('out-' + S.outroAberto); if (i0) i0.focus(); return; }
     else if (a === 'outro-ok') { var c2 = k(el, 'c') || S.outroAberto, inp = $('out-' + c2), nm = inp ? inp.value.trim() : ''; if (!nm) { if (inp) inp.focus(); return; } var ch = 'outro-' + c2 + '-' + Date.now().toString(36); (S.outros[c2] = S.outros[c2] || []).push({ chave: ch, nome: nm }); S.itens[ch] = novoItem(); S.itens[ch].aberto = true; S.outroAberto = ''; }
     else if (a === 'ref-x') { s.refs.splice(Number(v), 1); }
@@ -388,6 +407,7 @@ h2.t{margin:28px 0 2px;font-size:19px;font-weight:600}.ds{color:var(--muted);fon
     if (avisoEmail(S.email) || !S.email) { ERRO = 'Falta um e-mail para receber o comprovante.'; desenhar(); var e = $('email'); if (e) e.focus(); return; }
     if (S.itens && Object.keys(S.itens).some(function (x) { return (S.itens[x].refs || []).some(function (r) { return r.enviando; }); })) { ERRO = 'Os arquivos ainda estão subindo. É só esperar um pouco.'; desenhar(); return; }
     if (!R.itens.length) { ERRO = 'Falta escolher pelo menos uma aplicação.'; desenhar(); return; }
+    if (faltas().length) { desenhar(); return; }
     ERRO = ''; ENVIANDO = true; if (!S.idem) S.idem = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); guardar(); desenhar();
     chamar('brfEnviar', { k: K, resposta: R, idem: S.idem }).then(function (r) {
       ENVIANDO = false; if (!r.ok) { ERRO = r.mensagem || 'Não deu certo agora. É só tentar de novo.'; desenhar(); return; }
