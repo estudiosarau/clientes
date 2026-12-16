@@ -20,7 +20,7 @@
 (function () {
   'use strict';
   var API = "https://script.google.com/macros/s/AKfycbzQQy8xY8OBl_G7P664gglokIdfqX0kvSXpdEAXAWgaDm2Uao0Y_ydfZXRKPGsNtEJQ/exec";
-  var VERSAO = '0.9.4';
+  var VERSAO = '0.9.5';
   var DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   var CANAL = { f: ['Feed', 'var(--feed)'], r: ['Reels', 'var(--reels)'], s: ['Stories', 'var(--stories)'] };
   var SIT = { pedido: ['em ajuste', 't-am'], ajustado: ['ajustado', 't-az'], lote: ['anotado', 't-ac'], mudou: ['ajustado', 't-az'], novo: ['ajustado', 't-az'], aprovado: ['aprovado', 't-ok'] };   // 0.9.0: aprovado pelo cliente   // 0.5.0: mudou, novo e ajustado viram um só: "ajustado"
@@ -43,7 +43,9 @@
   function quandoBr(ms) { var d = new Date(ms), h = isoD(d) === hoje() ? 'hoje' : dm(isoD(d)); return h + ', ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
   function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
   function idem() { var a = new Uint8Array(12); if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < 12; i++) a[i] = Math.random() * 256; return Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
-  function grande(u) { return String(u || '').replace(/=w\d+$/, '=w1600'); }
+  /** 0.9.5: cada imagem no tamanho em que aparece (o Instagram mostra até 1080 de largura; a lupa pede mais) */
+  function tam(u, w) { return String(u || '').replace(/=w\d+$/, '=w' + w); }
+  function grande(u) { return tam(u, 1080); }
   function anunciar(t) { var v = $('viva'); if (v) { v.textContent = ''; setTimeout(function () { v.textContent = t; }, 30); } }
   function celular() { return window.matchMedia ? window.matchMedia('(max-width:860px)').matches : false; }
   var SELO = '<svg viewBox="0 0 486.37 486.23" width="40" height="40" aria-hidden="true"><path class="s-a" d="M486.37,243.13c0,130.7-103.63,237.64-233.08,243.09v-106.36c70.82-5.23,126.89-64.59,126.89-136.73s-56.07-131.54-126.89-136.77V0c129.45,5.44,233.08,112.39,233.08,243.13Z"/><path d="M233.08,0v486.23C103.63,480.78,0,373.83,0,243.13S103.63,5.45,233.08,0Z"/><path class="s-c" d="M359.71,243.13c0,60.83-46.87,110.92-106.42,116.17V126.93c59.55,5.25,106.42,55.34,106.42,116.21Z"/></svg>';
@@ -243,7 +245,7 @@
   /** 0.9.1 (canvas "Ajuste fino" S1 e "telas no estilo novo" U4): sem caixa em volta — título grande, uma linha de informação e as ações;
    *  embaixo, linhas finas (o que mudou, seus pedidos, outros planejamentos); à direita, a arte do cliente como fica no perfil. */
   function quandoChegou(ms) { var d = new Date(ms), h = isoD(d) === hoje() ? 'hoje às ' : isoD(new Date(Date.now() - 86400000)) === isoD(d) ? 'ontem às ' : dm(isoD(d)) + ' às '; return h + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
-  function miniLin(capas, k) { return '<span class="ol-m' + (k === 's' ? ' s' : '') + '" aria-hidden="true">' + [0, 1, 2].map(function (i) { var u = capas && capas[i]; return u ? '<img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<i></i>'; }).join('') + '</span>'; }
+  function miniLin(capas, k) { return '<span class="ol-m' + (k === 's' ? ' s' : '') + '" aria-hidden="true">' + [0, 1, 2].map(function (i) { var u = capas && capas[i]; return u ? '<img src="' + esc(tam(u, 120)) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<i></i>'; }).join('') + '</span>'; }
   function vInicio() {
     var d = S.d, e = d.envio, atual = (d.planos || []).filter(function (x) { return x.atual; })[0], out = [aviso()];
     var ea = e && e.atual ? e : null, esq = '', dir = '';
@@ -259,7 +261,7 @@
         (n ? '<p class="in-n">' + plural(n, 'ajuste anotado', 'ajustes anotados') + ', ainda não ' + (n === 1 ? 'enviado' : 'enviados') + '. <button type="button" class="lk" data-a="verpedido">Revisar e enviar</button></p>' : '') + '</div>';
       var blocos = [];
       if (ea.versao > 1 && mud.length) blocos.push('<section class="in-b"><h2>O que mudou desde a v' + (ea.versao - 1) + '<span class="faint">' + plural(mud.length, 'post', 'posts') + '</span></h2>' +
-        mud.slice(0, 3).map(function (p) { return '<button type="button" class="in-l" data-a="abrirpost" data-v="' + esc(p.uid) + '"><span class="in-t' + (p.k === 's' ? ' s' : '') + '">' + (p.capa ? '<img src="' + esc(p.capa) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + '</span><span class="in-lt"><b>' + esc(p.nome) + '</b>' + (p.tema ? ' <span class="muted">· ' + esc(p.tema) + '</span>' : '') + '</span>' + tagSit(p).replace('st-tg', 'st-in') + '</button>'; }).join('') +
+        mud.slice(0, 3).map(function (p) { return '<button type="button" class="in-l" data-a="abrirpost" data-v="' + esc(p.uid) + '"><span class="in-t' + (p.k === 's' ? ' s' : '') + '">' + (p.capa ? '<img src="' + esc(tam(p.capa, 120)) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + '</span><span class="in-lt"><b>' + esc(p.nome) + '</b>' + (p.tema ? ' <span class="muted">· ' + esc(p.tema) + '</span>' : '') + '</span>' + tagSit(p).replace('st-tg', 'st-in') + '</button>'; }).join('') +
         '<button type="button" class="lk" data-a="abrirmudou" data-v="' + esc(ea.id) + '">' + (mud.length > 1 ? 'Ver só os ' + mud.length + ' que mudaram' : 'Ver só o que mudou') + '</button>' + '</section>');
       if (meus.length) blocos.push('<section class="in-b"><h2>Seus pedidos</h2>' + meus.slice(0, 3).map(function (g) { var h = histDe(g.comp); return '<button type="button" class="in-l" data-a="verped" data-v="' + esc(g.comp) + '"><span class="in-lt"><b>' + esc(nomePed(g.comp)) + '</b> <span class="muted">· ' + plural(g.itens.length, 'post', 'posts') + (g.quando ? ' · ' + dm(isoD(new Date(g.quando))) : '') + '</span></span>' + sitPed(h || { feitoEm: 0 }) + '</button>'; }).join('') + '<button type="button" class="lk" data-a="secao" data-v="pedidos">Todos os pedidos</button></section>');
       if (blocos.length) esq += '<div class="in-bs">' + blocos.join('') + '</div>';
@@ -411,7 +413,7 @@
   }
   function miniatura(p) {
     return '<button type="button" class="gt' + (S.sel === p.uid ? ' sel' : '') + '" data-a="abrir" data-v="' + esc(p.uid) + '" aria-pressed="' + (S.sel === p.uid) + '" aria-label="' + esc(p.nome + (p.tema ? ', ' + p.tema : '') + ', ' + diaCurto(p.data) + (p.collab ? ', collab' : '') + (SIT[sitDe(p)] ? ', ' + SIT[sitDe(p)][0] : '')) + '">' +
-      (p.capa ? '<img src="' + esc(p.capa) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') + tagSit(p) + marcas(p) +
+      (p.capa ? '<img src="' + esc(tam(p.capa, 480)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') + tagSit(p) + marcas(p) +
       '<span class="gi"><b>' + (naoViu(p) && S.sel !== p.uid ? '<i class="nv-in" aria-hidden="true"></i>' : '') + esc(p.nome) + '</b><span class="n">' + (p.data ? dm(p.data) : '') + '</span></span></button>';
   }
 
@@ -452,7 +454,7 @@
       // 0.9.0: a faixa do dia, com miniaturas; os stories do dia viram um item só ("6 stories")
       var fD = doDia.filter(function (x) { return x.k !== 's'; }), sD = doDia.filter(function (x) { return x.k === 's'; }), itD = fD.map(function (x) { return [x, x.nome, x.uid === p.uid]; });
       if (sD.length) itD.push([sD[0], sD.length > 1 ? sD.length + ' stories' : sD[0].nome, p.k === 's']);
-      esqBar = '<b class="fx-dd">' + esc(diaCurto(p.data)) + '</b>' + (itD.length > 1 ? '<span class="fx-dia">' + itD.map(function (x) { return '<button type="button" class="dia-i' + (x[2] ? ' on' : '') + '" data-a="abrir" data-v="' + esc(x[0].uid) + '" aria-pressed="' + x[2] + '"><i class="' + (x[0].k === 's' ? 's' : 'f') + '"' + (x[0].capa ? ' style="background-image:url(\'' + esc(x[0].capa) + '\')"' : '') + '></i>' + esc(x[1]) + '</button>'; }).join('') + '</span>' : '<span class="faint">' + esc(p.nome) + '</span>');
+      esqBar = '<b class="fx-dd">' + esc(diaCurto(p.data)) + '</b>' + (itD.length > 1 ? '<span class="fx-dia">' + itD.map(function (x) { return '<button type="button" class="dia-i' + (x[2] ? ' on' : '') + '" data-a="abrir" data-v="' + esc(x[0].uid) + '" aria-pressed="' + x[2] + '"><i class="' + (x[0].k === 's' ? 's' : 'f') + '"' + (x[0].capa ? ' style="background-image:url(\'' + esc(tam(x[0].capa, 120)) + '\')"' : '') + '></i>' + esc(x[1]) + '</button>'; }).join('') + '</span>' : '<span class="faint">' + esc(p.nome) + '</span>');
     } else esqBar = '<b class="ell">' + esc(p.nome) + '</b><span class="faint ell">' + esc((p.data ? diaCurto(p.data) : 'sem data') + ' · ' + p.tipo.toLowerCase()) + '</span>';
     var nav = '<span class="faint n so-pc">' + (ix >= 0 ? (ix + 1) + ' de ' + lista.length : '') + '</span><button type="button" class="b ic bpq" data-a="nav" data-v="-1"' + (ix > 0 ? '' : ' disabled') + ' aria-label="Post anterior (←)" title="Post anterior (←)">‹</button><button type="button" class="b ic bpq" data-a="nav" data-v="1"' + (ix >= 0 && ix < lista.length - 1 ? '' : ' disabled') + ' aria-label="Próximo post (→)" title="Próximo post (→)">›</button>';
     var bar = '<div class="fx-bar"><button type="button" class="b voltar" data-a="fechar">‹ Voltar</button>' + esqBar + '<span class="esp"></span>' + nav + '</div>';
@@ -463,7 +465,7 @@
     corpo += leg;
     if (p.k === 's' && p.data) {   // 0.9.0: sequência de stories do mesmo dia, para passar de um em um
       var seqS = S.d.posts.filter(function (x) { return x.k === 's' && x.data === p.data; });
-      if (seqS.length > 1) corpo += '<div class="seq"><span class="muted">Sequência de ' + seqS.length + ' stories · ' + esc(diaCurto(p.data)) + '</span><span class="seq-l">' + seqS.map(function (x, j) { return '<button type="button" class="seq-i' + (x.uid === p.uid ? ' on' : '') + '" data-a="abrir" data-v="' + esc(x.uid) + '" aria-label="' + esc(x.nome) + '"' + (x.capa ? ' style="background-image:url(\'' + esc(x.capa) + '\')"' : '') + '><span>' + (j + 1) + '/' + seqS.length + '</span></button>'; }).join('') + '</span></div>';
+      if (seqS.length > 1) corpo += '<div class="seq"><span class="muted">Sequência de ' + seqS.length + ' stories · ' + esc(diaCurto(p.data)) + '</span><span class="seq-l">' + seqS.map(function (x, j) { return '<button type="button" class="seq-i' + (x.uid === p.uid ? ' on' : '') + '" data-a="abrir" data-v="' + esc(x.uid) + '" aria-label="' + esc(x.nome) + '"' + (x.capa ? ' style="background-image:url(\'' + esc(tam(x.capa, 160)) + '\')"' : '') + '><span>' + (j + 1) + '/' + seqS.length + '</span></button>'; }).join('') + '</span></div>';
     }
     if (escr) {
       var val = S.rasc[p.uid] != null ? S.rasc[p.uid] : (noLote || '');
@@ -520,7 +522,7 @@
       var dt = new Date(d0.getTime() + k * 86400000), iso = isoD(dt), noMes = dt.getMonth() === mes, l = noMes ? (por[iso] || []) : [], fe = noMes ? feriados(iso) : [];
       if (fe.length) algumFer = true;
       var it = itensDoDia(l), mostra = it.slice(0, 3), mais = it.length - mostra.length;
-      var minis = mostra.map(function (x) { return '<span class="mn ' + (x.p.k === 's' ? 's' : 'f') + (x.n > 1 ? ' pilha' : '') + '">' + (x.p.capa ? '<img src="' + esc(x.p.capa) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + (mudouNesta(x.p) ? '<i class="mn-m"></i>' : '') + (x.p.k === 'r' ? '<i class="mn-r">' + ICO.play12.replace(/11/g, '7') + '</i>' : '') + (x.n > 1 ? '<b class="mn-n">' + x.n + '</b>' : '') + '</span>'; }).join('') + (mais > 0 ? '<span class="faint mn-mais">+' + mais + '</span>' : '');
+      var minis = mostra.map(function (x) { return '<span class="mn ' + (x.p.k === 's' ? 's' : 'f') + (x.n > 1 ? ' pilha' : '') + '">' + (x.p.capa ? '<img src="' + esc(tam(x.p.capa, 120)) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + (mudouNesta(x.p) ? '<i class="mn-m"></i>' : '') + (x.p.k === 'r' ? '<i class="mn-r">' + ICO.play12.replace(/11/g, '7') + '</i>' : '') + (x.n > 1 ? '<b class="mn-n">' + x.n + '</b>' : '') + '</span>'; }).join('') + (mais > 0 ? '<span class="faint mn-mais">+' + mais + '</span>' : '');
       var pts = it.slice(0, 3).map(function (x) { return '<i class="' + (x.p.k === 's' ? 's' : 'f') + '"></i>'; }).join('');
       var rot = dt.getDate() + ' de ' + MESES[dt.getMonth()] + (l.length ? ', ' + plural(l.length, 'post', 'posts') : ', sem posts') + (fe.length ? ', ' + fe[0].nome : '');
       cels.push(noMes && l.length ? '<button type="button" class="cm' + (iso === diaSel ? ' sel' : '') + (fe.length ? ' fer' : '') + '" data-a="dia" data-v="' + iso + '" aria-label="' + esc(rot) + '"' + (fe.length ? ' title="' + esc(fe.map(function (f) { return f.nome; }).join(' · ')) + '"' : '') + '><span class="cm-d">' + dt.getDate() + (fe.length ? '<i class="fe-pt"></i>' : '') + '</span><span class="cm-mn">' + minis + '</span><span class="cm-pts">' + pts + '</span></button>'
@@ -529,7 +531,7 @@
     var lista = '';
     if (cel && diaSel && diaSel.slice(0, 7) === S.calMes) {
       var dl = (por[diaSel] || []);
-      lista = '<div class="cdl"><b>' + esc(diaCurto(diaSel).replace(/^./, function (c) { return c.toUpperCase(); })) + '</b>' + (dl.length ? itensDoDia(dl).map(function (x) { return '<button type="button" class="cdl-i" data-a="abrir" data-v="' + esc(x.p.uid) + '"><i class="' + (x.p.k === 's' ? 's' : 'f') + '"' + (x.p.capa ? ' style="background-image:url(\'' + esc(x.p.capa) + '\')"' : '') + '></i><span class="li-t"><b>' + esc(x.n > 1 ? x.n + ' stories' : x.p.nome) + '</b><span class="muted">' + esc(x.n > 1 ? 'sequência' : x.p.tipo.toLowerCase()) + '</span></span>' + tagSit(x.p).replace('st-tg', 'st-in') + '<span class="faint" aria-hidden="true">›</span></button>'; }).join('') : '<span class="muted">Nenhum post neste dia.</span>') + '</div>';
+      lista = '<div class="cdl"><b>' + esc(diaCurto(diaSel).replace(/^./, function (c) { return c.toUpperCase(); })) + '</b>' + (dl.length ? itensDoDia(dl).map(function (x) { return '<button type="button" class="cdl-i" data-a="abrir" data-v="' + esc(x.p.uid) + '"><i class="' + (x.p.k === 's' ? 's' : 'f') + '"' + (x.p.capa ? ' style="background-image:url(\'' + esc(tam(x.p.capa, 120)) + '\')"' : '') + '></i><span class="li-t"><b>' + esc(x.n > 1 ? x.n + ' stories' : x.p.nome) + '</b><span class="muted">' + esc(x.n > 1 ? 'sequência' : x.p.tipo.toLowerCase()) + '</span></span>' + tagSit(x.p).replace('st-tg', 'st-in') + '<span class="faint" aria-hidden="true">›</span></button>'; }).join('') : '<span class="muted">Nenhum post neste dia.</span>') + '</div>';
     }
     return '<div class="cm-cab"><b>' + MESES[mes].charAt(0).toUpperCase() + MESES[mes].slice(1) + ' de ' + ano + '</b><button type="button" class="b ic" data-a="mes" data-v="-1"' + (im > 0 ? '' : ' disabled') + ' aria-label="Mês anterior">‹</button><button type="button" class="b ic" data-a="mes" data-v="1"' + (im < meses.length - 1 ? '' : ' disabled') + ' aria-label="Próximo mês">›</button></div>' +
       '<div class="cm-g">' + DIAS.map(function (x) { return '<span class="cm-h">' + x + '</span>'; }).join('') + cels.join('') + '</div>' + legenda(algumFer) + lista +
@@ -554,7 +556,7 @@
     if (!S.lupa) return '';
     var p = post(S.sel);
     return '<div class="lupa" role="dialog" aria-modal="true" aria-label="Arte ampliada"><div class="lupa-c"><b class="ell" style="font-size:15px">' + esc(p ? p.nome : '') + '</b><span class="m" style="color:#ABA69D">' + (S.perto ? 'toque para afastar' : 'toque na arte para aproximar') + '</span><span class="esp"></span><button type="button" class="b" data-a="fecharlupa">Fechar</button></div>' +
-      '<div class="lupa-a' + (S.perto ? ' perto' : '') + '" data-a="aprox"><img src="' + esc(S.lupa) + '" alt="' + esc(p ? 'Arte do ' + p.nome + ', ampliada' : '') + '" referrerpolicy="no-referrer"' + (S.origem ? ' style="transform-origin:' + S.origem + '"' : '') + '></div></div>';
+      '<div class="lupa-a' + (S.perto ? ' perto' : '') + '" data-a="aprox"><img src="' + esc(tam(S.lupa, 2048)) + '" alt="' + esc(p ? 'Arte do ' + p.nome + ', ampliada' : '') + '" referrerpolicy="no-referrer"' + (S.origem ? ' style="transform-origin:' + S.origem + '"' : '') + '></div></div>';
   }
 
   // ------------------------------------------------ diálogos
@@ -571,7 +573,7 @@
       var nApr = S.d.posts.filter(function (p) { return !fora[p.uid]; }).length, nNao = S.d.posts.filter(naoViu).length;
       c = '<div class="gav-h"><h2 id="dl-t">Seus ajustes</h2><button type="button" class="b ic gh" data-a="fechardl" aria-label="Fechar">×</button></div><div class="gav-c">' +
         (S.pend && S.pend.falhou ? '<div class="aviso am" role="status">Sem internet agora. Os ajustes estão guardados neste aparelho e vão sozinhos quando a internet voltar.</div>' : '');
-      if (n) c += '<span class="muted" style="font-size:13px">Ficam guardados aqui até você enviar.</span>' + it.map(function (x) { var p = x.p; return '<div class="gi2"><i class="' + (p && p.k === 's' ? 's' : 'f') + '"' + (p && p.capa ? ' style="background-image:url(\'' + esc(p.capa) + '\')"' : '') + '></i><span class="li-t"><b>' + esc(p ? p.nome + (p.data ? ' · ' + diaCurto(p.data) : '') : 'Post') + '</b><p>' + esc(x.texto) + '</p></span>' + (S.pend ? '' : '<span class="gi2-b"><button type="button" class="b ic gh" data-a="editaraj" data-v="' + esc(x.u) + '" aria-label="Editar o ajuste' + (p ? ' do ' + esc(p.nome) : '') + '" title="Editar">' + ICO.lapis + '</button><button type="button" class="b ic gh" data-a="tirar" data-v="' + esc(x.u) + '" aria-label="Apagar o ajuste' + (p ? ' do ' + esc(p.nome) : '') + '" title="Apagar">' + ICO.lixo + '</button></span>') + '</div>'; }).join('');
+      if (n) c += '<span class="muted" style="font-size:13px">Ficam guardados aqui até você enviar.</span>' + it.map(function (x) { var p = x.p; return '<div class="gi2"><i class="' + (p && p.k === 's' ? 's' : 'f') + '"' + (p && p.capa ? ' style="background-image:url(\'' + esc(tam(p.capa, 120)) + '\')"' : '') + '></i><span class="li-t"><b>' + esc(p ? p.nome + (p.data ? ' · ' + diaCurto(p.data) : '') : 'Post') + '</b><p>' + esc(x.texto) + '</p></span>' + (S.pend ? '' : '<span class="gi2-b"><button type="button" class="b ic gh" data-a="editaraj" data-v="' + esc(x.u) + '" aria-label="Editar o ajuste' + (p ? ' do ' + esc(p.nome) : '') + '" title="Editar">' + ICO.lapis + '</button><button type="button" class="b ic gh" data-a="tirar" data-v="' + esc(x.u) + '" aria-label="Apagar o ajuste' + (p ? ' do ' + esc(p.nome) : '') + '" title="Apagar">' + ICO.lixo + '</button></span>') + '</div>'; }).join('');
       else if (e.aprovado) c += '<div class="gav-v"><span class="ok-i">' + ICO.ok + '</span><b>Você aprovou este planejamento</b><span class="muted">Em ' + esc(quandoBr(e.aprovado)) + '. Lembrou de algo? Abra o post e anote o ajuste.</span></div>';
       else c += '<div class="gav-v"><span class="ok-i">' + ICO.ok + '</span><b>Nenhum ajuste anotado</b><span class="muted">' + (pode ? 'Se está tudo certo, aprove o planejamento inteiro. O Estúdio recebe o aviso na hora.' : 'Para anotar, abra um post.') + '</span></div>';
       c += '</div><div class="gav-p">' + (S.ocupado ? vProgresso(n ? PASSOS : ['Avisando o Estúdio…', 'Quase lá…']) : '') + aviso();
@@ -684,10 +686,12 @@
     if (!manual && (S.dl || S.escrevendo || S.lupa || document.hidden)) return;
     var env = S.d.envio && !S.d.envio.atual ? S.d.envio.id : '', idA = idAtual();
     S.atuIndo = true; pintarAtu();
-    chamar('plano', { token: ler(K.tok), envio: env }).then(function (r) {
+    chamar('plano', { token: ler(K.tok), envio: env, se: S.hAtu || '' }).then(function (r) {
       S.atuIndo = false;
       if (!r.ok) { if (!sessaoCaiu(r)) { if (manual) toast(r.mensagem); pintarAtu(); } return; }
       S.lido = Date.now();
+      if (r.igual) { pintarAtu(); if (manual) anunciar('Está tudo em dia.'); return; }   // 0.9.5: nada mudou, o servidor nem manda o planejamento de novo
+      S.hAtu = r.h || '';
       var novo = ''; try { novo = JSON.stringify(r.dados); } catch (e) {}
       if (novo && novo === S.ultJson) { pintarAtu(); if (manual) anunciar('Está tudo em dia.'); return; }
       if (S.escrevendo || S.dl || S.lupa) { pintarAtu(); return; }   // chegou algo enquanto a pessoa escrevia: entra na próxima vez
