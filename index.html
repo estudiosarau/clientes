@@ -20,7 +20,7 @@
 (function () {
   'use strict';
   var API = "https://script.google.com/macros/s/AKfycbzQQy8xY8OBl_G7P664gglokIdfqX0kvSXpdEAXAWgaDm2Uao0Y_ydfZXRKPGsNtEJQ/exec";
-  var VERSAO = '0.10.5';
+  var VERSAO = '0.11.0';
   var DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   var CANAL = { f: ['Feed', 'var(--feed)'], r: ['Reels', 'var(--reels)'], s: ['Stories', 'var(--stories)'] };
   var SIT = { pedido: ['em ajuste', 't-am'], ajustado: ['ajustado', 't-az'], lote: ['anotado', 't-ac'], mudou: ['ajustado', 't-az'], novo: ['ajustado', 't-az'], aprovado: ['aprovado', 't-ok'] };   // 0.9.0: aprovado pelo cliente   // 0.5.0: mudou, novo e ajustado viram um só: "ajustado"
@@ -175,8 +175,9 @@
   }
   var SECOES = [['inicio', 'Planejamentos', 'grade'], ['pedidos', 'Pedidos', 'recibo'], ['arquivos', 'Arquivos', 'pasta'], ['novidades', 'Novidades', 'sino']];
   function secao() { return S.tela === 'plano' ? 'inicio' : (S.tela === 'idvq' ? 'idve' : S.tela); }
-  /* 0.10.0: marca de Projetos (identidade visual): abas Processo e Entrega, de idv.js (carregado só para quem vê essa parte) */
-  function secoes() { var d = S.d || {}, ag = SECOES; if (!d.idv) return ag; var p = [['idvp', 'Processo', 'grade'], ['idve', 'Entrega', 'pasta']]; return d.soIdv ? p : p.concat(ag); }
+  /* 0.10.0: marca de Projetos (identidade visual): abas Etapas e Entrega, de idv.js (carregado só para quem vê essa parte).
+     0.11.0: "Processo" virou "Etapas"; o cliente só vê a Entrega depois que o Sarau libera (aba Portal do painel de Projetos) */
+  function secoes() { var d = S.d || {}, ag = SECOES; if (!d.idv) return ag; var lib = d.sarau || !!(S.idvD && S.idvD.ajustes && S.idvD.ajustes.liberada), p = [['idvp', 'Etapas', 'grade']].concat(lib ? [['idve', 'Entrega', 'pasta']] : []); return d.soIdv ? p : p.concat(ag); }
   function idvPronto() { if (window.PortalIdv) return true; if (!S.idvJs) { S.idvJs = 1; var sc = document.createElement('script'); sc.src = '/idv.js?v=' + VERSAO; sc.onload = function () { window.PortalIdv(API_IDV); desenhar(); }; sc.onerror = function () { S.idvJs = 0; toast('Não deu para abrir esta parte. Confira a internet e tente de novo.'); }; document.head.appendChild(sc); } return false; }
   var API_IDV = { S: S, desenhar: function () { desenhar(); }, chamar: function (a, d) { return chamar(a, d); }, esc: esc, ler: ler, K: K, topo: function () { return topo(); }, baixo: function () { return baixo(); }, toast: function (t) { toast(t); }, sessaoCaiu: function (r) { return sessaoCaiu(r); }, anunciar: anunciar, celular: celular };
   function topo() {
