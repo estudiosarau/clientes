@@ -38,7 +38,8 @@ window.PortalIdv = function (A) {
     '.iv-mi{display:flex;gap:8px;margin-top:12px}.iv-mi button{width:84px;height:60px;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--chip)}.iv-mi button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}.iv-mi img{width:100%;height:100%;object-fit:cover}',
     '.iv-in{display:flex;flex-direction:column;gap:16px;min-width:0}.iv-tag{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:6px;background:var(--acc-soft);color:var(--acc-fg)}.iv-in h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-.02em}',
     '.iv-dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);font-size:14px}.iv-dl dt{color:var(--muted);padding:10px 0;border-top:1px solid var(--line3)}.iv-dl dd{margin:0;padding:10px 0;border-top:1px solid var(--line3);line-height:1.5}.iv-bt{display:flex;gap:10px;flex-wrap:wrap}',
-    '.iv-man{width:100%;height:min(640px,calc(100vh - 260px));min-height:360px;border:0;border-radius:12px;background:var(--chip)}.iv-vz{padding:60px 0;color:var(--muted);font-size:14px}',
+    '.iv-mw{position:relative;border-radius:12px;overflow:hidden;background:var(--chip)}.iv-man{display:block;width:100%;height:calc(100dvh - var(--iv-mt,240px) - 24px);min-height:420px;border:0}' +
+    '.iv-mw:fullscreen{border-radius:0;background:#000}.iv-mw:fullscreen .iv-man{height:100vh;min-height:0}.iv-h .iv-tc{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;font-size:13.5px;color:var(--acc-fg);cursor:pointer;padding:0}.iv-h .iv-tc+a{margin-left:0}.iv-h .iv-tc:hover{text-decoration:underline}.iv-vz{padding:60px 0;color:var(--muted);font-size:14px}',
     '@media (max-width:860px){.iv-pg,.iv-pc{padding:18px 16px 110px}.iv-g{grid-template-columns:1fr;gap:16px}.iv-nav{position:static;flex-direction:row;overflow:auto;gap:4px}.iv-ni{margin:0;white-space:nowrap}.iv-ni small,.iv-sep,.iv-lido{display:none}',
     '.iv-c5{grid-template-columns:repeat(3,minmax(0,1fr))}.iv-lg,.iv-pg2,.iv-c2{grid-template-columns:1fr}.iv-as{position:static;margin:0}.iv-g3,.iv-ac,.iv-ap{grid-template-columns:repeat(2,minmax(0,1fr))}.iv-g6{grid-template-columns:repeat(3,minmax(0,1fr))}.iv-tl li{grid-template-columns:1fr}}'
   ].join('');
@@ -137,7 +138,7 @@ window.PortalIdv = function (A) {
   }
   function vManual(D) {
     var m = D.manual; if (!m) return '<section class="iv-sec">' + cab('manual') + '<p class="iv-vz">O manual ainda não está na pasta da entrega.</p></section>';
-    return '<section class="iv-sec"><div class="iv-h"><h2>Manual da marca</h2><a href="' + esc(m.link) + '" target="_blank" rel="noopener">Abrir no Drive ↗</a></div><iframe class="iv-man" src="' + esc(m.previa) + '" title="Manual da marca" allow="autoplay"></iframe></section>';
+    return '<section class="iv-sec"><div class="iv-h"><h2>Manual da marca</h2>' + (document.fullscreenEnabled ? '<button type="button" class="iv-tc" data-a="idvtela">Tela cheia</button>' : '') + '<a href="' + esc(m.link) + '" target="_blank" rel="noopener">Abrir no Drive ↗</a></div><div class="iv-mw" id="iv-mw"><iframe class="iv-man" src="' + esc(m.previa) + '" title="Manual da marca" allow="autoplay; fullscreen" allowfullscreen></iframe></div></section>';
   }
   function vEntrega(D) {
     var ss = secoesDe(D), sec = U.sec === 'manual' || ss.indexOf(U.sec) >= 0 ? U.sec : (ss[0] || 'manual');
@@ -172,13 +173,18 @@ window.PortalIdv = function (A) {
     return false;
   }
 
+  /* 0.10.5: o manual vai até o fim da tela (sem a sensação de caixa esmagada) */
+  function alturaManual() { var w = document.getElementById('iv-mw'); if (w) w.style.setProperty('--iv-mt', Math.max(0, Math.round(w.getBoundingClientRect().top + window.scrollY)) + 'px'); }
+  window.addEventListener('resize', alturaManual);
+
   window.PortalIdv = {
     tela: function (q) {
       var D = S.idvD; if (!D) { carregar(false); return casca(lendo()); }
-      var h = casca(q === 'p' ? vProcesso(D) : q === 'q' ? vPeca(D) : vEntrega(D)); if (FILA.length) setTimeout(buscarImgs, 0); return h;
+      var h = casca(q === 'p' ? vProcesso(D) : q === 'q' ? vPeca(D) : vEntrega(D)); if (FILA.length) setTimeout(buscarImgs, 0); setTimeout(alturaManual, 0); return h;
     },
     acao: function (a, v) {
       if (a === 'idvler') { carregar(true); A.desenhar(); }
+      else if (a === 'idvtela') { var w = document.getElementById('iv-mw'); if (w && w.requestFullscreen) w.requestFullscreen().catch(function () {}); }
       else if (a === 'idvsec') ir({ tela: 'idve', sec: v });
       else if (a === 'idvpeca') ir({ tela: 'idve', sec: 'aplicacoes', peca: v });
       else if (a === 'idvlogo') { U.lf = +v || 0; U.lc = 0; A.desenhar(); }
