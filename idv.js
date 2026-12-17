@@ -69,9 +69,16 @@ window.PortalIdv = function (A) {
   var NOMES = { cores: 'Cores', tipografia: 'Tipografia', logos: 'Logos', grafismos: 'Grafismos', aplicacoes: 'Aplicações', manual: 'Manual da marca' }, NUM = { logos: '01', grafismos: '02', aplicacoes: '03' };
   var U = { sec: '', peca: '', img: 0, lf: 0, lc: 0, col: 0, filtro: '', carregando: false, erro: '' };
 
+  /* 0.12.0: o cliente com vários projetos: o projeto vem do link (/schutz/lab) ou do seletor; sem nada, o mais recente */
+  if (U.proj === undefined) { U.proj = ''; try { U.proj = decodeURIComponent(location.pathname.split('/')[2] || ''); } catch (e) {} }
+  function projAtual() { return (S.idvD && S.idvD.projetoAtual) || U.proj || ''; }
+  function vProjetos(D) {
+    var l = D.projetos || []; if (l.length < 2) return '';
+    return '<span class="faint" style="font-size:12.5px;margin-bottom:8px">Projetos</span>' + l.map(function (x) { return '<button type="button" class="iv-ni" data-a="idvproj" data-v="' + esc(x.slug) + '" aria-current="' + (x.id === D.projetoAtual ? 'page' : 'false') + '"><span>' + esc(x.nome) + '</span></button>'; }).join('') + '<span class="iv-sep" role="separator"></span>';
+  }
   function carregar(fresco) {
     if (U.carregando) return; U.carregando = true; U.erro = '';
-    A.chamar('idv', { token: A.ler(A.K.tok), fresco: !!fresco }).then(function (r) {
+    A.chamar('idv', { token: A.ler(A.K.tok), projeto: projAtual(), fresco: !!fresco }).then(function (r) {
       U.carregando = false;
       if (r.ok) { S.idvD = r.idv; U.aj = null; if (fresco) A.toast('Lido agora no Drive.'); }
       else if (!A.sessaoCaiu(r)) U.erro = r.mensagem || 'Não deu para ler agora.';
@@ -84,7 +91,7 @@ window.PortalIdv = function (A) {
   function src(u) { var id = idDe(u); if (!id) return u; if (IMG[id]) return IMG[id]; if (!INDO[id] && FILA.indexOf(id) === -1) FILA.push(id); return VAZIO; }
   function buscarImgs() {
     if (!FILA.length) return; var ids = FILA.splice(0, 12); ids.forEach(function (id) { INDO[id] = 1; });
-    A.chamar('idvImg', { token: A.ler(A.K.tok), ids: ids }).then(function (r) { ids.forEach(function (id) { delete INDO[id]; IMG[id] = (r.ok && r.imgs && r.imgs[id]) || IMG[id] || VAZIO; }); if (r.ok) A.desenhar(); setTimeout(buscarImgs, 0); });
+    A.chamar('idvImg', { token: A.ler(A.K.tok), projeto: projAtual(), ids: ids }).then(function (r) { ids.forEach(function (id) { delete INDO[id]; IMG[id] = (r.ok && r.imgs && r.imgs[id]) || IMG[id] || VAZIO; }); if (r.ok) A.desenhar(); setTimeout(buscarImgs, 0); });
   }
   function hm(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function casca(corpo) { return '<div class="app idv' + (U.ed ? ' iv-ed' : '') + '">' + (S.idvD ? A.topo().replace('<span class="pv-v">', vBarra(S.idvD) + '<span class="pv-v">') : A.topo()) + '<main class="iv-m" id="rolar">' + corpo + '</main>' + A.baixo() + '</div>'; }
@@ -93,7 +100,7 @@ window.PortalIdv = function (A) {
   // ------------------------------------------------ Etapas (0.11.0: numa tela só, alinhada com a coluna da Entrega; rodadas da Cria)
   function lado(D, extra) {
     var sar = S.d && S.d.sarau;
-    return '<aside class="iv-nav iv-lado"><span class="faint" style="font-size:12.5px;margin-bottom:8px">' + esc((D.projeto && D.projeto.nome) || 'Projeto') + '</span>' + (extra || '') + (sar && U.ed ? vAvatares(D) : '') +
+    return '<aside class="iv-nav iv-lado">' + ((D.projetos || []).length > 1 ? vProjetos(D) : '<span class="faint" style="font-size:12.5px;margin-bottom:8px">' + esc((D.projeto && D.projeto.nome) || 'Projeto') + '</span>') + (extra || '') + (sar && U.ed ? vAvatares(D) : '') +
       (sar && U.ed ? lerBtn(D) : '') + '</aside>';   /* 0.11.1: "Ler o Drive" e o "Lido às" só na edição do Sarau; a prévia fica igual à do cliente */
   }
   /* 0.11.0: "Ler o Drive de novo" mostra que está lendo (o ícone gira, o texto muda e o botão espera) */
@@ -211,7 +218,7 @@ window.PortalIdv = function (A) {
   }
   function vEntrega(D) {
     var ss = secoesDe(D), sec = U.sec === 'manual' || ss.indexOf(U.sec) >= 0 ? U.sec : (ss[0] || 'manual');
-    var nav = '<nav class="iv-nav" aria-label="Seções da entrega"><span class="faint" style="font-size:12.5px;margin-bottom:8px">Entrega final</span>' + ss.map(function (id) { return '<button type="button" class="iv-ni" data-a="idvsec" data-v="' + id + '"' + (id === sec ? ' aria-current="page"' : '') + '>' + (NUM[id] ? '<b>' + NUM[id] + '</b>' : IC[id]) + '<span>' + NOMES[id] + '</span></button>'; }).join('') +
+    var nav = '<nav class="iv-nav" aria-label="Seções da entrega">' + vProjetos(D) + '<span class="faint" style="font-size:12.5px;margin-bottom:8px">Entrega final</span>' + ss.map(function (id) { return '<button type="button" class="iv-ni" data-a="idvsec" data-v="' + id + '"' + (id === sec ? ' aria-current="page"' : '') + '>' + (NUM[id] ? '<b>' + NUM[id] + '</b>' : IC[id]) + '<span>' + NOMES[id] + '</span></button>'; }).join('') +
       '<div class="iv-sep"></div><button type="button" class="iv-ni" data-a="idvsec" data-v="manual"' + (sec === 'manual' ? ' aria-current="page"' : '') + '>' + IC.manual + '<span>Manual da marca</span></button>' + (D.pastaIdv ? '<a class="iv-ni" href="' + esc(D.pastaIdv) + '" target="_blank" rel="noopener">' + IC.drive + '<span>Abrir tudo no Drive</span></a>' : '') +
       (S.d && S.d.sarau && U.ed ? lerBtn(D) : '') + '</nav>';
     var V = { cores: vCores, tipografia: vTipo, logos: vLogos, grafismos: vGraf, aplicacoes: vApl, manual: vManual };
@@ -249,7 +256,7 @@ window.PortalIdv = function (A) {
     clearTimeout(tSalvar); U.salv = 'salvando'; barra();
     tSalvar = setTimeout(function () {
       var env = JSON.parse(JSON.stringify(ajAtual()));
-      A.chamar('idvSalvar', { token: A.ler(A.K.tok), ajustes: env }).then(function (r) {
+      A.chamar('idvSalvar', { token: A.ler(A.K.tok), projeto: projAtual(), ajustes: env }).then(function (r) {
         if (r.ok) { S.idvD = r.idv; U.salv = 'ok'; } else if (!A.sessaoCaiu(r)) { U.salv = 'erro'; A.toast(r.mensagem || 'Não deu para guardar. Tente de novo.'); }
         redesenhar();
       });
@@ -329,12 +336,13 @@ window.PortalIdv = function (A) {
       if (a === 'idvler') { if (!U.carregando) { carregar(true); A.desenhar(); } }
       else if (a === 'idvedit') { U.ed = !U.ed; if (U.ed) ajAtual(); A.desenhar(); }
       else if (a === 'idvmov') mover(v);
-      else if (a === 'idvav') { A.chamar('idvAvatar', { token: A.ler(A.K.tok), escolha: v }).then(function (r) { if (r.ok) { if (S.d) S.d.marca = Object.assign({}, S.d.marca, r.marca); A.toast('Avatar trocado.'); } else if (!A.sessaoCaiu(r)) A.toast(r.mensagem || 'Não deu agora.'); A.desenhar(); }); }
+      else if (a === 'idvproj') { if (S.idvD && (S.idvD.projetos || []).some(function (x) { return x.slug === v && x.id === S.idvD.projetoAtual; })) return; U.proj = v; S.idvD = null; U.aj = null; U.ed = false; try { history.replaceState(history.state, '', '/' + location.pathname.split('/')[1] + '/' + encodeURIComponent(v)); } catch (e) {} carregar(false); A.desenhar(); }
+      else if (a === 'idvav') { A.chamar('idvAvatar', { token: A.ler(A.K.tok), projeto: projAtual(), escolha: v }).then(function (r) { if (r.ok) { if (S.d) S.d.marca = Object.assign({}, S.d.marca, r.marca); A.toast('Avatar trocado.'); } else if (!A.sessaoCaiu(r)) A.toast(r.mensagem || 'Não deu agora.'); A.desenhar(); }); }
       else if (a === 'idvgrande') { var gg = ajAtual().grandes || (ajAtual().grandes = {}), cc = (S.idvD.cores || []).filter(function (x) { return x.k === v; })[0]; gg[v] = cc && cc.grande ? 0 : 1; salvar(true); }
       else if (a === 'idvhex') { try { navigator.clipboard.writeText(v).then(function () { A.toast('Copiado: ' + v); }); } catch (e) {} }
       else if (a === 'idvfadd' || a === 'idvfdel') { var pc = (S.idvD.aplicacoes.pecas || []).filter(function (x) { return x.k === U.pecaK; })[0]; if (pc) { var l = lerFicha(); if (a === 'idvfadd') l.push(['', '']); else l.splice(+v, 1); ajAtual().fichas = ajAtual().fichas || {}; ajAtual().fichas[pc.k] = l; pc.specs = l; if (a === 'idvfdel') salvar(true); else A.desenhar(); } }
       else if (a === 'idvpadrao') { var qn = document.querySelector('[data-ive="' + v + '|nome"]'), qt = document.querySelector('[data-ive="' + v + '|texto"]'); U.salv = 'salvando'; barra();
-        A.chamar('idvPadrao', { token: A.ler(A.K.tok), etapa: v, campo: 'texto', valor: qt ? qt.value : '' }).then(function (r) { if (!r.ok) return r; return A.chamar('idvPadrao', { token: A.ler(A.K.tok), etapa: v, campo: 'nome', valor: qn ? qn.value : '' }); })
+        A.chamar('idvPadrao', { token: A.ler(A.K.tok), projeto: projAtual(), etapa: v, campo: 'texto', valor: qt ? qt.value : '' }).then(function (r) { if (!r.ok) return r; return A.chamar('idvPadrao', { token: A.ler(A.K.tok), projeto: projAtual(), etapa: v, campo: 'nome', valor: qn ? qn.value : '' }); })
           .then(function (r) { U.salv = ''; if (r.ok) { S.idvD = r.idv; U.aj = null; A.toast('Agora vale para todos os projetos.'); } else if (!A.sessaoCaiu(r)) A.toast(r.mensagem || 'Não deu agora.'); A.desenhar(); }); }
       else if (a === 'idvolho') { var o = ajAtual().ocultos; if (o[v]) delete o[v]; else o[v] = 1; salvar(true); }
       else if (a === 'idvprin') { var aj = ajAtual(); aj.principal = aj.principal === v ? '' : v; salvar(true); }
