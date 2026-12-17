@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://lh3.googleusercontent.com https://*.googleusercontent.com data:; frame-src https://drive.google.com; media-src https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com data:; frame-src https://drive.google.com; media-src https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Estúdio Sarau · Portal do cliente</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B8502C'/%3E%3Cg transform='translate(14 14) scale(0.074)' fill='%23fff'%3E%3Cpath d='M486.37,243.13c0,130.7-103.63,237.64-233.08,243.09v-106.36c70.82-5.23,126.89-64.59,126.89-136.73s-56.07-131.54-126.89-136.77V0c129.45,5.44,233.08,112.39,233.08,243.13Z'/%3E%3Cpath d='M233.08,0v486.23C103.63,480.78,0,373.83,0,243.13S103.63,5.45,233.08,0Z'/%3E%3Cpath d='M359.71,243.13c0,60.83-46.87,110.92-106.42,116.17V126.93c59.55,5.25,106.42,55.34,106.42,116.21Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
 (function () {
   'use strict';
   var API = "https://script.google.com/macros/s/AKfycbzQQy8xY8OBl_G7P664gglokIdfqX0kvSXpdEAXAWgaDm2Uao0Y_ydfZXRKPGsNtEJQ/exec";
-  var VERSAO = '0.9.12';
+  var VERSAO = '0.10.0';
   var DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   var CANAL = { f: ['Feed', 'var(--feed)'], r: ['Reels', 'var(--reels)'], s: ['Stories', 'var(--stories)'] };
   var SIT = { pedido: ['em ajuste', 't-am'], ajustado: ['ajustado', 't-az'], lote: ['anotado', 't-ac'], mudou: ['ajustado', 't-az'], novo: ['ajustado', 't-az'], aprovado: ['aprovado', 't-ok'] };   // 0.9.0: aprovado pelo cliente   // 0.5.0: mudou, novo e ajustado viram um só: "ajustado"
@@ -174,12 +174,16 @@
     return '<div class="pv" role="status"><b>' + (teste ? 'Teste do Sarau' : 'Prévia do Sarau') + '</b><span>' + (teste ? 'Pode anotar ajustes e conferir à vontade: fica só no Portal · Pedidos, marcado como teste. Não vai para a Agência nem para o cliente.' : 'Você vê o que o cliente veria. Nada aqui é enviado.') + '</span><span class="pv-v">' + versoes() + '</span></div>';
   }
   var SECOES = [['inicio', 'Planejamentos', 'grade'], ['pedidos', 'Pedidos', 'recibo'], ['arquivos', 'Arquivos', 'pasta'], ['novidades', 'Novidades', 'sino']];
-  function secao() { return S.tela === 'plano' ? 'inicio' : S.tela; }
+  function secao() { return S.tela === 'plano' ? 'inicio' : (S.tela === 'idvq' ? 'idve' : S.tela); }
+  /* 0.10.0: marca de Projetos (identidade visual): abas Processo e Entrega, de idv.js (carregado só para quem vê essa parte) */
+  function secoes() { var d = S.d || {}, ag = SECOES; if (!d.idv) return ag; var p = [['idvp', 'Processo', 'grade'], ['idve', 'Entrega', 'pasta']]; return d.soIdv ? p : p.concat(ag); }
+  function idvPronto() { if (window.PortalIdv) return true; if (!S.idvJs) { S.idvJs = 1; var sc = document.createElement('script'); sc.src = '/idv.js?v=' + VERSAO; sc.onload = function () { window.PortalIdv(API_IDV); desenhar(); }; sc.onerror = function () { S.idvJs = 0; toast('Não deu para abrir esta parte. Confira a internet e tente de novo.'); }; document.head.appendChild(sc); } return false; }
+  var API_IDV = { S: S, desenhar: function () { desenhar(); }, chamar: function (a, d) { return chamar(a, d); }, esc: esc, ler: ler, K: K, topo: function () { return topo(); }, baixo: function () { return baixo(); }, toast: function (t) { toast(t); }, sessaoCaiu: function (r) { return sessaoCaiu(r); }, anunciar: anunciar, celular: celular };
   function topo() {
     var d = S.d, m = d.marca, sec = secao(), nov = qtdNovas();
     var lock = '<span class="selo" title="Estúdio Sarau">' + SELO_P + '</span>' + avatar(m, 26) + '<b class="ell">' + esc(m.nome) + '</b>' + (outras().length ? '<span class="faint m" aria-hidden="true">▾</span>' : '');
     return faixaSarau() + '<header class="top">' + (outras().length ? '<button type="button" class="lock" data-a="marcas" aria-label="Estúdio Sarau e ' + esc(m.nome) + '. Trocar de marca">' + lock + '</button>' : '<span class="lock" aria-label="Estúdio Sarau e ' + esc(m.nome) + '">' + lock + '</span>') +
-      '<nav class="nv" aria-label="Seções">' + SECOES.filter(function (s) { return s[0] !== 'novidades'; }).map(function (s) { return '<button type="button" class="tab" data-a="secao" data-v="' + s[0] + '"' + (sec === s[0] ? ' aria-current="page"' : '') + '>' + s[1] + (s[0] === 'novidades' && nov ? '<span class="pt" aria-label="' + plural(nov, 'novidade', 'novidades') + '"><i></i></span>' : '') + '</button>'; }).join('') + '</nav>' +
+      '<nav class="nv" aria-label="Seções">' + secoes().filter(function (s) { return s[0] !== 'novidades'; }).map(function (s) { return '<button type="button" class="tab" data-a="secao" data-v="' + s[0] + '"' + (sec === s[0] ? ' aria-current="page"' : '') + '>' + s[1] + (s[0] === 'novidades' && nov ? '<span class="pt" aria-label="' + plural(nov, 'novidade', 'novidades') + '"><i></i></span>' : '') + '</button>'; }).join('') + '</nav>' +
       '<span class="esp"></span>' + vAtu() +
       vSino(nov) + vMenu() + '</header>' + vPop();
   }
@@ -207,11 +211,12 @@
   }
   function baixo() {
     var sec = secao(), nov = qtdNovas();
-    return '<nav class="baixo" aria-label="Seções">' + SECOES.map(function (s) { return '<button type="button" data-a="secao" data-v="' + s[0] + '"' + (sec === s[0] ? ' aria-current="page"' : '') + '><span class="pt">' + ICO[s[2]] + (s[0] === 'novidades' && nov ? '<i></i>' : '') + '</span>' + s[1] + (s[0] === 'novidades' && nov ? '<span class="sr">, ' + plural(nov, 'novidade', 'novidades') + '</span>' : '') + '</button>'; }).join('') + '</nav>';
+    return '<nav class="baixo" aria-label="Seções">' + secoes().map(function (s) { return '<button type="button" data-a="secao" data-v="' + s[0] + '"' + (sec === s[0] ? ' aria-current="page"' : '') + '><span class="pt">' + ICO[s[2]] + (s[0] === 'novidades' && nov ? '<i></i>' : '') + '</span>' + s[1] + (s[0] === 'novidades' && nov ? '<span class="sr">, ' + plural(nov, 'novidade', 'novidades') + '</span>' : '') + '</button>'; }).join('') + '</nav>';
   }
 
   // ------------------------------------------------ telas
   var T = {
+    idvp: function () { return idvPronto() ? window.PortalIdv.tela('p') : T.carregando(); }, idve: function () { return idvPronto() ? window.PortalIdv.tela('e') : T.carregando(); }, idvq: function () { return idvPronto() ? window.PortalIdv.tela('q') : T.carregando(); },
     carregando: function () {   // 0.4.4 (opção D): o selo do Sarau e o logo do cliente se alternam no mesmo lugar. 0.5.0: o selo não pisca mais.
       var m = (S.info && S.info.marca) || (S.d && S.d.marca) || marcaGuardada();
       return '<div class="abre" role="status"><span class="abre-par' + (m ? ' vira' : '') + '"><span class="abre-selo">' + SELO + '</span>' + (m ? '<span class="abre-cli">' + avatar(m, 72) + '</span>' : '') + '</span><span class="abre-t">' + (m ? 'Abrindo o portal de ' + esc(m.nome) : 'Abrindo o portal') + '</span></div>';
@@ -654,6 +659,7 @@
     var ativo = document.activeElement, idAtivo = ativo && ativo.id, val = idAtivo && ativo.value, sel0 = idAtivo && ativo.selectionStart;
     var r1 = $('rolar'), rol = r1 ? r1.scrollTop : 0, tc = $('txtc'), rolT = tc ? tc.scrollTop : 0, mesmo = tc && tc.getAttribute('data-p') === S.sel;
     document.body.className = temaEsc() ? 'esc' : 'cla';
+    if (S.tela === 'inicio' && S.d && S.d.soIdv && S.d.idv) S.tela = 'idvp';   // 0.10.0
     if (S.tela === 'plano' && S.sel && (!celular() || S.abertoCel)) marcarVisto(S.sel);   // 0.9.0
     $('app').innerHTML = (T[S.tela] || T.carregando)() + vDialogo() + vNota() + vInfo() + vTour() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
     var r2 = $('rolar'); if (r2) r2.scrollTop = rol;
@@ -668,7 +674,8 @@
   function empurrar(o) { try { history.pushState({ pc: o }, ''); } catch (e) {} }
   function noTopo(o) { return !!(history.state && history.state.pc === o); }
   window.addEventListener('popstate', function () {
-    if (S.semPop) { S.semPop = false; return; }   // 0.9.6: a folha de anotar fechou por um botão; o voltar só tira a entrada do histórico
+    if (S.semPop) { S.semPop = false; return; }
+    if (window.PortalIdv && window.PortalIdv.voltar(history.state)) return;   // 0.10.0: a setinha do navegador nas telas de Projetos   // 0.9.6: a folha de anotar fechou por um botão; o voltar só tira a entrada do histórico
     if (S.escrevendo && celular()) { S.escrevendo = false; S.erro = ''; desenhar(); return; }
     if (S.infoCel) { S.infoCel = false; desenhar(); return; }
     if (S.dl) { S.dl = ''; S.erro = ''; desenhar(); }
@@ -716,6 +723,7 @@
     chamar('reenviar', { token: ler(K.tok), cod: cod }).then(function (r) { S.ocupado = false; if (r.ok) toast('Mandamos o comprovante para ' + r.email + '.'); else if (!sessaoCaiu(r)) toast(r.mensagem); });
   }
   function irSecao(v) {
+    if (v === 'idvp' || v === 'idve') { if (window.PortalIdv) { window.PortalIdv.ir({ tela: v }); return; } S.tela = v; desenhar(); return; }   // 0.10.0
     if (v === 'inicio') { if (S.tela === 'plano' && noTopo('plano')) { history.back(); return; } irInicio(); return; }
     if (S.tela === 'inicio') empurrar('sec');
     if (v === 'novidades') { S.vistoAntes = +ler(K.nov) || 0; gravar(K.nov, String(Date.now())); }
@@ -883,6 +891,7 @@
     var a = el.getAttribute('data-a'), v = el.getAttribute('data-v');
     if (S.pop && a !== 'pop' && a !== 'tema') S.pop = '';   // 0.8.0: escolher algo no sininho ou no menu fecha o que estava aberto
     if (a === 'pop') { if (S.pop === v) S.pop = ''; else { S.pop = v; if (v === 'sino') { S.vistoAntes = +ler(K.nov) || 0; gravar(K.nov, String(Date.now())); } } desenhar(); return; }
+    if (a.indexOf('idv') === 0 && window.PortalIdv) { window.PortalIdv.acao(a, v, el); return; }   // 0.10.0
     if (a === 'versenha') { S.verSenha = !S.verSenha; desenhar(); var pw = $('pw'); if (pw) pw.focus(); }
     else if (a === 'recarregar') location.reload();
     else if (a === 'arqv') { gravar(K.arqv, v); desenhar(); }
