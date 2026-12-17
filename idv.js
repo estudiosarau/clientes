@@ -8,6 +8,7 @@ window.PortalIdv = function (A) {
   var st = document.createElement('style');
   st.textContent = [
     '.cla .idv{--acc:#2E6E8C;--acc-soft:#E6F2F8;--acc-fg:#1F4E66;--acc-l:#B9D7E5;--acc-t:#fff}.esc .idv{--acc:#BFE4F3;--acc-soft:#1D2A30;--acc-fg:#BFE4F3;--acc-l:#4F7080;--acc-t:#13232A}',
+    '.idv .selo{background:#BFE4F3;color:#5A5751}.esc .idv .selo{background:#9FCFE3;color:#2F2E2B}.idv .selo svg{fill:currentColor}.iv-ni b{width:18px;flex:none;font-weight:500;font-size:12.5px;color:var(--faint);text-align:center}.iv-ni[aria-current=page] b{color:var(--fg)}',
     '.idv .bp{background:var(--acc);border-color:var(--acc);color:var(--acc-t);border-radius:10px}.idv .b{border-radius:10px}',
     '.iv-m{flex:1;min-height:0;overflow:auto}.iv-pg{padding:36px 40px 64px}',
     '.iv-pr{max-width:720px;display:flex;flex-direction:column;gap:30px}.iv-pr h1{margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em}.iv-pr p{margin:0}',
@@ -61,6 +62,14 @@ window.PortalIdv = function (A) {
       A.desenhar();
     });
   }
+  /* 0.10.3: as imagens do Drive vêm pelo servidor (o navegador não manda o login do Google para outro site) */
+  var IMG = S.ivImg = S.ivImg || {}, FILA = [], INDO = {}, VAZIO = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+  function idDe(u) { var m = String(u || '').match(/thumbnail\?id=([A-Za-z0-9_-]+)/); return m ? m[1] : ''; }
+  function src(u) { var id = idDe(u); if (!id) return u; if (IMG[id]) return IMG[id]; if (!INDO[id] && FILA.indexOf(id) === -1) FILA.push(id); return VAZIO; }
+  function buscarImgs() {
+    if (!FILA.length) return; var ids = FILA.splice(0, 12); ids.forEach(function (id) { INDO[id] = 1; });
+    A.chamar('idvImg', { token: A.ler(A.K.tok), ids: ids }).then(function (r) { ids.forEach(function (id) { delete INDO[id]; IMG[id] = (r.ok && r.imgs && r.imgs[id]) || IMG[id] || VAZIO; }); if (r.ok) A.desenhar(); setTimeout(buscarImgs, 0); });
+  }
   function hm(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function casca(corpo) { return '<div class="app idv">' + A.topo() + '<main class="iv-m" id="rolar">' + corpo + '</main>' + A.baixo() + '</div>'; }
   function lendo() { return '<div class="iv-pg"><div class="vazio" style="min-height:50vh"><b style="font-size:17px">' + (U.erro ? 'Não deu para abrir' : 'Lendo o Drive…') + '</b><span class="muted">' + esc(U.erro || 'Na primeira vez pode levar alguns segundos.') + '</span>' + (U.erro ? '<button type="button" class="b" data-a="idvler">Tentar de novo</button>' : '') + '</div></div>'; }
@@ -74,7 +83,7 @@ window.PortalIdv = function (A) {
       pr.map(function (e, i) {
         var mk = e.estado === 'feita' ? '<i class="f" aria-label="feita">✓</i>' : e.estado === 'agora' ? '<i class="a" aria-label="agora">●</i>' : '<i aria-label="depois">' + (i + 1) + '</i>';
         var extra = '';
-        if (e.id === 'apresentacao' && (D.apresentacoes || []).length && e.estado !== 'depois') extra += '<div class="iv-ap">' + D.apresentacoes.map(function (a) { return '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + (a.img ? '<img src="' + esc(a.img) + '" alt="" loading="lazy">' : '<span class="iv-ph"></span>') + '<span>' + esc(a.nome) + '</span></a>'; }).join('') + '</div>';
+        if (e.id === 'apresentacao' && (D.apresentacoes || []).length && e.estado !== 'depois') extra += '<div class="iv-ap">' + D.apresentacoes.map(function (a) { return '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + (a.img ? '<img src="' + esc(src(a.img)) + '" alt="">' : '<span class="iv-ph"></span>') + '<span>' + esc(a.nome) + '</span></a>'; }).join('') + '</div>';
         if (e.id === 'formulario' && e.link) extra += '<a class="b bp" style="align-self:flex-start" href="' + esc(e.link) + '" target="_blank" rel="noopener">Responder o formulário</a>';
         if (e.id === 'entrega' && e.estado !== 'depois') extra += '<button type="button" class="b" style="align-self:flex-start" data-a="idvsec" data-v="">Ver a entrega</button>';
         return '<li class="iv-li' + (e.estado === 'depois' ? ' d' : '') + '"><div class="iv-mk">' + mk + (i < pr.length - 1 ? '<s></s>' : '') + '</div><div class="iv-et"><div style="display:flex;align-items:center;gap:10px;min-height:24px"><b>' + esc(e.nome) + '</b>' + (e.status ? '<span class="iv-st' + (e.estado === 'agora' ? ' a' : '') + '">' + esc(e.status) + '</span>' : '') + '</div><p class="iv-tx">' + esc(e.texto) + '</p>' + extra + '</div></li>';
@@ -106,8 +115,8 @@ window.PortalIdv = function (A) {
     var capa = function (it) { var c = it.cores.filter(function (x) { return x.hex && !claro(x.hex); })[0] || it.cores[0]; return c; };
     return '<section class="iv-sec">' + cab('logos', L.pasta) + '<div class="iv-lg"><div>' + L.grupos.map(function (g) {
       return '<div class="iv-gp"><div class="iv-gh"><h3>' + esc(g.nome) + '</h3><small>' + (g.itens.length === 1 ? '1 logo' : g.itens.length + ' logos') + '</small></div><div class="iv-g3">' + g.itens.map(function (it) { var i = k++, c = capa(it);
-        return '<button type="button" class="iv-lc" data-a="idvlogo" data-v="' + i + '" aria-pressed="' + (i === lf) + '"><span class="iv-lb" style="background:' + fundoDe(c) + '"><img src="' + esc(c.img) + '" alt="" loading="lazy"></span>' + esc(it.nome) + '</button>'; }).join('') + '</div></div>';
-    }).join('') + '</div><aside class="iv-as"><div class="iv-lb" style="background:' + fundoDe(cor) + '"><img src="' + esc(cor.img) + '" alt="' + esc(sel.nome + ' em ' + cor.cor) + '"></div>' +
+        return '<button type="button" class="iv-lc" data-a="idvlogo" data-v="' + i + '" aria-pressed="' + (i === lf) + '"><span class="iv-lb" style="background:' + fundoDe(c) + '"><img src="' + esc(src(c.img)) + '" alt=""></span>' + esc(it.nome) + '</button>'; }).join('') + '</div></div>';
+    }).join('') + '</div><aside class="iv-as"><div class="iv-lb" style="background:' + fundoDe(cor) + '"><img src="' + esc(src(cor.img)) + '" alt="' + esc(sel.nome + ' em ' + cor.cor) + '"></div>' +
       (sel.cores.length > 1 ? '<div class="iv-dots" role="group" aria-label="Cor do logo">' + sel.cores.map(function (c, i) { return '<button type="button" class="iv-dot" data-a="idvcor" data-v="' + i + '" aria-pressed="' + (i === lc) + '" aria-label="' + esc(c.cor) + '" title="' + esc(c.cor) + '" style="background:' + esc(c.hex || '#888') + '"></button>'; }).join('') + '</div>' : '') +
       '<div style="display:flex;flex-direction:column;gap:2px"><b style="font-weight:600;font-size:15px">' + esc(sel.nome) + '</b><span class="faint" style="font-size:12.5px">' + esc(cor.cor) + (sel.minimo ? '. Mínimo de ' + esc(sel.minimo) : '') + '</span></div>' +
       '<div class="iv-ar"><b>Para telas</b><span>' + (sel.png ? '<a href="' + esc(sel.png) + '" target="_blank" rel="noopener">PNG</a>' : '') + (sel.svg ? '<a href="' + esc(sel.svg) + '" target="_blank" rel="noopener">SVG</a>' : '') + (!sel.png && !sel.svg ? '<em>na pasta do Drive</em>' : '') + '</span></div>' +
@@ -116,23 +125,23 @@ window.PortalIdv = function (A) {
   function vGraf(D) {
     var G = D.grafismos, ci = Math.min(U.col, G.colecoes.length - 1), c = G.colecoes[ci];
     return '<section class="iv-sec">' + cab('grafismos', G.pasta) + (G.colecoes.length > 1 ? '<div class="iv-ch" role="group" aria-label="Coleções">' + G.colecoes.map(function (x, i) { return '<button type="button" class="iv-chip" data-a="idvcol" data-v="' + i + '" aria-pressed="' + (i === ci) + '">' + esc(x.nome) + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="iv-g6">' + c.imgs.map(function (u) { return '<span><img src="' + esc(u) + '" alt="" loading="lazy"></span>'; }).join('') + '</div>' +
+      '<div class="iv-g6">' + c.imgs.map(function (u) { return '<span><img src="' + esc(src(u)) + '" alt=""></span>'; }).join('') + '</div>' +
       '<span class="iv-nota">' + esc(c.nome) + (c.cores.length ? ' em ' + c.cores.length + (c.cores.length === 1 ? ' cor' : ' cores') : '') + '. <a href="' + esc(c.pasta) + '" target="_blank" rel="noopener">Abrir no Drive</a></span></section>';
   }
   function tipoTx(p) { return p.tipo === 'fisica' ? 'Física' : p.tipo === 'ambas' ? 'Física e digital' : 'Digital'; }
   function vApl(D) {
     var Ap = D.aplicacoes, cats = Ap.cats, f = cats.indexOf(U.filtro) >= 0 ? U.filtro : '';
-    var card = function (p) { return '<button type="button" class="iv-ca" data-a="idvpeca" data-v="' + esc(p.id) + '"><i>' + (p.imgs.length ? '<img src="' + esc(p.imgs[0]) + '" alt="" loading="lazy">' : esc(p.nome)) + '</i><b>' + esc(p.nome) + '</b><small>' + tipoTx(p) + '</small></button>'; };
+    var card = function (p) { return '<button type="button" class="iv-ca" data-a="idvpeca" data-v="' + esc(p.id) + '"><i>' + (p.imgs.length ? '<img src="' + esc(src(p.imgs[0])) + '" alt="">' : esc(p.nome)) + '</i><b>' + esc(p.nome) + '</b><small>' + tipoTx(p) + '</small></button>'; };
     var blocos = (f ? [f] : cats).map(function (c) { var ps = Ap.pecas.filter(function (p) { return p.categoria === c; }); return ps.length ? (!f ? '<h3 class="iv-cat">' + esc(c) + '</h3>' : '') + '<div class="iv-ac">' + ps.map(card).join('') + '</div>' : ''; }).join('');
     return '<section class="iv-sec">' + cab('aplicacoes', Ap.pasta) + (cats.length > 1 ? '<div class="iv-ch" role="group" aria-label="Categorias"><button type="button" class="iv-chip" data-a="idvfiltro" data-v="" aria-pressed="' + !f + '">Todas</button>' + cats.map(function (c) { return '<button type="button" class="iv-chip" data-a="idvfiltro" data-v="' + esc(c) + '" aria-pressed="' + (c === f) + '">' + esc(c) + '</button>'; }).join('') + '</div>' : '') + blocos + '</section>';
   }
   function vManual(D) {
     var m = D.manual; if (!m) return '<section class="iv-sec">' + cab('manual') + '<p class="iv-vz">O manual ainda não está na pasta da entrega.</p></section>';
-    return '<section class="iv-sec"><div class="iv-h"><h2>Manual da marca</h2><a href="' + esc(m.link) + '" target="_blank" rel="noopener">Abrir no Drive ↗</a></div><iframe class="iv-man" src="' + esc(m.previa) + '" title="Manual da marca" loading="lazy" allow="autoplay"></iframe></section>';
+    return '<section class="iv-sec"><div class="iv-h"><h2>Manual da marca</h2><a href="' + esc(m.link) + '" target="_blank" rel="noopener">Abrir no Drive ↗</a></div><iframe class="iv-man" src="' + esc(m.previa) + '" title="Manual da marca" allow="autoplay"></iframe></section>';
   }
   function vEntrega(D) {
     var ss = secoesDe(D), sec = U.sec === 'manual' || ss.indexOf(U.sec) >= 0 ? U.sec : (ss[0] || 'manual');
-    var nav = '<nav class="iv-nav" aria-label="Seções da entrega"><span class="faint" style="font-size:12.5px;margin-bottom:8px">Entrega final</span>' + ss.map(function (id) { return '<button type="button" class="iv-ni" data-a="idvsec" data-v="' + id + '"' + (id === sec ? ' aria-current="page"' : '') + '>' + IC[id] + '<span>' + NOMES[id] + '</span><small>' + (NUM[id] || '') + '</small></button>'; }).join('') +
+    var nav = '<nav class="iv-nav" aria-label="Seções da entrega"><span class="faint" style="font-size:12.5px;margin-bottom:8px">Entrega final</span>' + ss.map(function (id) { return '<button type="button" class="iv-ni" data-a="idvsec" data-v="' + id + '"' + (id === sec ? ' aria-current="page"' : '') + '>' + (NUM[id] ? '<b>' + NUM[id] + '</b>' : IC[id]) + '<span>' + NOMES[id] + '</span></button>'; }).join('') +
       '<div class="iv-sep"></div><button type="button" class="iv-ni" data-a="idvsec" data-v="manual"' + (sec === 'manual' ? ' aria-current="page"' : '') + '>' + IC.manual + '<span>Manual da marca</span></button>' + (D.pastaIdv ? '<a class="iv-ni" href="' + esc(D.pastaIdv) + '" target="_blank" rel="noopener">' + IC.drive + '<span>Abrir tudo no Drive</span></a>' : '') +
       (S.d && S.d.sarau ? '<button type="button" class="iv-ni" data-a="idvler">' + IC.ler + '<span>Ler o Drive de novo</span></button><span class="iv-lido">Lido às ' + hm(D.lido) + (D.avisos && D.avisos.length ? '. ' + esc(D.avisos.join(' ')) : '') + '</span>' : '') + '</nav>';
     var V = { cores: vCores, tipografia: vTipo, logos: vLogos, grafismos: vGraf, aplicacoes: vApl, manual: vManual };
@@ -142,8 +151,8 @@ window.PortalIdv = function (A) {
     var p = (D.aplicacoes.pecas || []).filter(function (x) { return x.id === U.peca; })[0]; if (!p) return vEntrega(D);
     var img = p.imgs[Math.min(U.img, p.imgs.length - 1)] || '', fis = p.tipo !== 'digital';
     var specs = p.specs.slice(); if (p.entregar && !p.specs.some(function (s) { return /entreg|formato/i.test(s[0]); })) specs.push(['Entregue em', p.entregar]);
-    return '<div class="iv-pc"><div class="iv-bc"><button type="button" data-a="idvsec" data-v="aplicacoes">‹ Aplicações</button><span>03 Aplicações, ' + esc(p.categoria) + '</span></div><div class="iv-pg2"><section style="min-width:0"><div class="iv-fr">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.nome) + '">' : '<span>Sem imagem ainda</span>') + '</div>' +
-      (p.imgs.length > 1 ? '<div class="iv-mi">' + p.imgs.map(function (u, i) { return '<button type="button" data-a="idvimg" data-v="' + i + '" aria-pressed="' + (i === U.img) + '" aria-label="Imagem ' + (i + 1) + '"><img src="' + esc(u) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</section>' +
+    return '<div class="iv-pc"><div class="iv-bc"><button type="button" data-a="idvsec" data-v="aplicacoes">‹ Aplicações</button><span>03 Aplicações, ' + esc(p.categoria) + '</span></div><div class="iv-pg2"><section style="min-width:0"><div class="iv-fr">' + (img ? '<img src="' + esc(src(img)) + '" alt="' + esc(p.nome) + '">' : '<span>Sem imagem ainda</span>') + '</div>' +
+      (p.imgs.length > 1 ? '<div class="iv-mi">' + p.imgs.map(function (u, i) { return '<button type="button" data-a="idvimg" data-v="' + i + '" aria-pressed="' + (i === U.img) + '" aria-label="Imagem ' + (i + 1) + '"><img src="' + esc(src(u)) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</section>' +
       '<section class="iv-in"><span class="iv-tag">' + tipoTx(p) + '</span><h1>' + esc(p.nome) + '</h1>' + (specs.length ? '<dl class="iv-dl">' + specs.map(function (s) { return '<dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd>'; }).join('') + '</dl>' : '') +
       '<div class="iv-bt">' + (p.pasta ? (fis ? '<button type="button" class="b bp" data-a="idvcopiar" data-v="' + esc(p.pasta) + '">Copiar o link para a gráfica</button>' : '') + '<a class="b' + (fis ? '' : ' bp') + '" href="' + esc(p.pasta) + '" target="_blank" rel="noopener">Abrir no Drive</a>' : '<span class="iv-nota">A pasta desta peça ainda não está na entrega.</span>') + '</div>' +
       (fis && p.pasta ? '<p class="iv-nota" style="margin:0;line-height:1.55">O link abre a pasta no Drive, com os arquivos' + (p.ficha ? ' e a ficha técnica com as medidas' : '') + '.</p>' : '') + '</section></div></div>';
@@ -166,7 +175,7 @@ window.PortalIdv = function (A) {
   window.PortalIdv = {
     tela: function (q) {
       var D = S.idvD; if (!D) { carregar(false); return casca(lendo()); }
-      return casca(q === 'p' ? vProcesso(D) : q === 'q' ? vPeca(D) : vEntrega(D));
+      var h = casca(q === 'p' ? vProcesso(D) : q === 'q' ? vPeca(D) : vEntrega(D)); if (FILA.length) setTimeout(buscarImgs, 0); return h;
     },
     acao: function (a, v) {
       if (a === 'idvler') { carregar(true); A.desenhar(); }
