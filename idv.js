@@ -23,16 +23,21 @@ window.PortalIdv = function (A) {
     '.iv-inp{width:100%;box-sizing:border-box;height:34px;padding:0 10px;border:1px solid var(--line3);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}.iv-inp:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}.iv-ta{height:auto;padding:8px 10px;line-height:1.45;resize:vertical;font-size:13.5px}.iv-ee{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px}' +
     '.iv-ctl{display:flex;gap:4px}.iv-ctl button{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line3);border-radius:8px;background:none;color:var(--muted);cursor:pointer;padding:0}.iv-ctl button:hover{color:var(--fg);border-color:var(--acc-l)}.iv-ctl button[aria-pressed=true]{background:var(--acc-soft);color:var(--acc-fg);border-color:var(--acc-l)}' +
     '.iv-oc>*:not(.iv-ctl){opacity:.45}.iv-el{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.iv-el li{display:grid;grid-template-columns:auto minmax(0,320px) auto;gap:8px;align-items:center}.iv-ed .iv-lc,.iv-ed .iv-ca{cursor:default}.iv-ed .iv-lb{border:0;cursor:pointer;width:100%}' +
-    '.iv-gira{display:inline-flex;animation:ivg 1s linear infinite}@keyframes ivg{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.iv-gira{animation-duration:3s}}.iv-ni[disabled]{cursor:progress;opacity:1;color:var(--fg)}' +
+    '.iv-ni .iv-gira{flex:none;width:18px;height:18px;display:inline-flex}.iv-gira svg{animation:ivg 1s linear infinite;transform-origin:50% 50%}@keyframes ivg{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.iv-gira svg{animation-duration:3s}}.iv-ni[disabled]{cursor:progress;opacity:1;color:var(--fg)}' +
     /* topo: a marca na coluna do menu, as abas na coluna do conteúdo; selo e avatar do mesmo tamanho, com contraste no escuro */
     '.idv .top .lock{min-width:220px}.idv .lock b{font-size:14px;font-weight:600}.idv .lock .av{width:28px!important;height:28px!important;flex-basis:28px}.esc .idv .lock .av{background:#3A3733!important;color:#F3F0EA!important}.cla .idv .lock .av{box-shadow:0 0 0 2px var(--bg),inset 0 0 0 1px rgba(0,0,0,.08)}',
     '.iv-g{display:grid;grid-template-columns:224px minmax(0,1fr);gap:40px}.iv-lado .iv-lido{margin-top:4px}.iv-nav{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}',
     '.iv-ni{display:flex;gap:12px;align-items:center;padding:8px 10px;margin:0 -10px;border:0;border-radius:8px;background:none;color:var(--muted);font:inherit;font-size:14px;text-align:left;cursor:pointer;text-decoration:none}.iv-ni:hover{background:var(--hover)}.iv-ni[aria-current=page]{background:var(--acc-soft);color:var(--fg)}',
     '.iv-ni svg{flex:none}.iv-ni span{flex:1}.iv-ni small{color:var(--faint);font-size:12.5px}.iv-sep{border-top:1px solid var(--line3);margin:12px 0 10px}.iv-lido{font-size:12px;color:var(--faint);margin-top:10px;line-height:1.5}',
     '.iv-sec{display:flex;flex-direction:column;gap:18px;min-width:0}.iv-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.iv-h small{color:var(--faint);font-size:14px}.iv-h h2{margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em}.iv-h a{margin-left:auto;font-size:13.5px;color:var(--acc-fg);text-decoration:none}',
-    '.iv-c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iv-cg{height:190px;border-radius:12px;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.iv-cg b{font-size:18px;font-weight:600}.iv-cg span{font-size:12.5px;opacity:.85}',
-    '.iv-c5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.iv-cp{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);line-height:1.5}.iv-cp i{height:80px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.18)}.iv-cp b{color:var(--fg);font-size:13.5px;font-weight:600}',
-    '.iv-tl{list-style:none;margin:0;padding:0}.iv-tl li{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line3)}.iv-tl b{font-size:15px;font-weight:600}.iv-tl span{font-size:13.5px;color:var(--muted)}.iv-tl a{font-size:13.5px;color:var(--acc-fg);text-decoration:none}',
+    '.iv-cgr,.iv-cpq{display:grid;gap:12px}.iv-cw{display:flex;flex-direction:column;gap:8px;min-width:0}.iv-cg{height:200px;width:100%;border:0;border-radius:12px;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;text-align:left;font:inherit;cursor:copy;box-shadow:inset 0 0 0 1px rgba(128,128,128,.28)}.iv-cg b{font-size:18px;font-weight:600}.iv-cg span{font-size:12.5px;opacity:.85;white-space:pre-wrap}' +
+    '.iv-cq{height:96px;width:100%;border:0;border-radius:10px;cursor:copy;box-shadow:inset 0 0 0 1px rgba(128,128,128,.3)}.iv-ced{display:flex;flex-direction:column;gap:6px}' +
+    '.iv-tc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.iv-ft{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line3);border-radius:14px;background:var(--card)}.iv-ft-h{display:flex;flex-direction:column;gap:2px}.iv-ft-h b{font-size:24px;font-weight:600;letter-spacing:-.01em}.iv-ft-h span,.iv-ft-u{margin:0;font-size:13px;color:var(--muted)}' +
+    '.iv-ft-p{display:flex;gap:6px;flex-wrap:wrap}.iv-ft-p span{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--acc-soft);color:var(--acc-fg)}.iv-ft-l{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}.iv-ft-b{align-self:flex-start;margin-top:4px}' +
+    '.iv-avs{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px}.iv-avs div{display:flex;flex-wrap:wrap;gap:6px}.iv-avs button{width:40px;height:40px;padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;background:var(--chip)}.iv-avs button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}.iv-avs img{width:100%;height:100%;object-fit:cover}.iv-avsg{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--fg)}' +
+    '.iv-fes{display:flex;flex-direction:column;gap:6px}.iv-fe{display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:6px}.iv-fx{border:1px solid var(--line3);border-radius:8px;background:none;color:var(--muted);cursor:pointer;font-size:16px}.iv-lk{align-self:center;font-size:13.5px;color:var(--acc-fg);text-decoration:none}.iv-lk:hover{text-decoration:underline}' +
+    '.iv-aviso{position:relative;margin:0;align-self:flex-start;font-size:12.5px;color:var(--faint);border-bottom:1px dotted var(--line3);cursor:help}.iv-avx{display:none;position:absolute;left:0;bottom:calc(100% + 8px);width:320px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line3);color:var(--muted);font-size:12.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:5}.iv-aviso:hover .iv-avx,.iv-aviso:focus .iv-avx{display:block}' +
+    '.pv .iv-eb{display:inline-flex;align-items:center;gap:12px;margin-left:auto;padding:0;background:none;border:0;flex-wrap:nowrap}.pv .iv-eb-m{color:#F2F0EB}.pv .iv-eb-l{color:#BDB9B1;border-bottom:1px dotted #77736C;cursor:help}.pv .iv-eb-b{display:inline-flex;gap:6px}.pv .iv-eb .b{min-height:22px;height:22px;padding:0 10px;font-size:12px;border-radius:6px;border:1px solid rgba(255,255,255,.28);background:none;color:#F2F0EB}.pv .iv-eb .b.bp{background:#BFE4F3;border-color:#BFE4F3;color:#13232A}.pv .iv-eb+.pv-v{margin-left:12px}' +
     '.iv-lg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}.iv-gp{display:flex;flex-direction:column;gap:10px}.iv-gp+.iv-gp{margin-top:22px}.iv-gh{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line3);padding-bottom:6px}.iv-gh h3{margin:0;font-size:15px;font-weight:600}.iv-gh small{font-size:12.5px;color:var(--faint)}',
     '.iv-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.iv-lc{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}',
     '.iv-lb{height:150px;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}.iv-lb img{max-width:100%;max-height:100%;object-fit:contain}.iv-lc[aria-pressed=true] .iv-lb,.iv-lb[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}',
@@ -42,15 +47,16 @@ window.PortalIdv = function (A) {
     '.iv-g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.iv-g6 span{aspect-ratio:1;border-radius:10px;background:#F6F4F1;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}.iv-g6 img{max-width:100%;max-height:100%}.iv-nota{font-size:13.5px;color:var(--muted)}.iv-nota a{color:var(--acc-fg);text-decoration:none}',
     '.iv-cat{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--muted)}.iv-ac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.iv-ca{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}',
     '.iv-ca i{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--chip);font-style:normal;font-size:13px;color:var(--faint)}.iv-ca img{width:100%;height:100%;object-fit:cover;display:block}.iv-ca b{font-weight:500;font-size:15px}.iv-ca small{font-size:13px;color:var(--faint)}',
-    '.iv-pc{padding:24px 40px 40px;display:flex;flex-direction:column;gap:16px}.iv-bc{display:flex;gap:12px;align-items:center;font-size:13.5px}.iv-bc button{padding:0;border:0;background:none;color:var(--acc-fg);font:inherit;cursor:pointer}.iv-bc span{color:var(--faint)}',
-    '.iv-pg2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}.iv-fr{height:min(560px,calc(100vh - 230px));min-height:320px;border-radius:16px;overflow:hidden;background:var(--chip);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:14px}.iv-fr img{width:100%;height:100%;object-fit:contain;display:block}',
-    '.iv-mi{display:flex;gap:8px;margin-top:12px}.iv-mi button{width:84px;height:60px;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--chip)}.iv-mi button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}.iv-mi img{width:100%;height:100%;object-fit:cover}',
-    '.iv-in{display:flex;flex-direction:column;gap:16px;min-width:0}.iv-tag{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:6px;background:var(--acc-soft);color:var(--acc-fg)}.iv-in h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-.02em}',
-    '.iv-dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);font-size:14px}.iv-dl dt{color:var(--muted);padding:10px 0;border-top:1px solid var(--line3)}.iv-dl dd{margin:0;padding:10px 0;border-top:1px solid var(--line3);line-height:1.5}.iv-bt{display:flex;gap:10px;flex-wrap:wrap}',
+    '.iv-pc{padding:18px 40px 24px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;height:calc(100dvh - var(--iv-mt,200px));min-height:460px;overflow:hidden}.iv-fm{height:calc(100dvh - var(--iv-mt,200px));min-height:420px}.iv-ff{display:block;width:100%;height:100%;border:0}.iv-pad{align-self:flex-start;padding:0;border:0;background:none;color:var(--acc-fg);font:inherit;font-size:12.5px;cursor:pointer}.iv-pad:hover{text-decoration:underline}.iv-pt{display:flex;flex-direction:column;gap:6px}.iv-ee1{grid-template-columns:1fr}.iv-inp-t{height:44px;font-size:20px;font-weight:600}.iv-bc{display:flex;gap:12px;align-items:center;font-size:13.5px}.iv-bc button{padding:0;border:0;background:none;color:var(--acc-fg);font:inherit;cursor:pointer}.iv-bc span{color:var(--faint)}',
+    '.iv-pg2{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:36px}.iv-fv{min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}.iv-fr{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;background:var(--chip);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:14px}.iv-fr img{width:100%;height:100%;object-fit:contain;display:block}' +
+    '.iv-sx{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(20,18,16,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}.iv-sx.a{left:12px}.iv-sx.p{right:12px}.iv-sx:hover{background:rgba(20,18,16,.75)}.iv-cnt{position:absolute;right:12px;bottom:12px;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(20,18,16,.55);color:#fff}',
+    '.iv-mi{display:flex;gap:8px;flex:none;overflow-x:auto}.iv-mi button{flex:none;width:72px;height:52px;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--chip)}.iv-mi button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}.iv-mi img{width:100%;height:100%;object-fit:cover}',
+    '.iv-in{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;overflow:auto}.iv-tag{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:6px;background:var(--acc-soft);color:var(--acc-fg)}.iv-in h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15}',
+    '.iv-dl{margin:0;display:grid;grid-template-columns:104px minmax(0,1fr);font-size:13px;line-height:1.45}.iv-dl dt{color:var(--muted);padding:8px 0;border-top:1px solid var(--line3)}.iv-dl dd{margin:0;padding:8px 0;border-top:1px solid var(--line3);line-height:1.5}.iv-bt{display:flex;gap:10px;flex-wrap:wrap}',
     '.iv-mw{position:relative;border-radius:12px;overflow:hidden;background:var(--chip)}.iv-man{display:block;width:100%;height:calc(100dvh - var(--iv-mt,240px) - 24px);min-height:420px;border:0}' +
     '.iv-mw:fullscreen{border-radius:0;background:#000}.iv-mw:fullscreen .iv-man{height:100vh;min-height:0}.iv-h .iv-tc{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;font-size:13.5px;color:var(--acc-fg);cursor:pointer;padding:0}.iv-h .iv-tc+a{margin-left:0}.iv-h .iv-tc:hover{text-decoration:underline}.iv-vz{padding:60px 0;color:var(--muted);font-size:14px}',
-    '@media (max-width:860px){.iv-pg,.iv-pc{padding:18px 16px 110px}.iv-g{grid-template-columns:1fr;gap:16px}.iv-nav{position:static;flex-direction:row;overflow:auto;gap:4px}.iv-ni{margin:0;white-space:nowrap}.iv-ni small,.iv-sep,.iv-lido{display:none}',
-    '.iv-c5{grid-template-columns:repeat(3,minmax(0,1fr))}.iv-lg,.iv-pg2,.iv-c2{grid-template-columns:1fr}.iv-as{position:static;margin:0}.iv-g3,.iv-ac,.iv-ap{grid-template-columns:repeat(2,minmax(0,1fr))}.iv-g6{grid-template-columns:repeat(3,minmax(0,1fr))}.iv-tl li{grid-template-columns:1fr}.iv-eb{padding:8px 16px}.iv-eb-b{margin-left:0}.iv-ee{grid-template-columns:1fr}.iv-lado{display:none}.idv .top .lock{min-width:0}}'
+    '@media (max-width:860px){.iv-pg,.iv-pc{padding:18px 16px 110px}.iv-pc{height:auto;overflow:visible}.iv-fr{height:62vh;flex:none}.iv-in{overflow:visible}.iv-g{grid-template-columns:1fr;gap:16px}.iv-nav{position:static;flex-direction:row;overflow:auto;gap:4px}.iv-ni{margin:0;white-space:nowrap}.iv-ni small,.iv-sep,.iv-lido{display:none}',
+    '.iv-cgr,.iv-cpq{grid-template-columns:repeat(2,minmax(0,1fr))!important}.iv-tc2{grid-template-columns:1fr}.iv-lg,.iv-pg2,.iv-c2{grid-template-columns:1fr}.iv-as{position:static;margin:0}.iv-g3,.iv-ac,.iv-ap{grid-template-columns:repeat(2,minmax(0,1fr))}.iv-g6{grid-template-columns:repeat(3,minmax(0,1fr))}.iv-eb{padding:8px 16px}.iv-eb-b{margin-left:0}.iv-ee{grid-template-columns:1fr}.iv-lado{display:none}.idv .top .lock{min-width:0}}'
   ].join('');
   document.head.appendChild(st);
 
@@ -81,19 +87,27 @@ window.PortalIdv = function (A) {
     A.chamar('idvImg', { token: A.ler(A.K.tok), ids: ids }).then(function (r) { ids.forEach(function (id) { delete INDO[id]; IMG[id] = (r.ok && r.imgs && r.imgs[id]) || IMG[id] || VAZIO; }); if (r.ok) A.desenhar(); setTimeout(buscarImgs, 0); });
   }
   function hm(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-  function casca(corpo) { return '<div class="app idv' + (U.ed ? ' iv-ed' : '') + '">' + A.topo() + (S.idvD ? vBarra(S.idvD) : '') + '<main class="iv-m" id="rolar">' + corpo + '</main>' + A.baixo() + '</div>'; }
+  function casca(corpo) { return '<div class="app idv' + (U.ed ? ' iv-ed' : '') + '">' + (S.idvD ? A.topo().replace('<span class="pv-v">', vBarra(S.idvD) + '<span class="pv-v">') : A.topo()) + '<main class="iv-m" id="rolar">' + corpo + '</main>' + A.baixo() + '</div>'; }
   function lendo() { return '<div class="iv-pg"><div class="vazio" style="min-height:50vh"><b style="font-size:17px">' + (U.erro ? 'Não deu para abrir' : 'Lendo o Drive…') + '</b><span class="muted">' + esc(U.erro || 'Na primeira vez pode levar alguns segundos.') + '</span>' + (U.erro ? '<button type="button" class="b" data-a="idvler">Tentar de novo</button>' : '') + '</div></div>'; }
 
   // ------------------------------------------------ Etapas (0.11.0: numa tela só, alinhada com a coluna da Entrega; rodadas da Cria)
   function lado(D, extra) {
     var sar = S.d && S.d.sarau;
-    return '<aside class="iv-nav iv-lado"><span class="faint" style="font-size:12.5px;margin-bottom:8px">' + esc((D.projeto && D.projeto.nome) || 'Projeto') + '</span>' + (extra || '') +
-      (sar ? lerBtn(D) : '') + '</aside>';
+    return '<aside class="iv-nav iv-lado"><span class="faint" style="font-size:12.5px;margin-bottom:8px">' + esc((D.projeto && D.projeto.nome) || 'Projeto') + '</span>' + (extra || '') + (sar && U.ed ? vAvatares(D) : '') +
+      (sar && U.ed ? lerBtn(D) : '') + '</aside>';   /* 0.11.1: "Ler o Drive" e o "Lido às" só na edição do Sarau; a prévia fica igual à do cliente */
   }
   /* 0.11.0: "Ler o Drive de novo" mostra que está lendo (o ícone gira, o texto muda e o botão espera) */
   function lerBtn(D) {
     return '<button type="button" class="iv-ni" data-a="idvler"' + (U.carregando ? ' disabled aria-busy="true"' : '') + '>' + (U.carregando ? '<span class="iv-gira">' + IC.ler + '</span><span>Lendo o Drive…</span>' : IC.ler + '<span>Ler o Drive de novo</span>') + '</button>' +
       '<span class="iv-lido" role="status">' + (U.carregando ? 'Pode levar alguns segundos.' : 'Lido às ' + hm(D.lido) + (D.dadosDe ? '. Dados: ' + esc(D.dadosDe) : '') + (D.avisos && D.avisos.length ? '. ' + esc(D.avisos.join(' ')) : '')) + '</span>';
+  }
+  /* 0.11.3: o avatar do portal: a sigla ou uma das imagens da peça Avatar. Grava na hora (aparece também na entrada) */
+  function vAvatares(D) {
+    var ops = []; ((D.aplicacoes && D.aplicacoes.pecas) || []).filter(function (p) { return /avatar/i.test(p.orig || p.nome); }).forEach(function (p) { p.imgs.forEach(function (u) { if (ops.length < 8 && ops.indexOf(u) === -1) ops.push(u); }); });
+    var m = (S.d && S.d.marca) || {}, atual = m.avatarEscolhido || '', sig = esc(m.sigla || '?');
+    return '<div class="iv-avs"><span class="faint" style="font-size:12.5px">Avatar do portal</span><div role="group" aria-label="Avatar do portal"><button type="button" data-a="idvav" data-v="sigla" aria-pressed="' + !atual + '" title="Usar a sigla"><span class="iv-avsg">' + sig + '</span></button>' +
+      ops.map(function (u) { var id = idDe(u); return '<button type="button" data-a="idvav" data-v="' + esc(id) + '" aria-pressed="' + (atual === id) + '" title="Usar esta imagem"><img src="' + esc(src(u)) + '" alt=""></button>'; }).join('') + '</div>' +
+      (ops.length ? '' : '<small class="faint">Sem imagens na peça Avatar ainda.</small>') + '</div>';
   }
   function entregaAberta(D) { return (S.d && S.d.sarau) || !!(D.ajustes && D.ajustes.liberada); }
   function rodadas(e) {
@@ -113,12 +127,20 @@ window.PortalIdv = function (A) {
       if (e.id === 'apresentacao' && e.estado !== 'depois') { extra += rodadas(e); if ((D.apresentacoes || []).length) extra += '<div class="iv-ap">' + D.apresentacoes.map(function (a) { return '<a href="' + esc(a.link) + '" target="_blank" rel="noopener" title="' + esc(a.nome) + '">' + (a.img ? '<img src="' + esc(src(a.img)) + '" alt="">' : '<span class="iv-ph"></span>') + '<span>' + esc(a.nome) + '</span></a>'; }).join('') + '</div>'; }
       if (e.id === 'formulario' && e.link) extra += '<a class="b bp iv-bt1" href="' + esc(e.link) + '" target="_blank" rel="noopener">Responder o formulário</a>';
       if (e.id === 'entrega' && e.estado !== 'depois' && lib) extra += '<button type="button" class="b iv-bt1" data-a="idvsec" data-v="">Ver a entrega</button>';
-      var cab = ed ? '<div class="iv-ee"><input class="iv-inp" data-ive="' + esc(e.id) + '|nome" value="' + esc(e.nome) + '" aria-label="Nome da etapa" maxlength="60"><input class="iv-inp iv-inp-d" data-ive="' + esc(e.id) + '|data" value="' + esc(e.data || '') + '" placeholder="Data (ex.: até 20/01)" aria-label="Data da etapa" maxlength="60"></div>'
+      var cab = ed ? '<div class="iv-ee"><input class="iv-inp" data-ive="' + esc(e.id) + '|nome" value="' + esc(e.nome) + '" aria-label="Nome da etapa" maxlength="60"><input class="iv-inp iv-inp-d" data-ive="' + esc(e.id) + '|data" value="' + esc(e.data && e.data !== e.dataSug ? e.data : '') + '" placeholder="' + esc(e.dataSug ? 'Sugerida: ' + e.dataSug : 'Data (ex.: até 20/01)') + '" title="Vazio usa a data do painel. Escreva - para não mostrar data." aria-label="Data da etapa" maxlength="60"></div>'
         : '<div class="iv-eh"><b>' + esc(e.nome) + '</b>' + (e.status ? '<span class="iv-st' + (e.estado === 'agora' ? ' a' : '') + '">' + esc(e.status) + '</span>' : '') + (e.data ? '<span class="iv-dt">' + esc(e.data) + '</span>' : '') + '</div>';
-      var tx = ed ? '<textarea class="iv-inp iv-ta" data-ive="' + esc(e.id) + '|texto" rows="2" aria-label="Texto da etapa" maxlength="400">' + esc(e.texto) + '</textarea>' : '<p class="iv-tx">' + esc(e.texto) + '</p>';
+      var tx = ed ? '<textarea class="iv-inp iv-ta" data-ive="' + esc(e.id) + '|texto" rows="2" aria-label="Texto da etapa" maxlength="400">' + esc(e.texto) + '</textarea><button type="button" class="iv-pad" data-a="idvpadrao" data-v="' + esc(e.id) + '">Usar este nome e este texto em todos os projetos</button>' : '<p class="iv-tx">' + esc(e.texto) + '</p>';
       return '<li class="iv-li' + (e.estado === 'depois' ? ' d' : '') + '"><div class="iv-mk">' + mk + (i < pr.length - 1 ? '<s></s>' : '') + '</div><div class="iv-et">' + cab + tx + extra + '</div></li>';
     }).join('') + '</ol>';
-    return '<div class="iv-pg"><div class="iv-g">' + lado(D) + '<div class="iv-pr"><h1>' + esc(titulo) + '</h1>' + lista + '</div></div></div>';
+    var topo = ed ? '<div class="iv-ee iv-ee1"><input class="iv-inp iv-inp-t" data-ive="_|titulo" value="' + esc(D.titulo || '') + '" placeholder="' + esc(titulo) + '" aria-label="Título da página" maxlength="90"><input class="iv-inp" data-ive="_|sub" value="' + esc(D.sub || '') + '" placeholder="Frase abaixo do título (opcional)" aria-label="Frase abaixo do título" maxlength="240"></div>'
+      : '<div class="iv-pt"><h1>' + esc(D.titulo || titulo) + '</h1>' + (D.sub ? '<p class="iv-tx" style="font-size:15px">' + esc(D.sub) + '</p>' : '') + '</div>';
+    return '<div class="iv-pg"><div class="iv-g">' + lado(D) + '<div class="iv-pr">' + topo + lista + '</div></div></div>';
+  }
+
+  // ------------------------------------------------ 0.11.0: a aba Formulário (só enquanto ele está aberto): o formulário dentro do portal
+  function vForm(D) {
+    if (!D.formulario) return vProcesso(D);
+    return '<div class="iv-fm" id="iv-alto"><iframe class="iv-ff" src="' + esc(D.formulario) + '" title="Formulário das peças"></iframe></div>';
   }
 
   // ------------------------------------------------ Entrega
@@ -132,12 +154,25 @@ window.PortalIdv = function (A) {
   function cab(id, pasta) { return '<div class="iv-h">' + (NUM[id] ? '<small>' + NUM[id] + '</small>' : '') + '<h2>' + NOMES[id] + '</h2>' + (pasta ? '<a href="' + esc(pasta) + '" target="_blank" rel="noopener">Pasta no Drive ↗</a>' : '') + '</div>'; }
   function claro(h) { var n = parseInt(String(h || '#000000').slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; }
   function vCores(D) {
-    var cs = D.cores, g = cs.slice(0, 2), p = cs.slice(2);
-    return '<section class="iv-sec">' + cab('cores') + '<div class="iv-c2">' + g.map(function (c) { return '<div class="iv-cg" style="background:' + esc(c.hex) + ';color:' + (claro(c.hex) ? '#1A1210' : '#FFFFFF') + '"><b>' + esc(c.nome) + '</b><span>' + esc([c.hex, c.cmyk ? 'CMYK ' + c.cmyk : '', c.pantone ? 'Pantone ' + c.pantone : ''].filter(Boolean).join('   ')) + '</span></div>'; }).join('') + '</div>' +
-      (p.length ? '<div class="iv-c5">' + p.map(function (c) { return '<div class="iv-cp"><i style="background:' + esc(c.hex) + '"></i><b>' + esc(c.nome) + '</b><span>' + esc(c.hex) + (c.cmyk ? '<br>CMYK ' + esc(c.cmyk) : '') + '<br>' + (c.pantone ? 'Pantone ' + esc(c.pantone) : 'Sem Pantone') + '</span></div>'; }).join('') + '</div>' : '') + '</section>';
+    var cs = D.cores, gr = cs.filter(function (c) { return c.grande; }), pq = cs.filter(function (c) { return !c.grande; }), ed = U.ed;
+    if (pq.length === 1 && gr.length < 3) { gr = gr.concat(pq); pq = []; }   /* uma pequena sozinha ficaria esticada: vai para a linha das grandes */
+    var info = function (c) { return esc([c.hex, c.cmyk ? 'CMYK ' + c.cmyk : '', c.pantone ? 'Pantone ' + c.pantone : ''].filter(Boolean).join('\n')); };
+    var edits = function (c) { return ed ? '<div class="iv-ced">' + campoNome(c) + '<span class="iv-ctl">' + ctl('cores', c).replace(/^<span class="iv-ctl">|<\/span>$/g, '') + '<button type="button" data-a="idvgrande" data-v="' + esc(c.k) + '" aria-pressed="' + !!c.grande + '" title="' + (c.grande ? 'Grande. Deixar pequena' : 'Pequena. Deixar grande') + '" aria-label="Cor grande">' + I('<rect x="3.5" y="3.5" width="13" height="13" rx="2"/>') + '</button></span></div>' : ''; };
+    var grande = function (c) { var cl = claro(c.hex); return '<div class="iv-cw' + (c.oculto ? ' iv-oc' : '') + '"><button type="button" class="iv-cg" data-a="idvhex" data-v="' + esc(c.hex) + '" title="Copiar ' + esc(c.hex) + '" style="background:' + esc(c.hex) + ';color:' + (cl ? '#1A1210' : '#FFFFFF') + '"><b>' + esc(c.nome) + '</b><span>' + info(c).replace(/\n/g, '   ') + '</span></button>' + edits(c) + '</div>'; };
+    var peq = function (c) { return '<div class="iv-cw iv-cp' + (c.oculto ? ' iv-oc' : '') + '"><button type="button" class="iv-cq" data-a="idvhex" data-v="' + esc(c.hex) + '" title="Copiar ' + esc(c.hex) + '" style="background:' + esc(c.hex) + '" aria-label="Copiar ' + esc(c.nome + ' ' + c.hex) + '"></button><b>' + esc(c.nome) + '</b><span>' + info(c).replace(/\n/g, '<br>') + (c.pantone ? '' : '<br>Sem Pantone') + '</span>' + edits(c) + '</div>'; };
+    return '<section class="iv-sec">' + cab('cores') +
+      (gr.length ? '<div class="iv-cgr" style="grid-template-columns:repeat(' + Math.min(gr.length, 3) + ',minmax(0,1fr))">' + gr.map(grande).join('') + '</div>' : '') +
+      (pq.length ? '<div class="iv-cpq" style="grid-template-columns:repeat(' + Math.min(pq.length, 6) + ',minmax(0,1fr))">' + pq.map(peq).join('') + '</div>' : '') +
+      '<span class="iv-nota">Clique numa cor para copiar o código.</span></section>';
   }
   function vTipo(D) {
-    return '<section class="iv-sec">' + cab('tipografia') + '<ul class="iv-tl">' + D.fontes.map(function (f) { return '<li><b>' + esc(f.nome) + '</b><span>' + esc(f.uso) + (f.caixa ? ', ' + esc(f.caixa.toLowerCase()) : '') + '</span>' + (f.link ? '<a href="' + esc(f.link) + '" target="_blank" rel="noopener">' + esc(f.botao) + '</a>' : '<span>' + esc(f.licenca) + '</span>') + '</li>'; }).join('') + '</ul></section>';
+    return '<section class="iv-sec">' + cab('tipografia') + '<div class="iv-tc2">' + D.fontes.map(function (f) {
+      return '<article class="iv-ft"><div class="iv-ft-h"><b>' + esc(f.nome) + '</b>' + (f.fundicao || f.designer ? '<span>' + esc([f.fundicao ? 'Fundição ' + f.fundicao : '', f.designer ? 'Desenho de ' + f.designer : ''].filter(Boolean).join('. ')) + '</span>' : '') + '</div>' +
+        (f.uso || f.caixa ? '<p class="iv-ft-u">' + esc([f.uso, f.caixa ? f.caixa.toLowerCase() : ''].filter(Boolean).join(', ')) + '</p>' : '') +
+        (f.pesos && f.pesos.length ? '<div class="iv-ft-p">' + f.pesos.map(function (p) { return '<span>' + esc(p) + '</span>'; }).join('') + '</div>' : '') +
+        (f.textoLicenca ? '<p class="iv-ft-l">' + esc(f.textoLicenca) + '</p>' : (f.licenca ? '<p class="iv-ft-l">' + esc(f.licenca) + '</p>' : '')) +
+        (f.link ? '<a class="b iv-ft-b" href="' + esc(f.link) + '" target="_blank" rel="noopener">' + esc(f.botao) + '</a>' : '') + '</article>';
+    }).join('') + '</div><span class="iv-nota">O portal mostra só o nome das fontes. Para ver como ficam, use o manual da marca.</span></section>';
   }
   function fundoDe(c) { return c.hex && claro(c.hex) ? '#2B2927' : '#F3F0EA'; }
   function vLogos(D) {
@@ -178,19 +213,23 @@ window.PortalIdv = function (A) {
     var ss = secoesDe(D), sec = U.sec === 'manual' || ss.indexOf(U.sec) >= 0 ? U.sec : (ss[0] || 'manual');
     var nav = '<nav class="iv-nav" aria-label="Seções da entrega"><span class="faint" style="font-size:12.5px;margin-bottom:8px">Entrega final</span>' + ss.map(function (id) { return '<button type="button" class="iv-ni" data-a="idvsec" data-v="' + id + '"' + (id === sec ? ' aria-current="page"' : '') + '>' + (NUM[id] ? '<b>' + NUM[id] + '</b>' : IC[id]) + '<span>' + NOMES[id] + '</span></button>'; }).join('') +
       '<div class="iv-sep"></div><button type="button" class="iv-ni" data-a="idvsec" data-v="manual"' + (sec === 'manual' ? ' aria-current="page"' : '') + '>' + IC.manual + '<span>Manual da marca</span></button>' + (D.pastaIdv ? '<a class="iv-ni" href="' + esc(D.pastaIdv) + '" target="_blank" rel="noopener">' + IC.drive + '<span>Abrir tudo no Drive</span></a>' : '') +
-      (S.d && S.d.sarau ? lerBtn(D) : '') + '</nav>';
+      (S.d && S.d.sarau && U.ed ? lerBtn(D) : '') + '</nav>';
     var V = { cores: vCores, tipografia: vTipo, logos: vLogos, grafismos: vGraf, aplicacoes: vApl, manual: vManual };
     return '<div class="iv-pg"><div class="iv-g">' + nav + '<div style="min-width:0">' + V[sec](D) + '</div></div></div>';
   }
   function vPeca(D) {
     var p = (D.aplicacoes.pecas || []).filter(function (x) { return x.id === U.peca; })[0]; if (!p) return vEntrega(D);
     var img = p.imgs[Math.min(U.img, p.imgs.length - 1)] || '', fis = p.tipo !== 'digital';
-    var specs = p.specs.slice(); if (p.entregar && !p.specs.some(function (s) { return /entreg|formato/i.test(s[0]); })) specs.push(['Entregue em', p.entregar]);
-    return '<div class="iv-pc"><div class="iv-bc"><button type="button" data-a="idvsec" data-v="aplicacoes">‹ Aplicações</button><span>03 Aplicações, ' + esc(p.categoria) + '</span></div><div class="iv-pg2"><section style="min-width:0"><div class="iv-fr">' + (img ? '<img src="' + esc(src(img)) + '" alt="' + esc(p.nome) + '">' : '<span>Sem imagem ainda</span>') + '</div>' +
+    var specs = p.specs.slice(); U.pecaK = p.k;
+    var n = p.imgs.length, ii = Math.min(U.img, Math.max(0, n - 1));
+    return '<div class="iv-pc" id="iv-alto"><div class="iv-bc"><button type="button" data-a="idvsec" data-v="aplicacoes">‹ Aplicações</button><span>03 Aplicações, ' + esc(p.categoria) + '</span></div><div class="iv-pg2"><section class="iv-fv"><div class="iv-fr">' + (img ? '<img src="' + esc(src(img)) + '" alt="' + esc(p.nome) + (n > 1 ? ', imagem ' + (ii + 1) + ' de ' + n : '') + '">' : '<span>Sem imagem ainda</span>') +
+      (n > 1 ? '<button type="button" class="iv-sx a" data-a="idvimg" data-v="' + ((ii - 1 + n) % n) + '" aria-label="Imagem anterior">‹</button><button type="button" class="iv-sx p" data-a="idvimg" data-v="' + ((ii + 1) % n) + '" aria-label="Próxima imagem">›</button><span class="iv-cnt">' + (ii + 1) + ' de ' + n + '</span>' : '') + '</div>' +
       (p.imgs.length > 1 ? '<div class="iv-mi">' + p.imgs.map(function (u, i) { return '<button type="button" data-a="idvimg" data-v="' + i + '" aria-pressed="' + (i === U.img) + '" aria-label="Imagem ' + (i + 1) + '"><img src="' + esc(src(u)) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</section>' +
-      '<section class="iv-in"><span class="iv-tag">' + tipoTx(p) + '</span><h1>' + esc(p.nome) + '</h1>' + (specs.length ? '<dl class="iv-dl">' + specs.map(function (s) { return '<dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd>'; }).join('') + '</dl>' : '') +
-      '<div class="iv-bt">' + (p.canva ? (p.linkCanva ? '<a class="b bp" href="' + esc(p.linkCanva) + '" target="_blank" rel="noopener">Abrir no Canva</a>' : '<span class="iv-nota">' + (S.d && S.d.sarau ? 'Falta o Link editável desta peça no painel de Projetos.' : 'O link do Canva chega com a entrega.') + '</span>') : p.pasta ? (fis ? '<button type="button" class="b bp" data-a="idvcopiar" data-v="' + esc(p.pasta) + '">Copiar o link para a gráfica</button>' : '') + '<a class="b' + (fis ? '' : ' bp') + '" href="' + esc(p.pasta) + '" target="_blank" rel="noopener">Abrir no Drive</a>' : '<span class="iv-nota">A pasta desta peça ainda não está na entrega.</span>') + '</div>' +
-      (fis && p.pasta ? '<p class="iv-nota" style="margin:0;line-height:1.55">O link abre a pasta no Drive, com os arquivos' + (p.ficha ? ' e a ficha técnica com as medidas' : '') + '.</p>' : '') + '</section></div></div>';
+      '<section class="iv-in"><span class="iv-tag">' + tipoTx(p) + '</span><h1>' + esc(p.nome) + '</h1>' + (U.ed ? '<div class="iv-fes">' + specs.map(function (s, i) { return '<div class="iv-fe"><input class="iv-inp" data-ivf="k" value="' + esc(s[0]) + '" placeholder="Nome" aria-label="Nome da linha" maxlength="40"><input class="iv-inp" data-ivf="v" value="' + esc(s[1]) + '" placeholder="Valor" aria-label="Valor" maxlength="300"><button type="button" class="iv-fx" data-a="idvfdel" data-v="' + i + '" aria-label="Tirar a linha" title="Tirar a linha">×</button></div>'; }).join('') + '<button type="button" class="iv-pad" data-a="idvfadd">+ Adicionar linha</button><small class="faint">Muda só o que o cliente vê no portal. O painel e as Ferramentas continuam como estão.</small></div>'
+        : (specs.length ? '<dl class="iv-dl">' + specs.map(function (s) { return '<dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd>'; }).join('') + '</dl>' : '')) +
+      '<div class="iv-bt">' + (p.canva ? (p.linkCanva ? '<a class="b bp" href="' + esc(p.linkCanva) + '" target="_blank" rel="noopener">Abrir no Canva</a>' : '<span class="iv-nota">' + (S.d && S.d.sarau ? 'Falta o Link editável desta peça no painel de Projetos.' : 'O link do Canva chega com a entrega.') + '</span>') : p.pasta ? (fis ? '<button type="button" class="b bp" data-a="idvcopiar" data-v="' + esc(p.pasta) + '">Copiar o link para a gráfica</button><a class="iv-lk" href="' + esc(p.pasta) + '" target="_blank" rel="noopener">Abrir a pasta ↗</a>' : '<a class="b bp" href="' + esc(p.pasta) + '" target="_blank" rel="noopener">Abrir no Drive</a>') : '<span class="iv-nota">A pasta desta peça ainda não está na entrega.</span>') + '</div>' +
+      (fis && p.pasta ? '<p class="iv-nota" style="margin:0;line-height:1.5">O link abre a pasta no Drive, com os arquivos' + (p.ficha ? ' e a ficha técnica com as medidas' : '') + '.</p>' : '') +
+      (fis ? '<p class="iv-aviso" tabindex="0">Antes de imprimir tudo, peça uma prova à gráfica.<span class="iv-avx" role="tooltip">Cada gráfica imprime de um jeito: papel, tinta e máquina mudam a cor e o acabamento. Confira medidas, cores e textos na prova antes de rodar a tiragem inteira. O Estúdio entrega os arquivos prontos; a impressão é com a gráfica.</span></p>' : '') + '</section></div></div>';
   }
 
   // ------------------------------------------------ 0.11.0: a versão editável do Sarau (rascunho → mandar para o cliente)
@@ -202,7 +241,7 @@ window.PortalIdv = function (A) {
     return d;
   }
   function ajAtual() {
-    if (!U.aj) { var e = (S.idvD && S.idvD.ajustes && S.idvD.ajustes.editado) || {}; U.aj = JSON.parse(JSON.stringify({ etapas: e.etapas || {}, ocultos: e.ocultos || {}, nomes: e.nomes || {}, ordem: e.ordem || {}, principal: e.principal || '' })); }
+    if (!U.aj) { var e = (S.idvD && S.idvD.ajustes && S.idvD.ajustes.editado) || {}; U.aj = JSON.parse(JSON.stringify({ etapas: e.etapas || {}, ocultos: e.ocultos || {}, nomes: e.nomes || {}, ordem: e.ordem || {}, principal: e.principal || '', grandes: e.grandes || {}, fichas: e.fichas || {}, titulo: e.titulo || '', sub: e.sub || '' })); }
     return U.aj;
   }
   var tSalvar = 0;
@@ -231,10 +270,10 @@ window.PortalIdv = function (A) {
     else if (pend) msg = 'Mudanças guardadas. O cliente ainda não vê.';
     else if (aj.mandadoEm) msg = 'O cliente vê o que foi mandado em ' + dma(aj.mandadoEm) + '.';
     else msg = U.ed ? 'Mude nomes, datas, ordem e o que aparece. Tudo fica guardado aqui até você mandar.' : 'O cliente vê o que está no Drive.';
-    var lib = aj.liberada ? '' : '<span class="iv-eb-l">Entrega escondida do cliente: libere na aba Portal do painel de Projetos.</span>';
-    return '<div class="iv-eb" id="iv-eb" role="status"><span class="iv-eb-m">' + esc(msg) + '</span>' + lib + '<span class="iv-eb-b">' +
+    var lib = aj.liberada ? '' : '<span class="iv-eb-l" title="Para mostrar, use Liberar a entrega na aba Portal do painel de Projetos.">Entrega escondida do cliente</span>';
+    return '<span class="iv-eb" id="iv-eb" role="status"><span class="iv-eb-m">' + esc(msg) + '</span>' + lib + '<span class="iv-eb-b">' +
       (pend ? '<button type="button" class="b" data-a="idvdescartar">Descartar mudanças</button><button type="button" class="b bp" data-a="idvmandar">Mandar para o cliente</button>' : '') +
-      '<button type="button" class="b' + (U.ed ? ' bp' : '') + '" data-a="idvedit" aria-pressed="' + !!U.ed + '">' + (U.ed ? 'Concluir edição' : 'Editar') + '</button></span></div>';
+      '<button type="button" class="b' + (U.ed ? ' bp' : '') + '" data-a="idvedit" aria-pressed="' + !!U.ed + '">' + (U.ed ? 'Concluir edição' : 'Editar') + '</button></span></span>';
   }
   function dma(ms) { var d = new Date(ms); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + ' às ' + hm(ms); }
   var SETA_C = I('<path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/>'), SETA_B = I('<path d="M10 5v10M5.5 10.5 10 15l4.5-4.5"/>'), OLHO = I('<path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z"/><circle cx="10" cy="10" r="2.2"/>'), OLHO_X = I('<path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5zM4 16 16 4"/>'), ESTRELA = I('<path d="m10 3.5 2 4.3 4.6.5-3.4 3.1 1 4.6L10 13.7 5.8 16l1-4.6-3.4-3.1 4.6-.5z"/>');
@@ -255,11 +294,13 @@ window.PortalIdv = function (A) {
   }
   function campo(el) {
     var aj = ajAtual(), v = String(el.value || '').trim();
-    if (el.hasAttribute('data-ive')) { var p = el.getAttribute('data-ive').split('|'), e = aj.etapas[p[0]] || (aj.etapas[p[0]] = {}); e[p[1]] = v; }
+    if (el.hasAttribute('data-ivf')) { aj.fichas = aj.fichas || {}; aj.fichas[U.pecaK] = lerFicha(); salvar(); return; }
+    if (el.hasAttribute('data-ive')) { var p = el.getAttribute('data-ive').split('|'); if (p[0] === '_') { if (v) aj[p[1]] = v; else delete aj[p[1]]; } else { var e = aj.etapas[p[0]] || (aj.etapas[p[0]] = {}); e[p[1]] = v; } }
     else { var k = el.getAttribute('data-ivn'); if (!v || v === el.getAttribute('placeholder')) delete aj.nomes[k]; else aj.nomes[k] = v; }
     salvar();
   }
-  if (!S.ivEdOuve) { S.ivEdOuve = 1; document.addEventListener('change', function (ev) { var t = ev.target; if (t && t.closest && t.closest('.idv') && (t.hasAttribute('data-ive') || t.hasAttribute('data-ivn'))) campo(t); }); }
+  if (!S.ivEdOuve) { S.ivEdOuve = 1; document.addEventListener('change', function (ev) { var t = ev.target; if (t && t.closest && t.closest('.idv') && (t.hasAttribute('data-ive') || t.hasAttribute('data-ivn') || t.hasAttribute('data-ivf'))) campo(t); });
+  function lerFicha() { var l = []; [].forEach.call(document.querySelectorAll('.iv-fe'), function (r) { var i = r.querySelectorAll('input'); l.push([i[0].value.trim(), i[1].value.trim()]); }); return l; } }
 
   // ------------------------------------------------ navegação (com a setinha do navegador)
   function estado() { return { tela: S.tela, sec: U.sec, peca: U.peca }; }
@@ -276,18 +317,25 @@ window.PortalIdv = function (A) {
   }
 
   /* 0.10.5: o manual vai até o fim da tela (sem a sensação de caixa esmagada) */
-  function alturaManual() { var w = document.getElementById('iv-mw'); if (w) w.style.setProperty('--iv-mt', Math.max(0, Math.round(w.getBoundingClientRect().top + window.scrollY)) + 'px'); }
+  function alturaManual() { ['iv-mw', 'iv-alto'].forEach(function (id) { var w = document.getElementById(id); if (w) w.style.setProperty('--iv-mt', Math.max(0, Math.round(w.getBoundingClientRect().top)) + 'px'); }); }   /* 0.11.0: também a peça e o formulário, que cabem na tela sem rolar */
   window.addEventListener('resize', alturaManual);
 
   window.PortalIdv = {
     tela: function (q) {
-      var D = S.idvD; if (!D) { carregar(false); return casca(lendo()); } if (!U.ed) D = semOcultos(D); if (q !== 'p' && !entregaAberta(D)) q = 'p';
-      var h = casca(q === 'p' ? vProcesso(D) : q === 'q' ? vPeca(D) : vEntrega(D)); if (FILA.length) setTimeout(buscarImgs, 0); setTimeout(alturaManual, 0); return h;
+      var D = S.idvD; if (!D) { carregar(false); return casca(lendo()); } if (!U.ed) D = semOcultos(D); if (q !== 'p' && q !== 'f' && !entregaAberta(D)) q = 'p'; if (q === 'f' && !D.formulario) q = 'p';
+      var h = casca(q === 'p' ? vProcesso(D) : q === 'q' ? vPeca(D) : q === 'f' ? vForm(D) : vEntrega(D)); if (FILA.length) setTimeout(buscarImgs, 0); setTimeout(alturaManual, 0); return h;
     },
     acao: function (a, v) {
       if (a === 'idvler') { if (!U.carregando) { carregar(true); A.desenhar(); } }
       else if (a === 'idvedit') { U.ed = !U.ed; if (U.ed) ajAtual(); A.desenhar(); }
       else if (a === 'idvmov') mover(v);
+      else if (a === 'idvav') { A.chamar('idvAvatar', { token: A.ler(A.K.tok), escolha: v }).then(function (r) { if (r.ok) { if (S.d) S.d.marca = Object.assign({}, S.d.marca, r.marca); A.toast('Avatar trocado.'); } else if (!A.sessaoCaiu(r)) A.toast(r.mensagem || 'Não deu agora.'); A.desenhar(); }); }
+      else if (a === 'idvgrande') { var gg = ajAtual().grandes || (ajAtual().grandes = {}), cc = (S.idvD.cores || []).filter(function (x) { return x.k === v; })[0]; gg[v] = cc && cc.grande ? 0 : 1; salvar(true); }
+      else if (a === 'idvhex') { try { navigator.clipboard.writeText(v).then(function () { A.toast('Copiado: ' + v); }); } catch (e) {} }
+      else if (a === 'idvfadd' || a === 'idvfdel') { var pc = (S.idvD.aplicacoes.pecas || []).filter(function (x) { return x.k === U.pecaK; })[0]; if (pc) { var l = lerFicha(); if (a === 'idvfadd') l.push(['', '']); else l.splice(+v, 1); ajAtual().fichas = ajAtual().fichas || {}; ajAtual().fichas[pc.k] = l; pc.specs = l; if (a === 'idvfdel') salvar(true); else A.desenhar(); } }
+      else if (a === 'idvpadrao') { var qn = document.querySelector('[data-ive="' + v + '|nome"]'), qt = document.querySelector('[data-ive="' + v + '|texto"]'); U.salv = 'salvando'; barra();
+        A.chamar('idvPadrao', { token: A.ler(A.K.tok), etapa: v, campo: 'texto', valor: qt ? qt.value : '' }).then(function (r) { if (!r.ok) return r; return A.chamar('idvPadrao', { token: A.ler(A.K.tok), etapa: v, campo: 'nome', valor: qn ? qn.value : '' }); })
+          .then(function (r) { U.salv = ''; if (r.ok) { S.idvD = r.idv; U.aj = null; A.toast('Agora vale para todos os projetos.'); } else if (!A.sessaoCaiu(r)) A.toast(r.mensagem || 'Não deu agora.'); A.desenhar(); }); }
       else if (a === 'idvolho') { var o = ajAtual().ocultos; if (o[v]) delete o[v]; else o[v] = 1; salvar(true); }
       else if (a === 'idvprin') { var aj = ajAtual(); aj.principal = aj.principal === v ? '' : v; salvar(true); }
       else if (a === 'idvmandar' || a === 'idvdescartar') { U.salv = 'salvando'; barra(); A.chamar(a === 'idvmandar' ? 'idvMandar' : 'idvDescartar', { token: A.ler(A.K.tok) }).then(function (r) { U.salv = ''; if (r.ok) { S.idvD = r.idv; U.aj = null; A.toast(a === 'idvmandar' ? 'Mandado para o cliente.' : 'Mudanças descartadas.'); } else if (!A.sessaoCaiu(r)) A.toast(r.mensagem || 'Não deu agora. Tente de novo.'); A.desenhar(); }); }
